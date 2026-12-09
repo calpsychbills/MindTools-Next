@@ -1278,6 +1278,14 @@ main,main.wrap{padding-block:clamp(18px,2.5vw,28px) 64px}
  .paper .ln.next-blank{min-height:48pt;background:none;border-bottom:1px solid #9fb0c2}
  .paper[data-format="card"]{max-width:5.5in;margin:0 auto}
 }
+
+@media screen{
+ .next-thought-block summary{min-height:44px;cursor:pointer;color:var(--blue)}
+ .next-example-model{display:grid;gap:7px;margin:10px 0}
+ .next-example-model>div{background:var(--card);border-left:4px solid var(--blue);padding:10px;border-radius:0 10px 10px 0}
+ .next-example-model p{margin:3px 0}
+ .next-example-model b{color:var(--blue);font-size:14px}
+}
 </style>
 
 <section class="view about" id="v-about">
@@ -1405,11 +1413,14 @@ function trapsTry(el,A){
 const couldify=s=>s.replace(/\bshould\b/gi,'could');
 function couldTry(el,A){
  el.innerHTML=`<h3>Explore another perspective</h3><p>A painful thought may be accurate. You do not need to make it positive. Consider the situation, the evidence and what would support you.</p>
+ <details class="next-thought-block"><summary><b>See an example of two possible responses</b></summary><p class="small muted">A supervisor has not responded to a message.</p><div class="row"><button type="button" class="chip" data-example-perspective="first" aria-pressed="true">First interpretation</button><button type="button" class="chip" data-example-perspective="other" aria-pressed="false">Another perspective</button></div><div id="exampleThought" class="next-example-model" aria-live="polite"></div><p class="small muted">This is an example, not a prediction. Feelings do not need to change for you to have more choices.</p></details>
  <div class="next-thought-block"><label for="th"><b>My thought</b></label><textarea id="th" placeholder="For example: I should be doing more">${esc(A.thought||'')}</textarea><button class="btn ghost" id="tryCould">Try changing “should” to “could”</button><p class="small muted">Only use this if it fits. Real responsibilities, danger and medical advice should not be dismissed.</p><div id="ou" class="out" hidden></div></div>
  <div class="next-thought-block"><label for="thoughtFor"><b>What evidence supports this thought?</b></label><textarea id="thoughtFor">${esc(A.thoughtFor||'')}</textarea></div>
  <div class="next-thought-block"><label for="thoughtAgainst"><b>What evidence suggests another possibility?</b></label><textarea id="thoughtAgainst">${esc(A.thoughtAgainst||'')}</textarea></div>
  <p class="key">Accuracy, kindness and usefulness are separate questions. A difficult truth may still be true.</p><p class="small muted">All responses are optional.</p>`;
  const th=el.querySelector('#th'),ou=el.querySelector('#ou');
+ const examples={first:['They must think I am incompetent.','Anxiety or shame','Avoid speaking up'],other:['I do not know what they think. I can ask for clarification.','Anxiety may still be present','Decide whether to seek feedback']};
+ const showExample=k=>{el.querySelector('#exampleThought').innerHTML=examples[k].map((v,i)=>'<div><b>'+['Thought','Possible feeling','Possible response'][i]+'</b><p>'+esc(v)+'</p></div>').join('');el.querySelectorAll('[data-example-perspective]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.examplePerspective===k)))};el.querySelectorAll('[data-example-perspective]').forEach(b=>b.onclick=()=>showExample(b.dataset.examplePerspective));showExample('first');
  th.oninput=()=>{A.thought=th.value;A.could='';ou.hidden=true;save()};
  el.querySelector('#tryCould').onclick=()=>{const candidate=couldify(th.value);A.could=candidate!==th.value?candidate:'';ou.hidden=false;ou.textContent=A.could||'There is no “should” to change. You can explore another response in the next step.';save()};
  for(const k of ['thoughtFor','thoughtAgainst'])el.querySelector('#'+k).oninput=e=>{A[k]=e.target.value;save()};
@@ -2920,7 +2931,10 @@ H.givefast.note=H.assert.note;
 for(const id of ['breath','ground','relax','defuse']){if(T.some(t=>t.id===id))wrapMine(id,(A,it)=>[...it,['What I noticed or learned',A.practiceReflection||'']])}
 
 // Thought skills: match patient handout language to the interactive exercises.
-wrapMine('think',(A,it)=>[...it.slice(0,-1),['Evidence that fits',A.thoughtFor],['Other possibilities',A.thoughtAgainst],it[it.length-1]]);
+const thoughtSkill=T.find(t=>t.id==='think');
+const thoughtReflection=thoughtSkill.steps.find(x=>x.t==='reflect'&&x.qs.some(q=>q[0]==='thought'));
+if(thoughtReflection)thoughtReflection.qs.unshift(['thoughtSituation','What was happening when the thought showed up?',['A difficult conversation','A pain flare','A change in plans']]);
+wrapMine('think',(A,it)=>[...it.slice(0,1),['Situation',A.thoughtSituation],...it.slice(1,-1),['Evidence that fits',A.thoughtFor],['Other possibilities',A.thoughtAgainst],it[it.length-1]]);
 const core=T.find(t=>t.id==='beliefs');
 const coreReflection=core.steps.find(x=>x.t==='reflect'&&x.qs.some(q=>q[0]==='against'));
 if(coreReflection)coreReflection.qs.unshift(['beliefFor','What experiences make this belief understandable?',['A difficult relationship','Repeated criticism','A real setback']]);
