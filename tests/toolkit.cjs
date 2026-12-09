@@ -134,6 +134,41 @@ async function scan(page,label){
      }finally{await ctx.setOffline(false)}
     });
     await ctx.close();
+    await record(engine+' backup restore and deletion',async()=>{
+     const isolated=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});
+     try{
+      const p=await isolated.newPage();p.setDefaultTimeout(5000);
+      await enter(p,url);
+      await p.goto(url+'#plan');await p.locator('#why').fill('Fictional backup goal');
+      const filePromise=p.waitForEvent('download');
+      await p.locator('#bkFile').click();
+      const download=await filePromise;
+      const file=await download.path();const backup=fs.readFileSync(file,'utf8');
+      assert.equal(JSON.parse(backup).data.why,'Fictional backup goal');
+      await p.locator('#why').fill('Fictional changed goal');
+      await p.locator('#v-plan details summary').click();
+      await p.locator('#bkIn').fill('{"invalid":true}');
+      await p.locator('#bkRestore').click();
+      assert.equal(await p.locator('#why').inputValue(),'Fictional changed goal');
+      await p.locator('#bkIn').fill(backup);
+      p.once('dialog',d=>d.dismiss());
+      await p.locator('#bkRestore').click();
+      assert.equal(await p.locator('#why').inputValue(),'Fictional changed goal');
+      p.once('dialog',d=>d.accept());
+      await p.locator('#bkRestore').click();
+      assert.equal(await p.locator('#why').inputValue(),'Fictional backup goal');
+      await p.reload();await waitView(p,'#why');
+      assert.equal(await p.locator('#why').inputValue(),'Fictional backup goal');
+      await p.locator('#wipe').click();await p.locator('#wipe').click();
+      assert.equal(await p.locator('#why').inputValue(),'');
+      assert.equal(await p.evaluate(()=>localStorage.getItem('mindtools-next.v1')),null);
+      await p.reload();
+      // Erasing the preview may show onboarding again, but must not restore the deleted goal.
+      if(await p.locator('#onbGo').isVisible())await p.locator('#onbGo').click();
+      await p.goto(url+'#plan');await waitView(p,'#why');
+      assert.equal(await p.locator('#why').inputValue(),'');
+     }finally{await isolated.close()}
+    });
    }finally{await browser.close()}
   }
  }finally{
