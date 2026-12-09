@@ -74,7 +74,7 @@ nav a.help{margin-inline-start:auto;background:var(--coral);border-radius:12px;m
  <div class="wrap">
   <div class="brand">
    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#fff" opacity=".14"/><circle cx="22" cy="22" r="13" stroke="#fff" stroke-width="3.2" fill="none"/><path d="M6 23h9l3-7 5 13 3-6h12" stroke="#ff9a7c" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-   <div><a class="next-home-link" href="#welcome" aria-label="MindTools welcome page"><b>MindTools</b></a><span class="tagl">Healthy Minds, Healthy Bodies, Healthy Communities</span><span class="next-preview">Design preview · build 15</span></div>
+   <div><a class="next-home-link" href="#welcome" aria-label="MindTools welcome page"><b>MindTools</b></a><span class="tagl">Healthy Minds, Healthy Bodies, Healthy Communities</span><span class="next-preview">Design preview · build 16</span></div>
    <button class="tsz" id="tsz" aria-label="Change text size">A<span>+</span></button>
   </div>
   <nav id="nav">
@@ -135,17 +135,28 @@ main,main.wrap{padding-block:28px 60px}
    <p class="next-landing-tag">Healthy Minds, Healthy Bodies,<br> Healthy Communities</p>
    <div class="next-landing-actions"><a class="btn" href="#explore">Explore tools</a><a class="btn ghost" href="#plan">My plan</a></div>
    <a class="next-landing-help" href="#help-now">Need help now?</a>
-   <p class="next-landing-preview">Design preview · build 15 · Use fictional information only</p>
+   <p class="next-landing-preview">Design preview · build 16 · Use fictional information only</p>
   </div>
  </div>
 </section>
 <section class="view" id="v-explore">
  <div class="hero2 slim next-hero"><div><p class="next-kicker">HEALTH PSYCHOLOGY FOR EVERYDAY LIFE</p><h2>Skills for your body and mind</h2><p>Practical skills for health, healing and meaningful living.</p><a class="next-hero-link" href="#help-now">Find a skill for a difficult moment <span aria-hidden="true">→</span></a></div></div>
+ <section class="next-journey-entry" aria-labelledby="journeyEntryTitle"><div><p class="next-ws-eyebrow">OPTIONAL GUIDED LEARNING</p><h2 id="journeyEntryTitle">Choose a journey</h2><p>Explore a flexible sequence of skills, or choose individual tools below.</p></div><a class="btn ghost" href="#journeys">See six guided journeys →</a></section>
  <h2 class="sech">What matters to you today?</h2><p class="next-intro muted">Choose a group of tools and explore at your own pace.</p>
  <div class="groups" id="groups"></div>
  <h3 class="sech">How every tool works</h3>
  <div class="story"><div><b>Learn</b>Why it happens</div><div><b>Notice</b>How it shows up in you</div><div><b>Try</b>A skill, right now</div><div><b>Make it mine</b>Save it and plan it</div></div>
  <details class="alltools"><summary>See all tools, A to Z</summary><ul id="allList"></ul></details>
+</section>
+<section class="view" id="v-journeys" aria-labelledby="journeysTitle">
+ <a class="btn ghost back" href="#explore">← Explore tools</a>
+ <div class="next-space-head"><p class="next-ws-eyebrow">GUIDED LEARNING</p><h2 id="journeysTitle">Choose your journey</h2><p class="muted">A suggested sequence, not a treatment prescription. You can skip, repeat, or change the order of any skill.</p></div>
+ <div id="journeyList" class="next-path-grid"></div>
+ <p class="small muted">These are optional educational pathways. They are not a substitute for individualized care and have not been clinically validated as treatment programs.</p>
+</section>
+<section class="view" id="v-journey" aria-labelledby="journeyTitle">
+ <a class="btn ghost back" href="#journeys">← All journeys</a>
+ <div id="journeyDetail"></div>
 </section>
 <section class="view" id="v-group">
  <a class="btn ghost back" href="#explore">← All groups</a>
@@ -187,6 +198,7 @@ main,main.wrap{padding-block:28px 60px}
 <section class="view" id="v-plan">
  <div class="next-space-head"><p class="next-ws-eyebrow">YOUR PERSONAL SPACE</p><h2>My plan</h2><p class="muted">This is yours. Change it any time. Make room for what matters to you.</p><div class="row"><a class="btn" href="#calendar">Plan my week →</a><a class="btn ghost" href="#explore">Explore tools</a></div></div>
  <div class="panel today next-today"><h3>Today’s practice</h3><div id="today"></div></div>
+ <section class="panel next-my-journeys"><h3>My learning journeys</h3><div id="myJourneys"></div></section>
  <div class="panel next-focus">
   <h3>What do I want help with?</h3>
   <p class="small muted">Pick 1 or 2. We'll point you to tools that fit.</p>
@@ -468,6 +480,7 @@ svg text.said{outline:none;fill:#c94a2b!important}
 </style>
 <section class="view" id="v-tool">
  <div class="ws-top"><button class="btn ghost" id="backAll">All tools</button><span class="muted small" id="wsMeta"></span></div>
+ <div id="journeyReturn" hidden><a class="btn ghost back" id="journeyReturnLink" href="#journeys">← Return to my journey</a></div>
  <div class="next-ws-heading"><p class="next-ws-eyebrow">YOUR GUIDED PRACTICE</p><h2 id="wsTitle" tabindex="-1"></h2><p class="next-ws-sub">Take this one step at a time, at a pace that works for you.</p></div>
  <div class="next-journey"><div class="next-journey-top"><span id="nextPhase"></span><span id="nextCount"></span></div><div class="next-progress" role="progressbar" aria-label="Current worksheet step" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="nextProgress"><span id="nextFill"></span></div><div class="steps" id="steps" aria-label="Learning stages"></div></div>
  <div class="safety" id="safety" hidden role="alert"></div>
@@ -1153,6 +1166,47 @@ main,main.wrap{padding-block:clamp(18px,2.5vw,28px) 64px}
  .next-landing-orb{width:110px}
  #v-welcome .next-landing{gap:12px}
 }
+
+/* Build 16: optional guided journeys and final welcome link contrast adjustment. */
+@media screen{
+ .next-landing-help{color:light-dark(#8C2B18,#FFB49E)}
+ .next-journey-entry{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--soft-sage);border:1px solid var(--line);padding:16px;border-radius:16px;margin:14px 0}
+ .next-journey-entry>div{flex:1 1 230px}
+ .next-journey-entry h2{color:var(--blue);font-size:22px;margin:0 0 4px}
+ .next-journey-entry p:not(.next-ws-eyebrow){margin:0;line-height:1.4}
+ .next-journey-entry a,.next-my-journeys a{text-decoration:none}
+ #v-journeys .next-space-head,#v-journey .next-space-head{margin-top:12px}
+ .next-path-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;margin:10px 0}
+ .next-path-card{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;align-items:start;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;color:var(--ink)}
+ .next-path-icon{width:42px;height:42px;border-radius:12px;background:var(--sky);color:var(--blue);display:grid;place-items:center}
+ .next-path-card h3{color:var(--blue);font-size:18px;line-height:1.3;margin:0 0 4px}
+ .next-path-card p{font-size:15px;line-height:1.4;margin:0 0 5px}
+ .next-path-meta{display:block;color:var(--blue);font-weight:700}
+ .next-path-progress{margin-top:14px;display:grid;gap:5px;font-size:14px;color:var(--mute)}
+ .next-path-progress progress{width:100%;height:10px;accent-color:var(--blue)}
+ .next-path-steps{list-style:none;display:grid;gap:9px;padding:0;margin:12px 0}
+ .next-path-steps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;padding:13px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+ .next-path-number{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sky);color:var(--blue);font-weight:700}
+ .next-path-steps h3{font-size:18px;color:var(--blue);margin:0}
+ .next-path-steps p{margin:4px 0 8px}
+ .next-path-steps .btn{padding:8px 12px;font-size:15px}
+ .next-path-check{display:flex;align-items:center;gap:9px;min-height:44px;margin-top:4px;font-size:15px;cursor:pointer}
+ .next-path-check input{width:23px;height:23px;accent-color:var(--blue);flex:none}
+ #journeyReturn{margin:5px 0}
+ #journeyReturn[hidden]{display:none}
+}
+@media screen and (max-width:760px){
+ .next-journey-entry{padding:12px;gap:8px}
+ .next-journey-entry h2{font-size:20px}
+ .next-journey-entry .btn{width:100%;text-align:center}
+ .next-path-grid{grid-template-columns:minmax(0,1fr)}
+ .next-path-steps li{padding:10px;gap:7px;grid-template-columns:28px minmax(0,1fr)}
+ .next-path-number{width:28px;height:28px;font-size:14px}
+ .next-path-steps h3{font-size:17px}
+ .next-path-steps .row{gap:6px}
+ .next-path-steps .btn{flex:1 1 auto}
+}
+@media print{#v-journey,#v-journeys,#journeyReturn{display:none}}
 </style>
 
 <section class="view about" id="v-about">
@@ -1189,7 +1243,7 @@ main,main.wrap{padding-block:clamp(18px,2.5vw,28px) 64px}
 <script>
 {
 const KEY='mindtools-next.v1';
-const emptyState=()=>({fav:[],cards:{},sched:[],done:{},ans:{},focus:[],why:''});
+const emptyState=()=>({fav:[],cards:{},sched:[],done:{},ans:{},focus:[],why:'',journeys:{}});
 let S=emptyState(),storageProblem=false;
 const storageWarning=(message)=>{storageProblem=!!message;const n=document.getElementById('storageWarning');if(n){n.hidden=!message;n.textContent=message||''}};
 try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);if(!d||typeof d!=='object'||Array.isArray(d))throw Error('invalid storage');S=Object.assign(emptyState(),d)}}catch(e){storageWarning('Saved data could not be read. Do not enter private information. You can use a secure backup or try another browser.')}
@@ -2554,6 +2608,31 @@ const FOCUS=[['Handle stress','stress'],['Worry less','mood'],['Feel less down',
 let filter='All';
 function toolCard(t){const fav=S.fav.includes(t.id),sug=FOCUS.some(f=>S.focus.includes(f[0])&&f[1]===groupOf(t.id));
  return `<article class="tool"><div class="cv">${cover(t.id)}</div><button class="heart" data-fav="${t.id}" aria-pressed="${fav}" aria-label="${fav?'Remove '+esc(t.title)+' from favorites':'Save '+esc(t.title)+' to favorites'}">${HEART}</button>${sug?'<span class="sug">Fits your plan</span>':''}<span class="tag ${t.topic}">About ${t.mins} min</span><h3>${t.title}</h3><p style="margin:0">${t.blurb}</p>${trendHTML(t.id)}<div class="row go"><button class="btn" data-open="${t.id}">${S.cards[t.id]?'Start again':'Start'}</button>${S.cards[t.id]?`<button class="btn coral" data-practice="${t.id}">Practice now</button>`:''}<button class="btn ghost" data-handout="${t.id}">${ic('file-text',18)} Handout</button></div></article>`}
+const PATHWAYS=[{"id":"pain","title":"Living well with chronic pain","desc":"Understand pain, find a sustainable rhythm and reconnect with meaningful activity.","icon":"heart-pulse","steps":[["gate","Understanding pain"],["painthoughts","Recognizing my patterns"],["pacing","Finding a sustainable rhythm"],["defuse","Working with difficult thoughts"],["compassion","Practicing kindness"],["values","Reconnecting with what matters"],["goal","Taking a manageable step"]]},{"id":"steadiness","title":"Finding steadiness","desc":"Explore stress, anxiety and ways to respond with greater choice.","icon":"wind","steps":[["stress","Noticing my stress patterns"],["fff","Understanding the alarm response"],["window","Recognizing my comfort zone"],["ground","Connecting with the present"],["breath","Exploring comfortable breathing"],["anxiety","Understanding avoidance"],["compassion","Responding with kindness"]]},{"id":"mood","title":"Reconnecting with life","desc":"Make room for feelings and take small, meaningful actions.","icon":"sun","steps":[["cycle","Understanding low mood"],["values","Remembering what matters"],["goal","Choosing a manageable action"],["think","Noticing thinking patterns"],["compassion","Responding with kindness"],["problem","Working with obstacles"]]},{"id":"rest","title":"Rest and renewal","desc":"Learn about sleep and develop a sustainable approach to rest.","icon":"moon","steps":[["sleepworks","Understanding sleep"],["stress","Noticing stress patterns"],["sleep","Making a sleep plan"],["relax","Exploring gentle relaxation"],["compassion","Responding kindly to difficult nights"]]},{"id":"kindness","title":"Being kinder to yourself","desc":"Build mindfulness, compassion and flexibility without forcing feelings to change.","icon":"heart-handshake","steps":[["ground","Coming into the present"],["attitudes","Exploring mindful attitudes"],["compassion","Practicing self-compassion"],["defuse","Making room for thoughts"],["persist","Balancing acceptance and action"],["values","Choosing what matters"]]},{"id":"habits","title":"Building healthier habits","desc":"Explore motivation, workable goals and responding to setbacks.","icon":"flag","steps":[["values","Clarifying my reasons"],["goal","Choosing a small step"],["chain","Understanding patterns"],["craving","Responding to urges"],["problem","Working with barriers"],["compassion","Responding kindly to setbacks"],["persist","Adapting my plan"]]}];
+let journeyContext=null,pendingJourneySchedule=null;
+const findJourney=id=>PATHWAYS.find(p=>p.id===id);
+const journeyMarks=id=>Array.isArray(S.journeys?.[id])?S.journeys[id]:[];
+const journeySaved=id=>Object.prototype.hasOwnProperty.call(S.journeys||{},id);
+function journeyCard(p){
+ const marks=journeyMarks(p.id);
+ return `<a class="next-path-card" href="#journey-${p.id}"><span class="next-path-icon" aria-hidden="true">${ic(p.icon,25)}</span><div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><span class="small next-path-meta">${journeySaved(p.id)?marks.length+' of '+p.steps.length+' explored':p.steps.length+' optional skills'} · View journey →</span></div></a>`;
+}
+function renderJourneys(){ $('#journeyList').innerHTML=PATHWAYS.map(journeyCard).join(''); }
+function renderMyJourneys(){
+ const chosen=PATHWAYS.filter(p=>journeySaved(p.id));
+ $('#myJourneys').innerHTML=(chosen.length?`<div class="next-path-grid">${chosen.map(journeyCard).join('')}</div>`:'<p class="muted">Save an optional journey to return to it here.</p>')+'<a class="btn ghost next-empty-link" href="#journeys">Explore guided journeys →</a>';
+}
+function renderJourney(id,focusKey){
+ const p=findJourney(id);if(!p)return;const marks=journeyMarks(id),saved=journeySaved(id);
+ const el=$('#journeyDetail');
+ el.innerHTML=`<div class="next-space-head"><p class="next-ws-eyebrow">YOUR LEARNING JOURNEY</p><h2 id="journeyTitle">${esc(p.title)}</h2><p class="muted">${esc(p.desc)}</p><p class="small muted">Go at your own pace. You can skip, repeat or choose any step. Exploring a skill does not mean you have to master it.</p><button class="btn ghost" id="journeySave" aria-pressed="${saved}">${saved?'Remove from My plan':'Save journey to My plan'}</button><div class="next-path-progress"><span aria-live="polite">${marks.length} of ${p.steps.length} skills explored</span><progress max="${p.steps.length}" value="${marks.length}" aria-label="Skills explored"></progress></div></div>
+ <ol class="next-path-steps">${p.steps.map(([tid,label],i)=>{const t=T.find(x=>x.id===tid);return `<li><span class="next-path-number" aria-hidden="true">${i+1}</span><div><h3>${esc(label)}</h3><p class="small muted">${esc(t.title)} · about ${t.mins} min</p><div class="row"><button class="btn" data-journey-open="${tid}">Open skill</button><button class="btn ghost" data-journey-schedule="${tid}">Plan practice</button></div><label class="next-path-check"><input type="checkbox" data-journey-mark="${tid}" ${marks.includes(tid)?'checked':''}> Mark as explored</label></div></li>`}).join('')}</ol><p class="small muted">This is an educational guide, not a validated treatment protocol or a measure of recovery. For medical questions or new symptoms, consult your care team.</p>`;
+ el.querySelector('#journeySave').onclick=()=>{S.journeys=S.journeys||{};if(journeySaved(id)){if(!window.confirm('Remove this saved journey and its exploration marks? Your worksheets, cards and calendar will stay.'))return;delete S.journeys[id]}else S.journeys[id]=[];save();renderJourney(id,'#journeySave')};
+ el.querySelectorAll('[data-journey-mark]').forEach(c=>c.onchange=()=>{const tid=c.dataset.journeyMark;S.journeys=S.journeys||{};S.journeys[id]=c.checked?[...new Set([...journeyMarks(id),tid])]:journeyMarks(id).filter(x=>x!==tid);save();renderJourney(id,'[data-journey-mark="'+tid+'"]')});
+ el.querySelectorAll('[data-journey-open]').forEach(b=>b.onclick=()=>{journeyContext={id,tool:b.dataset.journeyOpen};openTool(b.dataset.journeyOpen)});
+ el.querySelectorAll('[data-journey-schedule]').forEach(b=>b.onclick=()=>{pendingJourneySchedule=b.dataset.journeySchedule;location.hash='calendar'});
+ if(focusKey)el.querySelector(focusKey)?.focus({preventScroll:true});
+}
 function renderExplore(){
  const fits=new Set(FOCUS.filter(f=>S.focus.includes(f[0])).map(f=>f[1]));
  $('#groups').innerHTML=GROUPS.map(g=>{const n=g.tools.filter(id=>T.some(t=>t.id===id)).length;return `<a class="gcard" href="#group-${g.id}" style="--c:${g.color}"><span class="gi">${ic(g.icon,28)}</span><div>${fits.has(g.id)?'<span class="sug">Fits your plan</span>':''}<h3>${g.name}</h3><p>${g.desc}</p><span class="gn">${n} tool${n>1?'s':''}${g.soon.length?` · ${g.soon.length} coming`:''} →</span></div></a>`}).join('');
@@ -2561,7 +2640,7 @@ function renderExplore(){
 }
 function cardHTML(id,del){const c=S.cards[id];if(!c)return'';return `<div class="pcard"><h4>${mini(id)}${esc(c.title)}</h4><div class="pb"><dl>${c.items.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><div class="row" style="margin-top:12px"><button class="btn ghost" data-copy="${id}">Copy to share</button><button class="btn ghost" data-open="${id}">Open</button>${del?`<button class="btn ghost" data-del="${id}">Remove</button>`:''}</div></div></div>`}
 function todayItems(){const d=dIdx(new Date());return S.sched.filter(s=>s.days.includes(d)).sort((a,b)=>a.slot-b.slot)}
-function renderPlan(){renderProg();
+function renderPlan(){renderProg();renderMyJourneys();
  $('#focus').innerHTML=FOCUS.map(f=>`<button class="chip" data-focus="${f[0]}" aria-pressed="${S.focus.includes(f[0])}">${f[0]}</button>`).join('');
  $('#why').value=S.why||'';
  const k=dk(new Date()),it=todayItems();
@@ -2596,6 +2675,7 @@ function resetWorksheetStage(){
 }
 function renderTool(){
  const t=cur,st=t.steps[si],A=S.ans[t.id];
+ $('#journeyReturn').hidden=!(journeyContext&&journeyContext.tool===t.id);if(!$('#journeyReturn').hidden)$('#journeyReturnLink').href='#journey-'+journeyContext.id;
  $('#wsTitle').textContent=t.title;{const g=GROUPS.find(x=>x.id===groupOf(t.id));$('#backAll').textContent='← '+(g?g.name:'All tools')}$('#wsMeta').textContent=`Step ${si+1} of ${t.steps.length} · about ${t.mins} min`;
  $('#steps').innerHTML=STAGES.map((n,i)=>`<span class="${i===st.s?'on':i<st.s?'past':''}"${i===st.s?' aria-current="step"':''}><i aria-hidden="true"></i>${n}</span>`).join('');
  $('#nextPhase').textContent=STAGES[st.s]||'Practice';$('#nextCount').textContent=`Step ${si+1} of ${t.steps.length}`;const pg=$('#nextProgress');pg.setAttribute('aria-valuemax',t.steps.length);pg.setAttribute('aria-valuenow',si+1);pg.setAttribute('aria-valuetext',`Step ${si+1} of ${t.steps.length}: ${STAGES[st.s]||'Practice'}`);$('#nextFill').style.width=`${100*(si+1)/t.steps.length}%`;
@@ -2635,21 +2715,24 @@ function toggleFav(id){S.fav=S.fav.includes(id)?S.fav.filter(x=>x!==id):[...S.fa
 function route(){
  let h=location.hash.slice(1)||'welcome';
  if(h.startsWith('tool-')){const id=h.slice(5);if(!cur||cur.id!==id){cur=T.find(t=>t.id===id);si=0;if(cur)S.ans[id]=S.ans[id]||{}}if(!cur)h='explore'}
- if(!['welcome','explore','plan','calendar','help-now','about'].includes(h)&&!h.startsWith('tool-')&&!h.startsWith('handout-')&&!h.startsWith('group-'))h='explore';
+ if(!['welcome','explore','plan','calendar','help-now','about','journeys'].includes(h)&&!h.startsWith('tool-')&&!h.startsWith('handout-')&&!h.startsWith('group-')&&!h.startsWith('journey-'))h='explore';
+ let jid=null;if(h.startsWith('journey-')){jid=h.slice(8);if(!findJourney(jid))h='journeys'}
  let hid=null;if(h.startsWith('handout-')){hid=h.slice(8);if(!H[hid])h='explore'}
  let gid=null;if(h.startsWith('group-')){gid=h.slice(6);if(!GROUPS.find(g=>g.id===gid))h='explore'}
- const v=h.startsWith('tool-')?'tool':h.startsWith('handout-')?'handout':h.startsWith('group-')?'group':h;
+ const v=h.startsWith('tool-')?'tool':h.startsWith('handout-')?'handout':h.startsWith('group-')?'group':h.startsWith('journey-')?'journey':h;
  if(v!=='tool'&&$('#v-tool').classList.contains('on'))resetWorksheetStage();
  try{speechSynthesis.cancel()}catch(e){}
  $('#sheet').hidden=true;$('#calForm').hidden=true;
  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
  if(!document.querySelector('.view.on')){$('#v-explore').classList.add('on')}
- document.querySelectorAll('#nav a').forEach(a=>(a.dataset.v===v||(v==='group'&&a.dataset.v==='explore'))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.querySelectorAll('#nav a').forEach(a=>(a.dataset.v===v||(['group','journeys','journey'].includes(v)&&a.dataset.v==='explore'))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(v==='about'){try{fetch('licenses/lucide-ISC.txt').then(r=>r.ok?r.text():'').then(t=>{$('#lucLic').textContent=t;$('#lucLic').hidden=!t}).catch(()=>{$('#lucLic').hidden=true})}catch(e){}}
  document.body.classList.toggle('next-welcome-screen',v==='welcome');
  if(v==='welcome')$('#welcomeGreeting').textContent=S.onboarded?'Welcome back to':'Welcome to';
- if(v==='explore')renderExplore();if(v==='group')renderGroup(gid);if(v==='plan')renderPlan();if(v==='calendar')renderWeek();if(v==='help-now')renderHelp();if(v==='tool')renderTool();if(v==='handout')renderHandout(hid);
+ if(v==='journeys')renderJourneys();if(v==='journey')renderJourney(jid);
+ if(v==='explore')renderExplore();if(v==='group')renderGroup(gid);if(v==='plan')renderPlan();if(v==='calendar')renderWeek();if(v==='help-now')renderHelp();if(v==='tool'){if(journeyContext?.tool!==cur.id)journeyContext=null;renderTool()}else if(v!=='handout')journeyContext=null;if(v==='handout')renderHandout(hid);
  window.scrollTo(0,0);
+ if(v==='calendar'&&pendingJourneySchedule){const ws=pendingJourneySchedule;pendingJourneySchedule=null;calForm({ws,days:[dIdx(new Date())],slot:slotNow()})}
 }
 let snoozed=false,remindTool=null;
 function checkRemind(){
@@ -2662,7 +2745,7 @@ function checkRemind(){
 $('#remindGo').onclick=()=>{snoozed=true;checkRemind();openTool(remindTool)};
 $('#remindLater').onclick=()=>{snoozed=true;checkRemind();setTimeout(()=>{snoozed=false;checkRemind()},30*60000)};
 $('#prev').onclick=()=>{if(si>0){si--;renderTool();window.scrollTo(0,0);$('#wsTitle').focus({preventScroll:true})}};
-$('#next').onclick=()=>{if(si<cur.steps.length-1){si++;renderTool();window.scrollTo(0,0);$('#wsTitle').focus({preventScroll:true})}else{const c=cur.mine(S.ans[cur.id]);c.items=c.items.filter(i=>i[1]);if(c.items.length){S.cards[cur.id]=c;save();toast('Practice complete. Your card is in My plan.')}else{toast('Practice complete. You can return to this tool any time.')}cur=null;location.hash='plan'}};
+$('#next').onclick=()=>{if(si<cur.steps.length-1){si++;renderTool();window.scrollTo(0,0);$('#wsTitle').focus({preventScroll:true})}else{const c=cur.mine(S.ans[cur.id]);c.items=c.items.filter(i=>i[1]);if(c.items.length){S.cards[cur.id]=c;save();toast('Practice complete. Your card is in My plan.')}else{toast('Practice complete. You can return to this tool any time.')}const returnJourney=journeyContext?.tool===cur.id?journeyContext.id:null;cur=null;location.hash=returnJourney?'journey-'+returnJourney:'plan'}};
 $('#backAll').onclick=()=>{const g=cur&&groupOf(cur.id);location.hash=g?'group-'+g:'explore'};
 $('#calAdd').onclick=()=>{$('#sheet').hidden=true;calForm({days:[dIdx(new Date())],slot:slotNow()})};
 let lastHash='#explore';$('#hBack').onclick=()=>{location.hash=lastHash&&!lastHash.startsWith('#handout')?lastHash.slice(1):'explore'};
@@ -2708,7 +2791,8 @@ const validateBackup=txt=>{
  if(!d.sched.every(x=>record(x)&&str(x.id)&&/^[a-zA-Z0-9_-]+$/.test(x.id)&&tool(x.ws)&&Array.isArray(x.days)&&x.days.length&&x.days.every(n=>Number.isInteger(n)&&n>=0&&n<7)&&Number.isInteger(x.slot)&&x.slot>=0&&x.slot<4&&str(x.routine)))throw Error('schedule');
  if(!Object.values(d.done).every(x=>typeof x==='boolean'||x===1||x===0))throw Error('completion');
  if(d.hist!==undefined&&(!record(d.hist)||!Object.entries(d.hist).every(([k,v])=>tool(k)&&Array.isArray(v)&&v.every(r=>record(r)&&str(r.d)&&[r.a,r.b].every(n=>typeof n==='number'&&Number.isFinite(n)&&n>=0&&n<=10)))))throw Error('history');
- return {fav:d.fav,cards:d.cards,sched:d.sched,done:d.done,ans:d.ans,focus:d.focus.slice(0,2),why:str(d.why)?d.why:'',zoom:[0,1,2].includes(d.zoom)?d.zoom:0,onboarded:1,hist:d.hist||{}};
+ if(d.journeys!==undefined&&(!record(d.journeys)||!Object.entries(d.journeys).every(([id,marks])=>{const p=PATHWAYS.find(x=>x.id===id);return p&&Array.isArray(marks)&&new Set(marks).size===marks.length&&marks.every(tid=>p.steps.some(([k])=>k===tid))})))throw Error('journeys');
+ return {fav:d.fav,cards:d.cards,sched:d.sched,done:d.done,ans:d.ans,focus:d.focus.slice(0,2),why:str(d.why)?d.why:'',zoom:[0,1,2].includes(d.zoom)?d.zoom:0,onboarded:1,hist:d.hist||{},journeys:d.journeys||{}};
 };
 const restore=txt=>{let candidate;try{candidate=validateBackup(txt)}catch(e){toast('This backup is invalid or unsupported. Your current data was not changed.');return}if(!window.confirm('Restore this trusted backup? This replaces the data saved by this preview.'))return;const previous=S;S=candidate;if(!save()){S=previous;return}$('#bkIn').value='';toast('Your data is restored');renderPlan();renderWeek();checkRemind();applyZoom()};
 $('#bkRestore').onclick=()=>restore($('#bkIn').value);
