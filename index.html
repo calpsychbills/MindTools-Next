@@ -124,7 +124,7 @@ main,main.wrap{padding-block:28px 60px}
 </style>
 <main class="wrap">
 <section class="view" id="v-explore">
- <div class="hero2 slim next-hero"><div><p class="next-kicker">HEALTH PSYCHOLOGY FOR EVERYDAY LIFE</p><h2>Skills for your body and mind</h2><p>Short, practical tools from the IHPTP clinical toolkit, sorted into 8 groups. Pick a group to see its tools. Each tool has a worksheet you do here and a handout you can print.</p><a class="next-hero-link" href="#help-now">Find a skill for a difficult moment <span aria-hidden="true">→</span></a></div><svg class="next-hero-art" aria-hidden="true" focusable="false" viewBox="0 0 300 210" fill="none"><circle cx="216" cy="77" r="40" fill="#C7DEDF" opacity=".82"/><path d="M-20 134 Q62 70 147 130 T320 103 V230 H-20Z" fill="#719BB5"/><path d="M-20 158 Q76 100 158 157 T320 136 V230 H-20Z" fill="#85B4B7"/><path d="M-20 184 Q80 139 167 183 T320 161 V230 H-20Z" fill="#A7BDAE"/><path d="M-20 205 Q70 179 148 203 T320 191 V230 H-20Z" fill="#E5EDF3"/><path d="M-20 119 Q62 55 147 115 T320 88" stroke="#E5EDF3" stroke-width="1.5" opacity=".5"/></svg></div>
+ <div class="hero2 slim next-hero"><div><p class="next-kicker">HEALTH PSYCHOLOGY FOR EVERYDAY LIFE</p><h2>Skills for your body and mind</h2><p>Explore practical health psychology skills, guided exercises and printable handouts from the IHPTP clinical toolkit.</p><a class="next-hero-link" href="#help-now">Find a skill for a difficult moment <span aria-hidden="true">→</span></a></div><svg class="next-hero-art" aria-hidden="true" focusable="false" viewBox="0 0 300 210" fill="none"><circle cx="216" cy="77" r="40" fill="#C7DEDF" opacity=".82"/><path d="M-20 134 Q62 70 147 130 T320 103 V230 H-20Z" fill="#719BB5"/><path d="M-20 158 Q76 100 158 157 T320 136 V230 H-20Z" fill="#85B4B7"/><path d="M-20 184 Q80 139 167 183 T320 161 V230 H-20Z" fill="#A7BDAE"/><path d="M-20 205 Q70 179 148 203 T320 191 V230 H-20Z" fill="#E5EDF3"/><path d="M-20 119 Q62 55 147 115 T320 88" stroke="#E5EDF3" stroke-width="1.5" opacity=".5"/></svg></div>
  <h2 class="sech">What matters to you today?</h2><p class="next-intro muted">Choose a group of tools and explore at your own pace.</p>
  <div class="groups" id="groups"></div>
  <h3 class="sech">How every tool works</h3>
@@ -586,6 +586,41 @@ input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea{border-c
 }
 @media(max-width:360px){.groups{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.gcard,.tool,.btn,.chip{transition:none!important}.gcard:hover,.gcard:focus-visible,.tool:hover{transform:none}}
+}
+
+/* Preview round 2: a lighter, more compact introduction after desktop screenshot review. */
+@media screen {
+.top .wrap{padding-block:14px 0}
+.brand{gap:12px}
+.brand b{font-size:clamp(24px,3vw,28px)}
+.brand .tagl{font-size:14px}
+.brand span.next-preview{font-size:11px}
+nav{margin-top:10px;gap:4px}
+nav a{padding:10px 16px;min-height:44px}
+nav a.help{padding:9px 16px}
+main,main.wrap{padding-block:clamp(18px,2.5vw,28px) 64px}
+.hero2.slim.next-hero{grid-template-columns:minmax(0,1.8fr) minmax(0,.75fr);gap:18px;padding:clamp(20px,3vw,30px);min-height:0;align-items:center;border-radius:22px;margin-bottom:12px}
+.next-hero h2{font-size:clamp(26px,3.4vw,36px);max-width:24ch;line-height:1.15;margin:.22em 0 .35em}
+.next-hero p{max-width:54ch;line-height:1.45}
+.next-hero .next-kicker{font-size:11px;letter-spacing:.08em}
+.next-hero-link{margin-top:9px;min-height:44px;line-height:1.35}
+.next-hero-art{max-width:250px;width:100%;max-height:164px;margin:0 auto;align-self:center}
+.sech{margin:24px 0 5px}
+.next-intro{margin-bottom:12px}
+.groups{margin:12px 0;gap:14px}
+.gcard{padding:17px;min-height:132px;gap:12px}
+@media(max-width:650px){
+ .top .wrap{padding-block:12px 0}
+ .brand span.next-preview{margin-top:0}
+ nav{margin-top:8px}
+ nav a{padding:10px;min-height:44px}
+ nav a.help{padding:9px 10px}
+ .hero2.slim.next-hero{grid-template-columns:1fr;gap:4px;padding:20px}
+ .next-hero h2{max-width:24ch}
+ .next-hero-art{max-width:160px;height:66px;margin:0 0 -12px auto}
+ .gcard{padding:14px;min-height:0}
+}
+@media(max-width:380px){.next-hero-art{display:none}}
 }
 </style>
 
