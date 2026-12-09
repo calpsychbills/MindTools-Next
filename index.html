@@ -170,20 +170,21 @@ main,main.wrap{padding-block:28px 60px}
 .why{width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
 </style>
 <section class="view" id="v-plan">
- <h2>My plan</h2>
- <p class="muted">This is yours. Change it any time.</p>
- <div class="panel">
+ <div class="next-space-head"><p class="next-ws-eyebrow">YOUR PERSONAL SPACE</p><h2>My plan</h2><p class="muted">This is yours. Change it any time. Make room for what matters to you.</p><div class="row"><a class="btn" href="#calendar">Plan my week →</a><a class="btn ghost" href="#explore">Explore tools</a></div></div>
+ <div class="panel today next-today"><h3>Today’s practice</h3><div id="today"></div></div>
+ <div class="panel next-focus">
   <h3>What do I want help with?</h3>
   <p class="small muted">Pick 1 or 2. We'll point you to tools that fit.</p>
   <div class="row" id="focus"></div>
-  <h3 style="margin-top:18px">Why does this matter to me?</h3>
+  <h3 style="margin-top:18px"><label for="why">Why does this matter to me?</label></h3>
   <input class="why" id="why" placeholder="For example: to play with my grandkids">
  </div>
- <div class="panel today"><h3>Today</h3><div id="today"></div></div>
- <div class="panel"><h3>My favorite tools</h3><div id="favs"></div></div>
- <div class="panel"><h3>My progress</h3><p class="small muted">Before and after ratings from tools you practice. Lower after means the skill helped.</p><div id="prog"></div></div>
- <div class="panel"><h3>My cards</h3><p class="small muted">Cards you made in the worksheets. Share them with your care team at your next visit.</p><div class="cards" id="mycards"></div></div>
- <div class="panel data"><h3>My data</h3><p class="small muted">Your answers live only on this device. Make a backup so you don't lose them, or erase everything.</p>
+ <div class="next-space-grid">
+  <div class="panel next-favorites"><h3>My favorite tools</h3><div id="favs"></div></div>
+  <div class="panel next-cards"><h3>My cards</h3><p class="small muted">Cards you made in the worksheets. Share them with your care team at your next visit if you wish.</p><div class="cards" id="mycards"></div></div>
+ </div>
+ <div class="panel next-progress-panel"><h3>My practice reflections</h3><p class="small muted">These before and after ratings show how you felt during a practice. Progress can also mean making room for difficult feelings, having more choice in how you respond, or doing something that matters to you.</p><div id="prog"></div></div>
+ <div class="panel data"><h3>My data</h3><p class="small muted">This preview stores your answers in your browser. Use fictional information during testing. Backup files may contain sensitive answers; store them securely. You can erase the data saved by this copy.</p>
   <div class="row"><button class="btn ghost" id="bkCopy"><svg aria-hidden="true" class="lucide lucide-upload" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="17 8 12 3 7 8" /> <line x1="12" x2="12" y1="3" y2="15" /> </svg> Copy backup</button><button class="btn ghost" id="bkFile"><svg aria-hidden="true" class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /> </svg> Save backup file</button></div>
   <details style="margin-top:12px"><summary><b>Restore from a backup</b></summary><textarea id="bkIn" placeholder="Paste your backup here"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="bkRestore">Restore</button><label class="btn ghost" style="display:inline-flex;align-items:center">Open backup file<input type="file" id="bkOpen" accept=".json,application/json" hidden></label></div></details>
   <div class="row" style="margin-top:14px"><button class="btn ghost" id="wipe" style="border-color:var(--coral);color:var(--coral)"><svg aria-hidden="true" class="lucide lucide-trash-2" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" /> </svg> Erase all my data</button></div>
@@ -220,12 +221,12 @@ main,main.wrap{padding-block:28px 60px}
 @media(max-width:600px){.wk .slot{width:58px;font-size:12px}.wk th{font-size:12px}.ev{font-size:11px;padding:3px}}
 </style>
 <section class="view" id="v-calendar">
- <div class="ws-top"><h2 style="margin:0">My week</h2><button class="btn coral" id="calAdd">+ Add a tool to my week</button></div>
- <p class="muted">Plan when you will practice. Tap <b>+</b> on any day to add a tool there. Tap a planned tool to start it or mark it done.</p>
+ <div class="next-space-head"><p class="next-ws-eyebrow">MAKE SPACE FOR PRACTICE</p><h2>My week</h2><p class="muted">Choose a time for the skills that matter to you. You can change your plans whenever you need.</p><div class="row"><button class="btn" id="calAdd">+ Add a tool to my week</button><a class="btn ghost" href="#plan">My plan</a></div></div>
+ <p class="muted next-calendar-intro">Tap <b>+</b> on any day to add a tool there. Tap a planned tool to start it or mark it done.</p>
  <div class="panel" id="calForm" hidden></div>
  <div class="panel today" id="calToday"></div>
- <div class="wkwrap"><table class="wk" id="week"></table></div>
- <div class="agenda" id="agenda"></div>
+ <div class="next-calendar-frame"><h3>My practice calendar</h3><div class="wkwrap"><table class="wk" id="week" aria-label="Weekly practice schedule"></table></div>
+ <div class="agenda" id="agenda"></div></div>
  <div class="panel sched"><h3>Everything I have planned</h3><div id="schedList"></div>
  <p class="small muted">Reminders: when you open MindTools, a bar at the top shows anything planned for now that you have not done yet. MindTools cannot send phone notifications yet.</p></div>
  <div class="sheet" id="sheet" hidden role="dialog" aria-label="Planned tool"></div>
@@ -783,6 +784,46 @@ main,main.wrap{padding-block:clamp(18px,2.5vw,28px) 64px}
  #v-tool .stage .dgl li .dgb{width:32px;height:32px}
  #v-tool .stage .fig.dg .tapnote{position:sticky;left:0}
 }
+}
+
+/* Round 5: personal therapeutic workspace. Preserve the existing scheduling and saving logic. */
+@media screen {
+.next-space-head{background:var(--sky);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,32px);margin-bottom:18px}
+.next-space-head h2{color:var(--blue);margin:0;font-size:clamp(28px,4vw,38px)}
+.next-space-head p.muted{max-width:64ch;margin:8px 0 18px}
+.next-space-head a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+:is(#v-plan,#v-calendar) .panel h3,.next-calendar-frame h3{color:var(--blue);font-size:clamp(20px,3vw,24px);line-height:1.3}
+:is(#v-plan,#v-calendar) .today{border-left:4px solid var(--blue)}
+#v-plan .next-focus{background:var(--soft-sage)}
+#v-plan #focus .chip{background:var(--card);border:1px solid var(--line);font-size:16px}
+#v-plan #focus .chip[aria-pressed=true]{color:var(--bg);background:var(--blue);border-color:var(--blue)}
+#v-plan .why{background:var(--card);border:1px solid var(--line);min-height:52px}
+.next-space-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px;align-items:start}
+.next-space-grid .panel{min-width:0}
+.next-favorites #favs .row{display:grid;grid-template-columns:1fr}
+.next-favorites #favs .btn{text-align:left;overflow-wrap:anywhere}
+.next-cards .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.next-cards .pcard{border:1px solid var(--line);box-shadow:var(--shadow);border-radius:18px}
+.next-progress-panel{background:var(--card)}
+.next-progress-panel .progrow{padding-block:14px}
+#v-plan .data{box-shadow:none}
+#v-plan .data .btn{white-space:normal}
+.next-calendar-intro{margin:12px 0}
+.next-calendar-frame{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(14px,3vw,24px);margin:18px 0;box-shadow:var(--shadow)}
+.next-calendar-frame .wk{border-spacing:5px}
+.next-calendar-frame .wk td{background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:64px}
+.next-calendar-frame .wk td.tcol{background:var(--sky)}
+.next-calendar-frame .wk th.now{color:var(--blue)}
+.next-calendar-frame .wk td.now{outline:2px solid var(--blue);outline-offset:1px}
+.next-calendar-frame .ev{min-height:44px;background:var(--sky);color:var(--blue);border:1px solid var(--line);padding:6px}
+.next-calendar-frame .ev.d{background:var(--soft-sage);color:var(--ink);border-color:var(--ok)}
+.next-calendar-frame .addc{min-height:44px;color:var(--mute);opacity:1}
+.next-calendar-frame .aday{border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.next-calendar-frame .aday.tday{background:var(--sky);border:2px solid var(--blue)}
+.next-calendar-frame .aday h4{color:var(--blue)}
+#v-calendar .sheet{border-top-color:var(--blue);border-radius:20px 20px 0 0}
+@media(max-width:700px){.next-space-grid{grid-template-columns:1fr;gap:0}}
+@media(max-width:760px){.next-calendar-frame .wkwrap{display:none}.next-calendar-frame .agenda{display:grid;gap:10px}}
 }
 </style>
 
