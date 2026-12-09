@@ -68,12 +68,13 @@ nav a.help{margin-inline-start:auto;background:var(--coral);border-radius:12px;m
 .remind.on{display:block}
 .remind .wrap{padding-block:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 </style>
+<a class="next-skip" href="#main-content">Skip to main content</a>
 <header class="top">
  <svg class="next-brand-flow" aria-hidden="true" focusable="false" viewBox="0 0 360 155" preserveAspectRatio="none" fill="none"><circle cx="300" cy="35" r="30" fill="#719BB5" opacity=".48"/><g opacity=".35"><path d="M0 86 Q90 26 180 90 T360 64 V155 H0Z" fill="#719BB5"/><path d="M0 108 Q90 65 180 111 T360 90 V155 H0Z" fill="#85B4B7"/><path d="M0 130 Q90 103 180 132 T360 117 V155 H0Z" fill="#A7BDAE"/></g></svg>
  <div class="wrap">
   <div class="brand">
    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#fff" opacity=".14"/><circle cx="22" cy="22" r="13" stroke="#fff" stroke-width="3.2" fill="none"/><path d="M6 23h9l3-7 5 13 3-6h12" stroke="#ff9a7c" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-   <div><b>MindTools</b><span class="tagl">Healthy Minds, Healthy Bodies, Healthy Communities</span><span class="next-preview">Design preview · build 9</span></div>
+   <div><b>MindTools</b><span class="tagl">Healthy Minds, Healthy Bodies, Healthy Communities</span><span class="next-preview">Design preview · build 10</span></div>
    <button class="tsz" id="tsz" aria-label="Change text size">A<span>+</span></button>
   </div>
   <nav id="nav">
@@ -123,7 +124,8 @@ main,main.wrap{padding-block:28px 60px}
 .soon{margin-top:34px;padding:18px;border:2px dashed var(--line);border-radius:18px}
 .soon .row span{background:var(--sky);padding:6px 12px;border-radius:999px;font-size:15px}
 </style>
-<main class="wrap">
+<main class="wrap" id="main-content" tabindex="-1">
+ <div class="next-storage" id="storageWarning" role="status" hidden></div>
 <section class="view" id="v-explore">
  <div class="hero2 slim next-hero"><div><p class="next-kicker">HEALTH PSYCHOLOGY FOR EVERYDAY LIFE</p><h2>Skills for your body and mind</h2><p>Practical skills for health, healing and meaningful living.</p><a class="next-hero-link" href="#help-now">Find a skill for a difficult moment <span aria-hidden="true">→</span></a></div></div>
  <h2 class="sech">What matters to you today?</h2><p class="next-intro muted">Choose a group of tools and explore at your own pace.</p>
@@ -453,7 +455,7 @@ svg text.said{outline:none;fill:#c94a2b!important}
 </style>
 <section class="view" id="v-tool">
  <div class="ws-top"><button class="btn ghost" id="backAll">All tools</button><span class="muted small" id="wsMeta"></span></div>
- <div class="next-ws-heading"><p class="next-ws-eyebrow">YOUR GUIDED PRACTICE</p><h2 id="wsTitle"></h2><p class="next-ws-sub">Take this one step at a time, at a pace that works for you.</p></div>
+ <div class="next-ws-heading"><p class="next-ws-eyebrow">YOUR GUIDED PRACTICE</p><h2 id="wsTitle" tabindex="-1"></h2><p class="next-ws-sub">Take this one step at a time, at a pace that works for you.</p></div>
  <div class="next-journey"><div class="next-journey-top"><span id="nextPhase"></span><span id="nextCount"></span></div><div class="next-progress" role="progressbar" aria-label="Current worksheet step" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="nextProgress"><span id="nextFill"></span></div><div class="steps" id="steps" aria-label="Learning stages"></div></div>
  <div class="safety" id="safety" hidden role="alert"></div>
  <div class="stage" id="stage"></div>
@@ -885,6 +887,10 @@ main,main.wrap{padding-block:clamp(18px,2.5vw,28px) 64px}
 
 /* Round 9: optional reflection on therapeutic learning, beyond symptom ratings. */
 @media screen{.next-clinical-reflection{background:var(--soft-sage);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:18px}.next-clinical-reflection h4{font-size:18px;margin:0 0 8px;color:var(--blue)}.next-clinical-reflection textarea{margin-top:8px;background:var(--card)}}
+
+/* Build 10: technical reliability, accessible navigation and storage failure notice. */
+@media screen{.next-skip{position:absolute;z-index:100;top:8px;left:8px;padding:12px;background:#fff;color:#214B70;border:2px solid #214B70;border-radius:8px;transform:translateY(-150%)}.next-skip:focus{transform:none}.next-storage{background:var(--coralBg);border:2px solid var(--coral);border-radius:12px;padding:14px;margin-bottom:14px;font-weight:700}.next-storage[hidden]{display:none}.toast{z-index:80;width:max-content;max-width:calc(100% - 24px);overflow-wrap:anywhere}.onb{overscroll-behavior:contain}.onb>div{overscroll-behavior:contain}.next-empty-link{white-space:normal}}
+@media print{.next-skip,.next-storage{display:none!important}}
 </style>
 
 <section class="view about" id="v-about">
@@ -893,7 +899,7 @@ main,main.wrap{padding-block:clamp(18px,2.5vw,28px) 64px}
  <h3>Not a crisis service</h3>
  <p>MindTools is not monitored and does not replace care from your doctor or care team. If you are in danger, call <b>911</b>. If you are thinking about hurting yourself, call or text <b>988</b> (Suicide &amp; Crisis Lifeline), any time.</p>
  <h3>Your privacy</h3>
- <ul><li>There are no accounts and no server. Everything you type stays in this browser, on this device.</li><li>Nothing is sent to your clinic or anyone else. If you want your care team to see something, use "Copy to share" or print your handout.</li><li>On a shared device, anyone who opens MindTools can see your answers. You can erase them any time under My plan → My data.</li><li>Some browsers erase website data you have not used for a while. Installing MindTools on your home screen, or making a backup, protects your answers.</li></ul>
+ <ul><li>This public design preview has no patient account or clinical monitoring. Use fictional information only. Answers are stored in this browser and are not sent to your clinic by this app.</li><li>Browser storage is not an encrypted clinical record. Other users of the device or scripts on the same web origin may be able to access it. The original and preview share a web origin.</li><li>Read-aloud uses only voices reported as local by the browser; if no local voice is available, read-aloud is unavailable. Clipboard, print and backup files can disclose your answers outside the app.</li><li>Website data can be erased by the browser or device. Backups are not encrypted by MindTools. Store them securely, and restore only a backup you created and trust. You can erase this copy’s saved data under My plan → My data.</li></ul>
  <h3>Clinical content</h3>
  <p>Version 1.5 (December 2026). Content is a draft pending clinical review by the IHPTP team.</p>
  <h3>Credits and licenses</h3>
@@ -901,7 +907,7 @@ main,main.wrap{padding-block:clamp(18px,2.5vw,28px) 64px}
  <pre id="lucLic"></pre>
 </section>
 <section class="view" id="v-handout"><div class="ws-top"><button class="btn ghost" id="hBack">Back</button><button class="btn" id="hPrint">Print or save as PDF</button></div><p class="small muted">Your answers from the worksheet are filled in. Blank lines can be filled in by hand.</p><article class="paper" id="paper"></article></section>
-<p class="small muted foot" style="margin-top:40px"><span id="install"></span><a href="#about">About and privacy</a> · Prototype. Worksheets adapted in plain language from the IHPTP Brief Health Psychology Treatment Tools. Your answers stay in this browser only. This is not a substitute for care from your team.</p>
+<p class="small muted foot" style="margin-top:40px"><span id="install"></span><a href="#about">About and privacy</a> · Design preview. Worksheets adapted in plain language from the IHPTP Brief Health Psychology Treatment Tools. Use fictional information only. This is not a substitute for care from your team.</p>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div class="onb" id="onb" hidden><div role="dialog" aria-modal="true" aria-labelledby="onbT">
@@ -921,18 +927,20 @@ main,main.wrap{padding-block:clamp(18px,2.5vw,28px) 64px}
 <script>
 {
 const KEY='mindtools-next.v1';
-let S={fav:[],cards:{},sched:[],done:{},ans:{},focus:[],why:''};
-try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const emptyState=()=>({fav:[],cards:{},sched:[],done:{},ans:{},focus:[],why:''});
+let S=emptyState(),storageProblem=false;
+const storageWarning=(message)=>{storageProblem=!!message;const n=document.getElementById('storageWarning');if(n){n.hidden=!message;n.textContent=message||''}};
+try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);if(!d||typeof d!=='object'||Array.isArray(d))throw Error('invalid storage');S=Object.assign(emptyState(),d)}}catch(e){storageWarning('Saved data could not be read. Do not enter private information. You can use a secure backup or try another browser.')}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));storageWarning('');return true}catch(e){storageWarning('Changes could not be saved to this browser. Keep this page open and use My plan → My data to save a backup.');return false}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
-const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.9;speechSynthesis.speak(u)}catch(e){toast('Read-aloud is not available here')}};
+const say=(t,rate=.9,pitch=1)=>{try{const voices=speechSynthesis.getVoices().filter(v=>v.localService===true);const v=voices.find(v=>/^en(-|$)/i.test(v.lang))||voices[0];if(!v){toast('No on-device voice is available. Read or say the words yourself.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t));u.voice=v;u.lang=v.lang;u.rate=rate;u.pitch=pitch;speechSynthesis.speak(u)}catch(e){toast('Read-aloud is not available here')}};
 const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const dIdx=d=>(d.getDay()+6)%7;
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const SLOTS=['Morning','Midday','Evening','Bedtime'];
 const slotNow=()=>{const h=new Date().getHours();return h<11?0:h<15?1:h<20?2:3};
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+let tt;function toast(m){const t=$('#toast');t.textContent=storageProblem?'Changes may not be saved. See the storage notice.':m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
 const SPK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const HEART='<svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>';
 const IC={
@@ -1490,7 +1498,7 @@ function defuseTry(el,A){
  <div class="row" style="margin:12px 0"><button class="chip" data-m="0" aria-pressed="${A.dm===0}">I’m having the thought that…</button><button class="chip" data-m="1" aria-pressed="${A.dm===1}">Say it in a silly voice</button><button class="chip" data-m="2" aria-pressed="${A.dm===2}">Leaves on a stream</button></div><div class="stream" id="ds" aria-live="polite"></div>`;
  const T0=()=>(A.tug||'').trim()||'I can’t do anything right';
  const draw=()=>{const raw=T0(),t=esc(raw),lc=esc(raw.charAt(0).toLowerCase()+raw.slice(1)),box=el.querySelector('#ds');
-  if(A.dm===1){box.innerHTML=`<p>Tap to hear your thought in a silly cartoon voice. Notice that it is just words.</p><button class="btn" id="sv">Play the silly voice</button>`;box.querySelector('#sv').onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(raw);u.pitch=2;u.rate=1.4;speechSynthesis.speak(u)}catch(e){toast('Sound is not available here. Try saying it out loud like a cartoon character.')}}}
+  if(A.dm===1){box.innerHTML=`<p>Tap to hear your thought in a silly cartoon voice. Notice that it is just words.</p><button class="btn" id="sv">Play the silly voice</button>`;box.querySelector('#sv').onclick=()=>{say(raw,1.4,2)}}
   else if(A.dm===2){box.innerHTML=`<p>Picture a leaf floating down a stream. Put the thought on the leaf, and watch it float away.</p><div class="river"><span class="leaf">${ic('leaf',20)} ${t}</span></div><button class="btn ghost" id="again">Float another</button>`;box.querySelector('#again').onclick=()=>draw()}
   else box.innerHTML=`<div class="out" style="font-weight:400">${t}</div><div class="out" style="margin-top:8px;font-weight:400">I’m having the thought that ${lc}</div><div class="out" style="margin-top:8px">I notice I’m having the thought that ${lc}</div><p class="small muted" style="margin-top:8px">Notice how each step puts a little space between you and the thought.</p>`};
  el.querySelector('#dt').oninput=e=>{A.tug=e.target.value;save();if(A.dm!==2)draw()};
@@ -2345,14 +2353,15 @@ function toggleFav(id){S.fav=S.fav.includes(id)?S.fav.filter(x=>x!==id):[...S.fa
 function route(){
  let h=location.hash.slice(1)||'explore';
  if(h.startsWith('tool-')){const id=h.slice(5);if(!cur||cur.id!==id){cur=T.find(t=>t.id===id);si=0;if(cur)S.ans[id]=S.ans[id]||{}}if(!cur)h='explore'}
+ if(!['explore','plan','calendar','help-now','about'].includes(h)&&!h.startsWith('tool-')&&!h.startsWith('handout-')&&!h.startsWith('group-'))h='explore';
  let hid=null;if(h.startsWith('handout-')){hid=h.slice(8);if(!H[hid])h='explore'}
  let gid=null;if(h.startsWith('group-')){gid=h.slice(6);if(!GROUPS.find(g=>g.id===gid))h='explore'}
  const v=h.startsWith('tool-')?'tool':h.startsWith('handout-')?'handout':h.startsWith('group-')?'group':h;
  if(v!=='tool')clearInterval($('#stage')._tm);
+ try{speechSynthesis.cancel()}catch(e){}
  $('#sheet').hidden=true;$('#calForm').hidden=true;
  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
  if(!document.querySelector('.view.on')){$('#v-explore').classList.add('on')}
- document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===v)||a.removeAttribute('aria-current'));
  document.querySelectorAll('#nav a').forEach(a=>(a.dataset.v===v||(v==='group'&&a.dataset.v==='explore'))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(v==='about'){try{fetch('licenses/lucide-ISC.txt').then(r=>r.ok?r.text():'').then(t=>{$('#lucLic').textContent=t;$('#lucLic').hidden=!t}).catch(()=>{$('#lucLic').hidden=true})}catch(e){}}
  if(v==='explore')renderExplore();if(v==='group')renderGroup(gid);if(v==='plan')renderPlan();if(v==='calendar')renderWeek();if(v==='help-now')renderHelp();if(v==='tool')renderTool();if(v==='handout')renderHandout(hid);
@@ -2368,8 +2377,8 @@ function checkRemind(){
 }
 $('#remindGo').onclick=()=>{snoozed=true;checkRemind();openTool(remindTool)};
 $('#remindLater').onclick=()=>{snoozed=true;checkRemind();setTimeout(()=>{snoozed=false;checkRemind()},30*60000)};
-$('#prev').onclick=()=>{if(si>0){si--;renderTool();window.scrollTo(0,0)}};
-$('#next').onclick=()=>{if(si<cur.steps.length-1){si++;renderTool();window.scrollTo(0,0)}else{const c=cur.mine(S.ans[cur.id]);c.items=c.items.filter(i=>i[1]);if(c.items.length){S.cards[cur.id]=c;save();toast('Practice complete. Your card is in My plan.')}else{toast('Practice complete. You can return to this tool any time.')}cur=null;location.hash='plan'}};
+$('#prev').onclick=()=>{if(si>0){si--;renderTool();window.scrollTo(0,0);$('#wsTitle').focus({preventScroll:true})}};
+$('#next').onclick=()=>{if(si<cur.steps.length-1){si++;renderTool();window.scrollTo(0,0);$('#wsTitle').focus({preventScroll:true})}else{const c=cur.mine(S.ans[cur.id]);c.items=c.items.filter(i=>i[1]);if(c.items.length){S.cards[cur.id]=c;save();toast('Practice complete. Your card is in My plan.')}else{toast('Practice complete. You can return to this tool any time.')}cur=null;location.hash='plan'}};
 $('#backAll').onclick=()=>{const g=cur&&groupOf(cur.id);location.hash=g?'group-'+g:'explore'};
 $('#calAdd').onclick=()=>{$('#sheet').hidden=true;calForm({days:[dIdx(new Date())],slot:slotNow()})};
 let lastHash='#explore';$('#hBack').onclick=()=>{location.hash=lastHash&&!lastHash.startsWith('#handout')?lastHash.slice(1):'explore'};
@@ -2394,20 +2403,34 @@ const RISK=/\b(kill(ing)? myself|suicid\w*|end(ing)? (it all|my life)|want(ed)? 
 let safetyShown=false;
 document.addEventListener('input',e=>{const x=e.target;if(!(x.matches&&x.matches('textarea,input.txt,.why')))return;if(RISK.test(x.value||'')&&!safetyShown){safetyShown=true;const sb=$('#safety');sb.innerHTML=`${ic('heart',24)}<div><p><b>It sounds like you may be going through something really hard.</b> You don't have to handle it alone.</p><p>Call or text <b>988</b> (Suicide &amp; Crisis Lifeline), any time, day or night. If you are in danger right now, call <b>911</b>. Please also tell your care team how you are feeling.</p><div class="row"><a class="btn coral" href="#help-now">Help now</a><button class="btn ghost" id="sbOk">Keep going</button></div></div>`;sb.hidden=false;sb.scrollIntoView({behavior:'smooth',block:'center'});$('#sbOk').onclick=()=>{sb.hidden=true}}});
 const ZOOMS=[1,1.15,1.3];
-const applyZoom=()=>{const z=ZOOMS[S.zoom||0];document.querySelector('main').style.zoom=z;$('#tsz').setAttribute('aria-label',`Text size ${Math.round(z*100)} percent. Tap to change.`)};
+const applyZoom=()=>{const z=ZOOMS[S.zoom||0]||1;document.querySelector('main').style.zoom=z;$('#tsz').setAttribute('aria-label',`Text size ${Math.round(z*100)} percent. Tap to change.`)};
 $('#tsz').onclick=()=>{S.zoom=((S.zoom||0)+1)%ZOOMS.length;save();applyZoom();toast(['Normal text','Larger text','Largest text'][S.zoom])};applyZoom();
 function showOnb(){const o=$('#onb');$('#onbF').innerHTML=FOCUS.map(f=>`<button class="chip" data-of="${f[0]}" aria-pressed="${S.focus.includes(f[0])}">${f[0]}</button>`).join('');o.hidden=false;
  o.querySelectorAll('[data-of]').forEach(b=>b.onclick=()=>{const f=b.dataset.of;S.focus=S.focus.includes(f)?S.focus.filter(x=>x!==f):[...S.focus,f].slice(-2);o.querySelectorAll('[data-of]').forEach(x=>x.setAttribute('aria-pressed',S.focus.includes(x.dataset.of)))});
- const done=()=>{S.onboarded=1;save();o.hidden=true};$('#onbGo').onclick=()=>{done();location.hash='explore';route()};$('#onbAbout').onclick=done;setTimeout(()=>$('#onbGo').focus(),50)}
+ const background=[document.querySelector('.top'),document.querySelector('main'),$('#remind'),document.querySelector('.next-skip')];background.forEach(n=>{if(n)n.inert=true});
+ const trap=e=>{if(e.key!=='Tab')return;const a=[...o.querySelectorAll('button:not([disabled]),a[href]')].filter(x=>x.getClientRects().length);if(!a.length)return;const first=a[0],last=a[a.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}};o.addEventListener('keydown',trap);
+ const done=()=>{S.onboarded=1;save();o.hidden=true;background.forEach(n=>{if(n)n.inert=false});o.removeEventListener('keydown',trap);document.querySelector('main').focus({preventScroll:true})};$('#onbGo').onclick=()=>{done();location.hash='explore';route()};$('#onbAbout').onclick=done;setTimeout(()=>$('#onbGo').focus(),50)}
 if(!S.onboarded)showOnb();
 const backupText=()=>JSON.stringify({app:'MindTools',version:1,saved:new Date().toISOString(),data:S});
 $('#bkCopy').onclick=()=>{try{navigator.clipboard.writeText(backupText()).then(()=>toast('Backup copied. It may contain sensitive information. Store it securely.'),()=>toast('Copy is not available here. Try "Save backup file."'))}catch(e){toast('Copy is not available here. Try "Save backup file."')}};
-$('#bkFile').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backupText()],{type:'application/json'}));a.download='mindtools-backup-'+dk(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();toast('Your backup file should be downloading. If nothing happens, use "Copy backup" instead.')}catch(e){toast('Saving files is not available here. Try "Copy backup."')}};
-const restore=txt=>{try{const o=JSON.parse(txt),d=o&&o.data?o.data:o;if(!d||typeof d!=='object'||!('ans' in d||'cards' in d))throw 0;S=Object.assign({fav:[],cards:{},sched:[],done:{},ans:{},focus:[],why:''},d);save();toast('Your data is restored');renderPlan();applyZoom()}catch(e){toast('That does not look like a MindTools backup')}};
+$('#bkFile').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backupText()],{type:'application/json'}));a.download='mindtools-next-backup-'+dk(new Date())+'.json';document.body.appendChild(a);a.click();const url=a.href;a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Your backup file should be downloading. If nothing happens, use "Copy backup" instead.')}catch(e){toast('Saving files is not available here. Try "Copy backup."')}};
+const validateBackup=txt=>{
+ if(typeof txt!=='string'||txt.length>8*1024*1024)throw Error('size');
+ const o=JSON.parse(txt,(k,v)=>{if(['__proto__','prototype','constructor'].includes(k))throw Error('key');return v});
+ const d=o&&o.data?o.data:o,record=x=>!!x&&typeof x==='object'&&!Array.isArray(x),tool=id=>T.some(t=>t.id===id),str=x=>typeof x==='string';
+ if(!record(d)||!record(d.ans)||!record(d.cards)||!Array.isArray(d.fav)||!Array.isArray(d.sched)||!record(d.done)||!Array.isArray(d.focus))throw Error('shape');
+ if(!d.fav.every(tool)||!d.focus.every(x=>FOCUS.some(f=>f[0]===x))||!Object.entries(d.ans).every(([k,v])=>tool(k)&&record(v)))throw Error('tool');
+ if(!Object.entries(d.cards).every(([k,c])=>tool(k)&&record(c)&&str(c.title)&&Array.isArray(c.items)&&c.items.every(i=>Array.isArray(i)&&i.length===2&&str(i[0])&&['string','number'].includes(typeof i[1]))))throw Error('card');
+ if(!d.sched.every(x=>record(x)&&str(x.id)&&/^[a-zA-Z0-9_-]+$/.test(x.id)&&tool(x.ws)&&Array.isArray(x.days)&&x.days.length&&x.days.every(n=>Number.isInteger(n)&&n>=0&&n<7)&&Number.isInteger(x.slot)&&x.slot>=0&&x.slot<4&&str(x.routine)))throw Error('schedule');
+ if(!Object.values(d.done).every(x=>typeof x==='boolean'||x===1||x===0))throw Error('completion');
+ if(d.hist!==undefined&&(!record(d.hist)||!Object.entries(d.hist).every(([k,v])=>tool(k)&&Array.isArray(v)&&v.every(r=>record(r)&&str(r.d)&&[r.a,r.b].every(n=>typeof n==='number'&&Number.isFinite(n)&&n>=0&&n<=10)))))throw Error('history');
+ return {fav:d.fav,cards:d.cards,sched:d.sched,done:d.done,ans:d.ans,focus:d.focus.slice(0,2),why:str(d.why)?d.why:'',zoom:[0,1,2].includes(d.zoom)?d.zoom:0,onboarded:1,hist:d.hist||{}};
+};
+const restore=txt=>{let candidate;try{candidate=validateBackup(txt)}catch(e){toast('This backup is invalid or unsupported. Your current data was not changed.');return}if(!window.confirm('Restore this trusted backup? This replaces the data saved by this preview.'))return;const previous=S;S=candidate;if(!save()){S=previous;return}$('#bkIn').value='';toast('Your data is restored');renderPlan();renderWeek();checkRemind();applyZoom()};
 $('#bkRestore').onclick=()=>restore($('#bkIn').value);
-$('#bkOpen').onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)f.text().then(restore)};
+$('#bkOpen').onchange=e=>{const f=e.target.files&&e.target.files[0];if(f){if(f.size>8*1024*1024){toast('Backup is too large.');return}f.text().then(restore,()=>toast('Could not read this backup file.'));e.target.value=''}};
 let wipeArm=false;$('#wipe').onclick=e=>{const b=e.currentTarget;if(!wipeArm){wipeArm=true;b.textContent='Tap again to erase everything';setTimeout(()=>{wipeArm=false;b.innerHTML=`${ic('trash-2',20)} Erase all my data`},5000);return}
- try{localStorage.removeItem(KEY)}catch(err){}S={fav:[],cards:{},sched:[],done:{},ans:{},focus:[],why:'',onboarded:1};save();wipeArm=false;b.innerHTML=`${ic('trash-2',20)} Erase all my data`;renderPlan();checkRemind();applyZoom();toast('All your data was erased from this device')};
+ try{localStorage.removeItem(KEY)}catch(err){storageWarning('Could not erase browser data. Use your browser site-data settings.');return}S=Object.assign(emptyState(),{onboarded:1});storageWarning('');$('#bkIn').value='';wipeArm=false;b.innerHTML=`${ic('trash-2',20)} Erase all my data`;renderPlan();checkRemind();applyZoom();toast('Saved data for this preview was erased. External backup files are not deleted.')};
 
 
 /* ---------- shared engine: loop control, progress history, tap to hear ---------- */
@@ -2455,7 +2478,8 @@ H.beliefs.key='A thought can be accurate even if painful. Consider evidence, act
 H.assert.note='Use these skills only when safe. If you face threats or coercion, prioritize safety and support.';
 H.givefast.note=H.assert.note;
 for(const id of ['breath','ground','relax','defuse']){if(T.some(t=>t.id===id))wrapMine(id,(A,it)=>[...it,['What I noticed or learned',A.practiceReflection||'']])}
-addEventListener('hashchange',route);
+document.querySelector('.next-skip').addEventListener('click',e=>{e.preventDefault();document.querySelector('main').focus()});
+addEventListener('hashchange',()=>{route();if($('#onb').hidden)document.querySelector('main').focus({preventScroll:true})});
 route();checkRemind();setInterval(checkRemind,60000);
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{})}catch(e){}
 let deferred=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;const s=$('#install');s.innerHTML='<button class="btn" id="inst" style="margin:0 0 12px">Install MindTools on this device</button><br>';$('#inst').onclick=()=>{deferred.prompt();deferred=null;s.innerHTML=''}});
