@@ -74,7 +74,7 @@ nav a.help{margin-inline-start:auto;background:var(--coral);border-radius:12px;m
  <div class="wrap">
   <div class="brand">
    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#fff" opacity=".14"/><circle cx="22" cy="22" r="13" stroke="#fff" stroke-width="3.2" fill="none"/><path d="M6 23h9l3-7 5 13 3-6h12" stroke="#ff9a7c" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-   <div><a class="next-home-link" href="#welcome" aria-label="MindTools welcome page"><b>MindTools</b></a><span class="tagl">Healthy Minds, Healthy Bodies, Healthy Communities</span><span class="next-preview">Design preview · build 16</span></div>
+   <div><a class="next-home-link" href="#welcome" aria-label="MindTools welcome page"><b>MindTools</b></a><span class="tagl">Healthy Minds, Healthy Bodies, Healthy Communities</span><span class="next-preview">Design preview · build 17</span></div>
    <button class="tsz" id="tsz" aria-label="Change text size">A<span>+</span></button>
   </div>
   <nav id="nav">
@@ -135,7 +135,7 @@ main,main.wrap{padding-block:28px 60px}
    <p class="next-landing-tag">Healthy Minds, Healthy Bodies,<br> Healthy Communities</p>
    <div class="next-landing-actions"><a class="btn" href="#explore">Explore tools</a><a class="btn ghost" href="#plan">My plan</a></div>
    <a class="next-landing-help" href="#help-now">Need help now?</a>
-   <p class="next-landing-preview">Design preview · build 16 · Use fictional information only</p>
+   <p class="next-landing-preview">Design preview · build 17 · Use fictional information only</p>
   </div>
  </div>
 </section>
@@ -479,7 +479,7 @@ svg text.said{outline:none;fill:#c94a2b!important}
 @media(max-width:600px){.bmap{grid-template-columns:1fr 1fr;max-width:none}}
 </style>
 <section class="view" id="v-tool">
- <div class="ws-top"><button class="btn ghost" id="backAll">All tools</button><span class="muted small" id="wsMeta"></span></div>
+ <div class="ws-top"><button class="btn ghost" id="backAll">All tools</button><button class="btn ghost" id="quickPractice" hidden>Jump to practice</button><span class="muted small" id="wsMeta"></span></div>
  <div id="journeyReturn" hidden><a class="btn ghost back" id="journeyReturnLink" href="#journeys">← Return to my journey</a></div>
  <div class="next-ws-heading"><p class="next-ws-eyebrow">YOUR GUIDED PRACTICE</p><h2 id="wsTitle" tabindex="-1"></h2><p class="next-ws-sub">Take this one step at a time, at a pace that works for you.</p></div>
  <div class="next-journey"><div class="next-journey-top"><span id="nextPhase"></span><span id="nextCount"></span></div><div class="next-progress" role="progressbar" aria-label="Current worksheet step" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="nextProgress"><span id="nextFill"></span></div><div class="steps" id="steps" aria-label="Learning stages"></div></div>
@@ -1207,6 +1207,37 @@ main,main.wrap{padding-block:clamp(18px,2.5vw,28px) 64px}
  .next-path-steps .btn{flex:1 1 auto}
 }
 @media print{#v-journey,#v-journeys,#journeyReturn{display:none}}
+
+/* Build 17: focused practice, progressive disclosure and readable thought records. */
+@media screen{
+ body.next-practice-screen .top .brand .tagl,body.next-practice-screen .top .brand .next-preview{display:none}
+ body.next-practice-screen .top .wrap{padding-block:8px 0}
+ body.next-practice-screen .top nav{margin-top:6px}
+ body.next-practice-screen main.wrap{max-width:850px;padding-block:14px 30px}
+ #v-tool .ws-top{gap:7px;margin:0}
+ #v-tool #wsMeta{font-size:13px}
+ #v-tool #quickPractice{font-size:14px;min-height:44px}
+ #v-tool #quickPractice[hidden]{display:none}
+ #v-tool .next-ws-heading{background:transparent;border:0;box-shadow:none;padding:6px 0;margin:8px 0}
+ #v-tool .next-ws-heading .next-ws-eyebrow,#v-tool .next-ws-heading .next-ws-sub,#v-tool .steps{display:none}
+ #v-tool .next-ws-heading h2{font-size:clamp(23px,5vw,30px);margin:0}
+ #v-tool .next-journey{background:transparent;border:0;box-shadow:none;padding:0 0 4px;margin:0 0 12px;border-radius:0}
+ #v-tool .next-journey-top{margin-bottom:5px;font-size:14px}
+ #v-tool .next-progress{height:6px}
+ #v-tool .stage{min-height:0}
+ #v-tool .next-ws-nav{margin-top:10px}
+ .next-trap-list{display:grid;gap:8px;margin:12px 0}
+ .next-trap-item,.next-thought-block{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+ .next-trap-choice{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+ .next-trap-choice input{width:24px;height:24px;flex:none;accent-color:var(--blue)}
+ .next-trap-item details{margin-left:34px}
+ .next-trap-item summary{cursor:pointer;min-height:44px;padding-block:10px;color:var(--blue);font-weight:700}
+ .next-trap-item p{margin:5px 0 9px}
+ .next-thought-block{margin:10px 0;display:grid;gap:7px}
+ .next-thought-block .btn{justify-self:start}
+ .next-thought-block .out[hidden]{display:none}
+ .next-thought-block textarea{min-height:86px}
+}
 </style>
 
 <section class="view about" id="v-about">
@@ -1328,24 +1359,21 @@ const TRAPS=[['Should thinking','"I should be doing more." Shoulds make us feel 
 ['Feelings as facts','"I feel guilty, so I must be bad." A feeling is not proof.','What is the feeling pointing to?']];
 function trapsTry(el,A){
  A.traps=A.traps||[];
- el.innerHTML=`<h3>Which traps does your brain fall into?</h3><p>Swipe through. Tap "That's me" on any that sound familiar.</p>
- <div class="traps" id="tr">${TRAPS.map((t,i)=>`<div class="trap${A.traps.includes(t[0])?' me':''}"><h3>${t[0]}</h3><div class="eg">${esc(t[1])}</div><div><b>Talk back:</b> ${esc(t[2])}</div><button class="chip" style="margin-top:auto" data-i="${i}" aria-pressed="${A.traps.includes(t[0])}">That's me</button></div>`).join('')}</div>
- <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn ghost" id="tp" aria-label="Previous card">‹</button><button class="btn ghost" id="tn" aria-label="Next card">›</button></div>`;
- const box=el.querySelector('#tr');
- el.querySelector('#tp').onclick=()=>box.scrollBy({left:-box.clientWidth*.8,behavior:'smooth'});
- el.querySelector('#tn').onclick=()=>box.scrollBy({left:box.clientWidth*.8,behavior:'smooth'});
- box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const n=TRAPS[b.dataset.i][0],on=!A.traps.includes(n);A.traps=on?[...A.traps,n]:A.traps.filter(x=>x!==n);b.setAttribute('aria-pressed',on);b.closest('.trap').classList.toggle('me',on);save()});
+ el.innerHTML=`<h3>Notice familiar thinking patterns</h3><p>Choose any that you recognize. Open an example only if you want to explore it.</p><div class="next-trap-list">${TRAPS.map((t,i)=>`<div class="next-trap-item"><label class="next-trap-choice"><input type="checkbox" data-i="${i}" ${A.traps.includes(t[0])?'checked':''}><b>${esc(t[0])}</b></label><details><summary>Example and another response</summary><p>${esc(t[1])}</p><p><b>One option:</b> ${esc(t[2])}</p></details></div>`).join('')}</div>`;
+ el.querySelectorAll('[data-i]').forEach(b=>b.onchange=()=>{const n=TRAPS[Number(b.dataset.i)][0];A.traps=b.checked?[...new Set([...A.traps,n])]:A.traps.filter(x=>x!==n);save()});
 }
-const couldify=s=>s.replace(/\b(should|must|have to|has to|ought to|need to)\b/gi,'could').replace(/\balways\b/gi,'sometimes').replace(/\bnever\b/gi,'not yet');
+const couldify=s=>s.replace(/\bshould\b/gi,'could');
 function couldTry(el,A){
- el.innerHTML=`<h3>Try it: switch "should" to "could"</h3><p>Type a thought that bothers you. Watch what happens when "should" becomes "could."</p>
- <input class="txt" id="th" value="${esc(A.thought||'I should be doing more')}"><p class="small muted" style="margin:10px 0 4px">New version</p><div class="out" id="ou"></div>
- <h3 style="margin-top:22px">Check the thought</h3><p class="small muted">0 = not at all, 10 = completely</p>
- ${[['tTrue','Is it true?'],['tKind','Is it kind?'],['tHelp','Is it helpful?']].map(([k,l])=>`<div class="sl"><div class="qh"><b>${l}</b><span class="val" style="font-size:28px" id="v${k}">${A[k]??5}</span></div><input type="range" min="0" max="10" value="${A[k]??5}" data-k="${k}" aria-label="${l}"></div>`).join('')}
- <p class="delta" id="tkh"></p>`;
- const th=el.querySelector('#th'),ou=el.querySelector('#ou'),tk=el.querySelector('#tkh');
- const up=()=>{A.thought=th.value;A.could=couldify(th.value);ou.textContent=A.could||' ';const lo=['tTrue','tKind','tHelp'].some(k=>(A[k]??5)<7);tk.textContent=lo?'If a thought isn\'t true, kind AND helpful, there is a truer thought. You\'ll write one next.':'This thought passes the test.';save()};
- th.oninput=up;el.querySelectorAll('[data-k]').forEach(r=>r.oninput=()=>{A[r.dataset.k]=+r.value;el.querySelector('#v'+r.dataset.k).textContent=r.value;up()});up();
+ el.innerHTML=`<h3>Explore another perspective</h3><p>A painful thought may be accurate. You do not need to make it positive. Consider the situation, the evidence and what would support you.</p>
+ <div class="next-thought-block"><label for="th"><b>My thought</b></label><textarea id="th" placeholder="For example: I should be doing more">${esc(A.thought||'')}</textarea><button class="btn ghost" id="tryCould">Try changing “should” to “could”</button><p class="small muted">Only use this if it fits. Real responsibilities, danger and medical advice should not be dismissed.</p><div id="ou" class="out" hidden></div></div>
+ <div class="next-thought-block"><label for="thoughtFor"><b>What evidence supports this thought?</b></label><textarea id="thoughtFor">${esc(A.thoughtFor||'')}</textarea></div>
+ <div class="next-thought-block"><label for="thoughtAgainst"><b>What evidence suggests another possibility?</b></label><textarea id="thoughtAgainst">${esc(A.thoughtAgainst||'')}</textarea></div>
+ <p class="key">Accuracy, kindness and usefulness are separate questions. A difficult truth may still be true.</p><p class="small muted">All responses are optional.</p>`;
+ const th=el.querySelector('#th'),ou=el.querySelector('#ou');
+ th.oninput=()=>{A.thought=th.value;A.could='';ou.hidden=true;save()};
+ el.querySelector('#tryCould').onclick=()=>{const candidate=couldify(th.value);A.could=candidate!==th.value?candidate:'';ou.hidden=false;ou.textContent=A.could||'There is no “should” to change. You can explore another response in the next step.';save()};
+ for(const k of ['thoughtFor','thoughtAgainst'])el.querySelector('#'+k).oninput=e=>{A[k]=e.target.value;save()};
+ if(A.could){ou.hidden=false;ou.textContent=A.could}
 }
 
 const OPEN=['Stress','Poor sleep','Worry about pain','Sitting still too long','Feeling alone','Doing too much on good days','Feeling down'];
@@ -1986,7 +2014,7 @@ const PT=[['This pain will never end','This is a flare. Flares rise and fall.'],
 function painThoughtTry(el,A){
  el.innerHTML=`<h3>Answer a pain thought</h3><p>Pick a thought that shows up when pain flares. See a more helpful way to answer it, then write your own.</p><div class="row">${PT.map((p,i)=>`<button class="chip" data-pt="${i}" aria-pressed="${A.pti===i}">${esc(p[0])}</button>`).join('')}</div><div id="ptr" aria-live="polite"></div><label class="grp" style="margin-top:14px"><b>My own coping thought</b><input class="txt" id="pown" value="${esc(A.pown||'')}" placeholder="For example: I’ll rest 10 minutes, then try again"></label>`;
  const g='grid-template-columns:10px minmax(0,.7fr) minmax(0,1.3fr)';
- const draw=()=>{if(!el.querySelector('#pcy'))return;const p=PT[A.pti];el.querySelector('#ptr').innerHTML=p?`<div class="bpt" style="margin-top:14px"><div class="bpr on" style="--c:#c94a2b;${g}"><i></i><b>Pain thought</b><span>${esc(p[0])}</span></div><div class="bpr on" style="--c:#1d3f66;${g}"><i></i><b>Coping thought</b><span>${esc(p[1])}</span></div></div>`:''};
+ const draw=()=>{if(!el.querySelector('#ptr'))return;const p=PT[A.pti];el.querySelector('#ptr').innerHTML=p?`<div class="bpt" style="margin-top:14px"><div class="bpr on" style="--c:#c94a2b;${g}"><i></i><b>Pain thought</b><span>${esc(p[0])}</span></div><div class="bpr on" style="--c:#1d3f66;${g}"><i></i><b>Coping thought</b><span>${esc(p[1])}</span></div></div>`:''};
  el.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{A.pti=+b.dataset.pt;save();el.querySelectorAll('[data-pt]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
  el.querySelector('#pown').oninput=e=>{A.pown=e.target.value;save()};draw();
 }
@@ -2676,6 +2704,7 @@ function resetWorksheetStage(){
 function renderTool(){
  const t=cur,st=t.steps[si],A=S.ans[t.id];
  $('#journeyReturn').hidden=!(journeyContext&&journeyContext.tool===t.id);if(!$('#journeyReturn').hidden)$('#journeyReturnLink').href='#journey-'+journeyContext.id;
+ $('#quickPractice').hidden=si!==0||!t.steps.some((x,i)=>i>0&&x.s===3);$('#quickPractice').onclick=()=>{si=t.steps.findIndex(x=>x.s===3);renderTool();$('#wsTitle').focus({preventScroll:true});window.scrollTo(0,0)};
  $('#wsTitle').textContent=t.title;{const g=GROUPS.find(x=>x.id===groupOf(t.id));$('#backAll').textContent='← '+(g?g.name:'All tools')}$('#wsMeta').textContent=`Step ${si+1} of ${t.steps.length} · about ${t.mins} min`;
  $('#steps').innerHTML=STAGES.map((n,i)=>`<span class="${i===st.s?'on':i<st.s?'past':''}"${i===st.s?' aria-current="step"':''}><i aria-hidden="true"></i>${n}</span>`).join('');
  $('#nextPhase').textContent=STAGES[st.s]||'Practice';$('#nextCount').textContent=`Step ${si+1} of ${t.steps.length}`;const pg=$('#nextProgress');pg.setAttribute('aria-valuemax',t.steps.length);pg.setAttribute('aria-valuenow',si+1);pg.setAttribute('aria-valuetext',`Step ${si+1} of ${t.steps.length}: ${STAGES[st.s]||'Practice'}`);$('#nextFill').style.width=`${100*(si+1)/t.steps.length}%`;
@@ -2688,7 +2717,7 @@ function renderTool(){
   el.querySelectorAll('[data-k]').forEach(r=>{r.oninput=()=>{A[r.dataset.k]=+r.value;el.querySelector('#v-'+r.dataset.k).textContent=r.value;save();if(st.cmp)logHist(t.id,A[st.cmp[0]],A[st.cmp[1]]);up()}});up()}
  else if(st.t==='pick'){const sel=A[st.id]=A[st.id]||[];el.innerHTML=`<div class="qh"><h3>${st.h}</h3><button class="say" data-q="${esc(st.h)}" aria-label="Read aloud">${SPK}</button></div><p class="small muted">Tap all that fit. Tap again to undo.</p>${st.groups.map(([g,o])=>`<div class="grp">${g?`<b>${g}</b>`:''}<div class="row">${o.map(x=>`<button class="chip" data-p="${esc(x)}" aria-pressed="${sel.includes(x)}">${esc(x)}</button>`).join('')}</div></div>`).join('')}`;
   el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const v=b.dataset.p,on=!A[st.id].includes(v);A[st.id]=on?[...A[st.id],v]:A[st.id].filter(x=>x!==v);b.setAttribute('aria-pressed',on);save()})}
- else if(st.t==='reflect'){el.innerHTML=`<h3>Take a moment to reflect</h3><p class="small muted">There are no wrong answers. A few words is enough. Tap an example to use it.</p>${st.qs.map(([k,q,ex])=>`<div class="qh" style="margin-top:14px"><label for="r-${k}"><b>${q}</b></label><button class="say" data-q="${esc(q)}" aria-label="Read aloud">${SPK}</button></div><textarea id="r-${k}" data-r="${k}">${esc(A[k]||'')}</textarea><div class="row ex">${ex.map(e=>`<button class="chip" data-ex="${k}" data-v="${esc(e)}">${esc(e)}</button>`).join('')}</div>`).join('')}`;
+ else if(st.t==='reflect'){el.innerHTML=`<h3>Take a moment to reflect</h3><p class="small muted">There are no wrong answers. A few words is enough. Tap an example to use it, or write your own. You may leave any question blank.</p>${st.qs.map(([k,q,ex])=>`<div class="qh" style="margin-top:14px"><label for="r-${k}"><b>${q}</b></label><button class="say" data-q="${esc(q)}" aria-label="Read aloud">${SPK}</button></div><textarea id="r-${k}" data-r="${k}">${esc(A[k]||'')}</textarea><div class="row ex">${ex.map(e=>`<button class="chip" data-ex="${k}" data-v="${esc(e)}">${esc(e)}</button>`).join('')}</div>`).join('')}`;
   el.querySelectorAll('[data-r]').forEach(x=>x.oninput=()=>{A[x.dataset.r]=x.value;save()});
   el.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const ta=el.querySelector('#r-'+b.dataset.ex);ta.value=b.dataset.v;A[b.dataset.ex]=b.dataset.v;save()})}
  else if(st.t==='custom'){st.run(el,A);if(st.s===3)el.insertAdjacentHTML('afterbegin',`<p class="pace">${ic('shield-check',18)} Go at your own pace. You can pause, skip, keep your eyes open, breathe naturally, or adapt this practice. Choose what feels safe and manageable.</p>`)}
@@ -2727,7 +2756,7 @@ function route(){
  if(!document.querySelector('.view.on')){$('#v-explore').classList.add('on')}
  document.querySelectorAll('#nav a').forEach(a=>(a.dataset.v===v||(['group','journeys','journey'].includes(v)&&a.dataset.v==='explore'))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(v==='about'){try{fetch('licenses/lucide-ISC.txt').then(r=>r.ok?r.text():'').then(t=>{$('#lucLic').textContent=t;$('#lucLic').hidden=!t}).catch(()=>{$('#lucLic').hidden=true})}catch(e){}}
- document.body.classList.toggle('next-welcome-screen',v==='welcome');
+ document.body.classList.toggle('next-welcome-screen',v==='welcome');document.body.classList.toggle('next-practice-screen',v==='tool');
  if(v==='welcome')$('#welcomeGreeting').textContent=S.onboarded?'Welcome back to':'Welcome to';
  if(v==='journeys')renderJourneys();if(v==='journey')renderJourney(jid);
  if(v==='explore')renderExplore();if(v==='group')renderGroup(gid);if(v==='plan')renderPlan();if(v==='calendar')renderWeek();if(v==='help-now')renderHelp();if(v==='tool'){if(journeyContext?.tool!==cur.id)journeyContext=null;renderTool()}else if(v!=='handout')journeyContext=null;if(v==='handout')renderHandout(hid);
