@@ -1,0 +1,21 @@
+name: MindTools preview QA
+on:
+  push:
+    branches: ['design/ocean-blue']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax and data checks
+        run: node tests/qa.cjs
+      - name: Install browser test tools
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Patient journey browser smoke test
+        run: node tests/browser.cjs
