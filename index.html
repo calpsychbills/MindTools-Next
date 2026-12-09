@@ -2319,7 +2319,6 @@ function openTool(id,jump){cur=T.find(t=>t.id===id);if(!cur)return;si=jump?Math.
 function prepareDiagramAccess(root){
  root.querySelectorAll('.fig.dg,.hfig').forEach(region=>{
   region.tabIndex=0;region.setAttribute('role','region');region.setAttribute('aria-label','Clinical illustration. Use arrow keys to scroll when needed.');
-  region.querySelectorAll('svg').forEach(svg=>{if(svg.getAttribute('aria-label')||svg.querySelector('title'))return;svg.setAttribute('aria-hidden','true')});
   region.onkeydown=e=>{if(e.target!==region||!['ArrowLeft','ArrowRight'].includes(e.key)||region.scrollWidth<=region.clientWidth+1)return;e.preventDefault();region.scrollBy({left:e.key==='ArrowLeft'?-60:60,behavior:'instant'})};
  });
 }
