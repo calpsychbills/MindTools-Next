@@ -96,7 +96,7 @@ async function scan(page,label){
      await page.keyboard.press('Enter');
      assert.equal(await page.evaluate(()=>document.activeElement.id),'main-content');
     });
-    for(const route of ['explore','plan','calendar','tool-breath','help-now']){
+    for(const route of ['welcome','explore','plan','calendar','tool-breath','help-now']){
      await record(engine+' accessibility scan '+route,async()=>{
       await page.goto(url+'#'+route);
       await scan(page,engine+' '+route);
@@ -136,7 +136,7 @@ async function scan(page,label){
     await record(engine+' narrow-phone responsive layout',async()=>{
      await page.setViewportSize({width:320,height:700});
      await page.emulateMedia({colorScheme:'light'});
-     for(const route of ['explore','plan','calendar','help-now',...tools.map(t=>'tool-'+t.id),...tools.map(t=>'handout-'+t.id)]){
+     for(const route of ['welcome','explore','plan','calendar','help-now',...tools.map(t=>'tool-'+t.id),...tools.map(t=>'handout-'+t.id)]){
       await page.goto(url+'#'+route);
       await page.waitForFunction(()=>!!document.querySelector('.view.on'));
       const result=await page.evaluate(()=>{
