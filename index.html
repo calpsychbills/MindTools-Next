@@ -69,11 +69,11 @@ nav a.help{margin-inline-start:auto;background:var(--coral);border-radius:12px;m
 .remind .wrap{padding-block:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 </style>
 <header class="top">
- <svg class="next-brand-flow" aria-hidden="true" focusable="false" viewBox="0 0 360 145" preserveAspectRatio="none" fill="none"><circle cx="295" cy="35" r="32" fill="#C7DEDF" opacity=".8"/><path d="M0 100 Q90 30 180 86 T360 65 V145 H0Z" fill="#719BB5"/><path d="M0 114 Q90 60 180 108 T360 84 V145 H0Z" fill="#85B4B7"/><path d="M0 130 Q90 95 180 128 T360 110 V145 H0Z" fill="#A7BDAE"/><path d="M0 140 Q90 125 180 140 T360 130 V145 H0Z" fill="#E5EDF3"/></svg>
+ <svg class="next-brand-flow" aria-hidden="true" focusable="false" viewBox="0 0 360 155" preserveAspectRatio="none" fill="none"><circle cx="300" cy="35" r="30" fill="#719BB5" opacity=".48"/><g opacity=".35"><path d="M0 86 Q90 26 180 90 T360 64 V155 H0Z" fill="#719BB5"/><path d="M0 108 Q90 65 180 111 T360 90 V155 H0Z" fill="#85B4B7"/><path d="M0 130 Q90 103 180 132 T360 117 V155 H0Z" fill="#A7BDAE"/></g></svg>
  <div class="wrap">
   <div class="brand">
    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#fff" opacity=".14"/><circle cx="22" cy="22" r="13" stroke="#fff" stroke-width="3.2" fill="none"/><path d="M6 23h9l3-7 5 13 3-6h12" stroke="#ff9a7c" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-   <div><b>MindTools</b><span class="tagl">Healthy Minds, Healthy Bodies, Healthy Communities</span><span class="next-preview">Design preview · build 6</span></div>
+   <div><b>MindTools</b><span class="tagl">Healthy Minds, Healthy Bodies, Healthy Communities</span><span class="next-preview">Design preview · build 7</span></div>
    <button class="tsz" id="tsz" aria-label="Change text size">A<span>+</span></button>
   </div>
   <nav id="nav">
@@ -125,7 +125,7 @@ main,main.wrap{padding-block:28px 60px}
 </style>
 <main class="wrap">
 <section class="view" id="v-explore">
- <div class="hero2 slim next-hero"><div><p class="next-kicker">HEALTH PSYCHOLOGY FOR EVERYDAY LIFE</p><h2>Skills for your body and mind</h2><p>Explore practical health psychology skills, guided exercises and printable handouts from the IHPTP clinical toolkit.</p><a class="next-hero-link" href="#help-now">Find a skill for a difficult moment <span aria-hidden="true">→</span></a></div></div>
+ <div class="hero2 slim next-hero"><div><p class="next-kicker">HEALTH PSYCHOLOGY FOR EVERYDAY LIFE</p><h2>Skills for your body and mind</h2><p>Practical skills for health, healing and meaningful living.</p><a class="next-hero-link" href="#help-now">Find a skill for a difficult moment <span aria-hidden="true">→</span></a></div></div>
  <h2 class="sech">What matters to you today?</h2><p class="next-intro muted">Choose a group of tools and explore at your own pace.</p>
  <div class="groups" id="groups"></div>
  <h3 class="sech">How every tool works</h3>
@@ -837,6 +837,47 @@ main,main.wrap{padding-block:clamp(18px,2.5vw,28px) 64px}
 .top .brand span.next-preview{color:#E5EDF3;opacity:1}
 .hero2.slim.next-hero{background:var(--sky);color:var(--ink)}
 .next-hero h2{color:var(--blue)}
+}
+
+/* Round 7: mobile brand and homepage finishing pass. */
+@media screen {
+.top .next-brand-flow{opacity:1}
+.top .brand{align-items:center}
+.top .brand .tagl{line-height:1.4}
+.top nav a:not([aria-current=page]):not(.help){background:transparent}
+.top nav a:not([aria-current=page]):not(.help):hover{background:#ffffff18}
+.top .tsz{background:#214B705C}
+.hero2.slim.next-hero{padding:clamp(16px,3vw,26px);border-radius:20px;margin-bottom:8px}
+.next-hero h2{font-size:clamp(25px,3.4vw,34px);line-height:1.18;max-width:32ch;margin:.2em 0 .35em}
+.next-hero .next-kicker{font-weight:500;letter-spacing:.065em}
+.next-hero p{line-height:1.45}
+.next-hero-link{margin-top:6px}
+#v-explore .sech{font-weight:500;line-height:1.25;font-size:clamp(22px,3.5vw,29px);margin-top:22px}
+.next-intro{margin-bottom:8px;line-height:1.45}
+.groups{align-items:stretch}
+.gcard{align-items:start}
+.gcard>div{display:flex;flex-direction:column;height:100%;min-width:0}
+.gcard h3{font-weight:500;line-height:1.28}
+.gcard .gn{margin-top:auto;padding-top:8px}
+.gcard .sug{align-self:flex-start;margin-bottom:6px}
+@media(max-width:650px){
+ .top .wrap{padding-block:14px 0}
+ .top .brand{gap:10px}
+ .top .brand b{font-size:clamp(23px,6vw,28px)}
+ .top .brand .tagl{font-size:14px}
+ .top .brand span.next-preview{font-size:11px}
+ .top nav{margin-top:10px}
+ .hero2.slim.next-hero{padding:18px}
+ .next-hero .next-kicker{font-size:10.5px}
+ .next-hero h2{font-size:clamp(24px,6.3vw,29px);max-width:32ch}
+ .next-hero p:not(.next-kicker){font-size:16px}
+ .gcard{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:14px}
+ .gcard .gi{width:46px;height:46px;flex:none}
+ .gcard>div{flex:1}
+ .gcard h3{font-size:17px;min-height:2.56em}
+ .gcard p{font-size:15px}
+}
+@media(max-width:360px){.gcard h3{min-height:0}}
 }
 </style>
 
