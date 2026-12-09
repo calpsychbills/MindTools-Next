@@ -69,11 +69,11 @@ nav a.help{margin-inline-start:auto;background:var(--coral);border-radius:12px;m
 .remind .wrap{padding-block:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 </style>
 <header class="top">
- <svg class="next-brand-flow" aria-hidden="true" focusable="false" viewBox="0 0 300 210" preserveAspectRatio="xMidYMid slice" fill="none"><circle cx="216" cy="77" r="40" fill="#C7DEDF" opacity=".82"/><path d="M-20 134 Q62 70 147 130 T320 103 V230 H-20Z" fill="#719BB5"/><path d="M-20 158 Q76 100 158 157 T320 136 V230 H-20Z" fill="#85B4B7"/><path d="M-20 184 Q80 139 167 183 T320 161 V230 H-20Z" fill="#A7BDAE"/><path d="M-20 205 Q70 179 148 203 T320 191 V230 H-20Z" fill="#E5EDF3"/><path d="M-20 119 Q62 55 147 115 T320 88" stroke="#E5EDF3" stroke-width="1.5" opacity=".5"/></svg>
+ <svg class="next-brand-flow" aria-hidden="true" focusable="false" viewBox="0 0 360 145" preserveAspectRatio="none" fill="none"><circle cx="295" cy="35" r="32" fill="#C7DEDF" opacity=".8"/><path d="M0 100 Q90 30 180 86 T360 65 V145 H0Z" fill="#719BB5"/><path d="M0 114 Q90 60 180 108 T360 84 V145 H0Z" fill="#85B4B7"/><path d="M0 130 Q90 95 180 128 T360 110 V145 H0Z" fill="#A7BDAE"/><path d="M0 140 Q90 125 180 140 T360 130 V145 H0Z" fill="#E5EDF3"/></svg>
  <div class="wrap">
   <div class="brand">
    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#fff" opacity=".14"/><circle cx="22" cy="22" r="13" stroke="#fff" stroke-width="3.2" fill="none"/><path d="M6 23h9l3-7 5 13 3-6h12" stroke="#ff9a7c" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-   <div><b>MindTools</b><span class="tagl">Healthy Minds, Healthy Bodies, Healthy Communities</span><span class="next-preview">Design preview · separate copy</span></div>
+   <div><b>MindTools</b><span class="tagl">Healthy Minds, Healthy Bodies, Healthy Communities</span><span class="next-preview">Design preview · build 6</span></div>
    <button class="tsz" id="tsz" aria-label="Change text size">A<span>+</span></button>
   </div>
   <nav id="nav">
@@ -824,6 +824,19 @@ main,main.wrap{padding-block:clamp(18px,2.5vw,28px) 64px}
 #v-calendar .sheet{border-top-color:var(--blue);border-radius:20px 20px 0 0}
 @media(max-width:700px){.next-space-grid{grid-template-columns:1fr;gap:0}}
 @media(max-width:760px){.next-calendar-frame .wkwrap{display:none}.next-calendar-frame .agenda{display:grid;gap:10px}}
+}
+
+/* Round 6: explicitly layer the brand artwork behind text at every viewport width. */
+@media screen {
+.top{position:relative;isolation:isolate;overflow:hidden}
+.top .next-brand-flow{position:absolute;inset:0;width:100%;max-width:none;height:100%;z-index:0;opacity:.25;mask-image:none;-webkit-mask-image:none;pointer-events:none}
+.top::before{display:none}
+.top>.wrap{position:relative;z-index:1}
+.top .brand{position:relative}
+.top .brand .tagl{opacity:1;color:#F0F5F9}
+.top .brand span.next-preview{color:#E5EDF3;opacity:1}
+.hero2.slim.next-hero{background:var(--sky);color:var(--ink)}
+.next-hero h2{color:var(--blue)}
 }
 </style>
 
@@ -2361,7 +2374,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('.fig.dg svg text
 
 addEventListener('hashchange',route);
 route();checkRemind();setInterval(checkRemind,60000);
-try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{})}catch(e){}
 let deferred=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;const s=$('#install');s.innerHTML='<button class="btn" id="inst" style="margin:0 0 12px">Install MindTools on this device</button><br>';$('#inst').onclick=()=>{deferred.prompt();deferred=null;s.innerHTML=''}});
 }
 </script>
