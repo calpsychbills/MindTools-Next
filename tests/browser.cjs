@@ -26,6 +26,16 @@ const server=http.createServer((req,res)=>{
   await page.locator('#onbGo').click();
   await page.locator('#groups .gcard').first().waitFor({state:'visible'});
   assert.equal(await page.locator('#groups .gcard').count(),8);
+  await page.goto(url+'#welcome');
+  await page.locator('#welcomeTitle').waitFor({state:'visible'});
+  assert.match(await page.locator('#welcomeGreeting').innerText(),/Welcome back/);
+  await page.locator('.next-landing-actions a[href="#plan"]').click();
+  await page.locator('#why').waitFor({state:'visible'});
+  await page.locator('.next-home-link').click();
+  await page.locator('#welcomeTitle').waitFor({state:'visible'});
+  await page.locator('.next-landing-actions a[href="#explore"]').click();
+  await page.locator('#groups .gcard').first().waitFor({state:'visible'});
+
   await page.goto(url+'#tool-breath');await page.locator('#wsTitle').waitFor({state:'visible'});
   assert.match(await page.locator('#wsTitle').innerText(),/Square Breathing/i);
   await page.locator('#next').click();
