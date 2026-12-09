@@ -1,15 +1,29 @@
 {
-  "name": "MindTools",
-  "short_name": "MindTools",
+  "name": "MindTools Next — Design Preview",
+  "short_name": "MindTools Next",
   "description": "Healthy Minds, Healthy Bodies, Healthy Communities. Interactive health psychology skills and worksheets.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#163d68",
+  "background_color": "#F7F6F0",
+  "theme_color": "#214B70",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
-  ]
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./"
 }
