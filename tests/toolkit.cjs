@@ -133,6 +133,34 @@ async function scan(page,label){
       assert.match(await page.locator('#wsTitle').textContent(),/Square Breathing/i);
      }finally{await ctx.setOffline(false)}
     });
+    await record(engine+' narrow-phone responsive layout',async()=>{
+     await page.setViewportSize({width:320,height:700});
+     await page.emulateMedia({colorScheme:'light'});
+     for(const route of ['explore','plan','calendar','help-now',...tools.map(t=>'tool-'+t.id),...tools.map(t=>'handout-'+t.id)]){
+      await page.goto(url+'#'+route);
+      await page.waitForFunction(()=>!!document.querySelector('.view.on'));
+      const result=await page.evaluate(()=>{
+       const w=document.documentElement.clientWidth,active=document.querySelector('.view.on');
+       const overflow=[...active.querySelectorAll('h1,h2,h3,.stage,.panel,.paper,.fig.dg,.hfig,.gcard,.tool,.next-ws-nav,.row,.btn,.chip')].filter(el=>{
+        if(!el.getClientRects().length)return false;
+        if(el.closest('.fig.dg,.hfig')&& !el.matches('.fig.dg,.hfig'))return false;
+        const r=el.getBoundingClientRect();return r.right>w+2||r.left< -2;
+       }).slice(0,8).map(el=>({element:el.tagName+'.'+el.className, text:el.textContent.trim().slice(0,55)}));
+       return {viewport:w,document:document.documentElement.scrollWidth,overflow};
+      });
+      if(result.document>result.viewport+2||result.overflow.length)report.layout.push({label:engine+' 320px '+route,...result});
+     }
+     await page.goto(url+'#tool-breath');
+     const figure=page.locator('#stage .next-fit-diagram').first();
+     if(await figure.count()){
+      const toggle=page.locator('#stage .next-diagram-size').first();
+      assert(await toggle.isVisible());
+      assert(await figure.evaluate(el=>el.scrollWidth<=el.clientWidth+2),'diagram fits by default');
+      await toggle.click();assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+      await toggle.click();assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+     }
+     await page.setViewportSize({width:390,height:844});
+    });
     await ctx.close();
     await record(engine+' backup restore and deletion',async()=>{
      const isolated=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});
