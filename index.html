@@ -74,7 +74,7 @@ nav a.help{margin-inline-start:auto;background:var(--coral);border-radius:12px;m
  <div class="wrap">
   <div class="brand">
    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#fff" opacity=".14"/><circle cx="22" cy="22" r="13" stroke="#fff" stroke-width="3.2" fill="none"/><path d="M6 23h9l3-7 5 13 3-6h12" stroke="#ff9a7c" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-   <div><a class="next-home-link" href="#welcome" aria-label="MindTools welcome page"><b>MindTools</b></a><span class="tagl">Healthy Minds, Healthy Bodies, Healthy Communities</span><span class="next-preview">Design preview · build 14</span></div>
+   <div><a class="next-home-link" href="#welcome" aria-label="MindTools welcome page"><b>MindTools</b></a><span class="tagl">Healthy Minds, Healthy Bodies, Healthy Communities</span><span class="next-preview">Design preview · build 15</span></div>
    <button class="tsz" id="tsz" aria-label="Change text size">A<span>+</span></button>
   </div>
   <nav id="nav">
@@ -128,28 +128,14 @@ main,main.wrap{padding-block:28px 60px}
  <div class="next-storage" id="storageWarning" role="status" hidden></div>
 <section class="view" id="v-welcome" aria-labelledby="welcomeTitle">
  <div class="next-landing">
-  <div class="next-landing-art" aria-hidden="true">
-   <svg viewBox="0 0 420 240" focusable="false" xmlns="http://www.w3.org/2000/svg">
-    <defs><clipPath id="welcomeClip"><rect width="420" height="240" rx="26"/></clipPath></defs>
-    <g clip-path="url(#welcomeClip)">
-     <rect width="420" height="240" fill="#214B70"/>
-     <circle cx="320" cy="65" r="36" fill="#A7BDAE" opacity=".9"/>
-     <path d="M0 128 Q100 65 210 128 T420 105 V240 H0Z" fill="#719BB5" opacity=".75"/>
-     <path d="M0 163 Q100 100 210 160 T420 138 V240 H0Z" fill="#85B4B7" opacity=".85"/>
-     <path d="M0 199 Q100 150 210 197 T420 174 V240 H0Z" fill="#A7BDAE"/>
-     <path d="M0 222 Q115 186 225 220 T420 204 V240 H0Z" fill="#E5EDF3"/>
-    </g>
-   </svg>
-   <span class="next-landing-mark"><svg width="44" height="44" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="15" stroke="#214B70" stroke-width="2.6"/><path d="M4 23h10l4-8 5 14 4-7h13" stroke="#456C51" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </div>
+  <div class="next-landing-orb" aria-hidden="true"></div>
   <div class="next-landing-copy">
    <p class="next-landing-kicker" id="welcomeGreeting">Welcome to</p>
    <h1 id="welcomeTitle">MindTools</h1>
    <p class="next-landing-tag">Healthy Minds, Healthy Bodies,<br> Healthy Communities</p>
-   <p class="next-landing-intro">Practical health psychology skills for everyday life. Choose what matters to you, and practice at your own pace.</p>
-   <div class="next-landing-actions"><a class="btn" href="#explore">Explore tools <span aria-hidden="true">→</span></a><a class="btn ghost" href="#plan">My plan</a></div>
+   <div class="next-landing-actions"><a class="btn" href="#explore">Explore tools</a><a class="btn ghost" href="#plan">My plan</a></div>
    <a class="next-landing-help" href="#help-now">Need help now?</a>
-   <p class="next-landing-preview">Design preview · build 14 · Use fictional information only</p>
+   <p class="next-landing-preview">Design preview · build 15 · Use fictional information only</p>
   </div>
  </div>
 </section>
@@ -1136,6 +1122,37 @@ main,main.wrap{padding-block:clamp(18px,2.5vw,28px) 64px}
 }
 @media screen and (max-width:350px){.next-landing-actions .btn{flex:1 1 100%}.next-landing-art>svg{max-height:140px}}
 @media print{#v-welcome{display:none}}
+
+/* Build 15 — quiet arrival: minimal welcome, ocean-blue orb, direct choices. */
+@media screen{
+ body.next-welcome-screen{background:var(--bg)}
+ body.next-welcome-screen .top{display:none}
+ body.next-welcome-screen main.wrap{padding:clamp(12px,3vw,28px) max(16px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px))}
+ #v-welcome.on{display:flex;align-items:center;justify-content:center;min-height:min(72svh,640px)}
+ #v-welcome .next-landing{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,4vh,32px);width:100%;max-width:450px;margin:0 auto;padding:16px 0;background:transparent;border:0;border-radius:0;box-shadow:none;text-align:center}
+ .next-landing-orb{width:clamp(126px,44vw,196px);aspect-ratio:1;flex:none;border-radius:50%;background:radial-gradient(circle,#214B70 0%,#32678F 24%,#719BB5 46%,#B9D3DF 64%,transparent 74%);pointer-events:none}
+ .next-landing-copy{width:100%;max-width:400px;padding:0}
+ .next-landing-kicker{font-size:17px;line-height:1.35;margin:0 0 7px}
+ #welcomeTitle{font-size:clamp(32px,9vw,45px);letter-spacing:-.025em;line-height:1.12;margin:0 0 10px}
+ .next-landing-tag{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:16px;line-height:1.45;margin:0 auto 23px;max-width:32ch}
+ .next-landing-actions{justify-content:center;gap:10px}
+ .next-landing-actions .btn{flex:0 1 auto;min-height:48px;padding:10px 18px;text-decoration:none;border-radius:12px}
+ .next-landing-actions .btn:first-child{background:var(--blueD);color:#fff;border-color:var(--blueD)}
+ .next-landing-help{margin-top:14px;font-size:15px}
+ .next-landing-preview{font-size:11px;line-height:1.4;margin:10px 0 0}
+ body.next-welcome-screen .foot{max-width:420px;margin:8px auto 0!important;text-align:center;font-size:12px;line-height:1.4;color:var(--mute)}
+}
+@media screen and (max-width:350px){
+ #v-welcome .next-landing{gap:14px}
+ .next-landing-orb{width:126px}
+ .next-landing-actions .btn{flex:0 1 auto;padding-inline:12px}
+ .next-landing-tag{margin-bottom:16px}
+}
+@media screen and (max-height:600px){
+ #v-welcome.on{min-height:0}
+ .next-landing-orb{width:110px}
+ #v-welcome .next-landing{gap:12px}
+}
 </style>
 
 <section class="view about" id="v-about">
@@ -2629,6 +2646,7 @@ function route(){
  if(!document.querySelector('.view.on')){$('#v-explore').classList.add('on')}
  document.querySelectorAll('#nav a').forEach(a=>(a.dataset.v===v||(v==='group'&&a.dataset.v==='explore'))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(v==='about'){try{fetch('licenses/lucide-ISC.txt').then(r=>r.ok?r.text():'').then(t=>{$('#lucLic').textContent=t;$('#lucLic').hidden=!t}).catch(()=>{$('#lucLic').hidden=true})}catch(e){}}
+ document.body.classList.toggle('next-welcome-screen',v==='welcome');
  if(v==='welcome')$('#welcomeGreeting').textContent=S.onboarded?'Welcome back to':'Welcome to';
  if(v==='explore')renderExplore();if(v==='group')renderGroup(gid);if(v==='plan')renderPlan();if(v==='calendar')renderWeek();if(v==='help-now')renderHelp();if(v==='tool')renderTool();if(v==='handout')renderHandout(hid);
  window.scrollTo(0,0);
