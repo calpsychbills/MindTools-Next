@@ -687,6 +687,103 @@ main,main.wrap{padding-block:clamp(18px,2.5vw,28px) 64px}
  .next-ws-nav #next{min-width:0;flex:1}
 }
 }
+
+/* Round 4: clinical illustration language.
+   Screen only. Keep diagram geometry, labels, quantitative scales, red/amber safety cues,
+   and animation logic intact. Do not apply to printed handouts. */
+@media screen {
+:is(#v-tool .stage,.cvbg) svg [fill="#1d3f66" i]{fill:#214B70}
+:is(#v-tool .stage,.cvbg) svg [stroke="#1d3f66" i]{stroke:#214B70}
+:is(#v-tool .stage,.cvbg) svg [stop-color="#1d3f66" i]{stop-color:#214B70}
+:is(#v-tool .stage,.cvbg) svg [fill="#163d68" i]{fill:#214B70}
+:is(#v-tool .stage,.cvbg) svg [stroke="#163d68" i]{stroke:#214B70}
+:is(#v-tool .stage,.cvbg) svg [stop-color="#163d68" i]{stop-color:#214B70}
+:is(#v-tool .stage,.cvbg) svg [fill="#1b2430" i]{fill:#334155}
+:is(#v-tool .stage,.cvbg) svg [stroke="#1b2430" i]{stroke:#334155}
+:is(#v-tool .stage,.cvbg) svg [stop-color="#1b2430" i]{stop-color:#334155}
+:is(#v-tool .stage,.cvbg) svg [fill="#14202e" i]{fill:#334155}
+:is(#v-tool .stage,.cvbg) svg [stroke="#14202e" i]{stroke:#334155}
+:is(#v-tool .stage,.cvbg) svg [stop-color="#14202e" i]{stop-color:#334155}
+:is(#v-tool .stage,.cvbg) svg [fill="#556373" i]{fill:#526475}
+:is(#v-tool .stage,.cvbg) svg [stroke="#556373" i]{stroke:#526475}
+:is(#v-tool .stage,.cvbg) svg [stop-color="#556373" i]{stop-color:#526475}
+:is(#v-tool .stage,.cvbg) svg [fill="#51606f" i]{fill:#526475}
+:is(#v-tool .stage,.cvbg) svg [stroke="#51606f" i]{stroke:#526475}
+:is(#v-tool .stage,.cvbg) svg [stop-color="#51606f" i]{stop-color:#526475}
+:is(#v-tool .stage,.cvbg) svg [fill="#1d6e8a" i]{fill:#326F79}
+:is(#v-tool .stage,.cvbg) svg [stroke="#1d6e8a" i]{stroke:#326F79}
+:is(#v-tool .stage,.cvbg) svg [stop-color="#1d6e8a" i]{stop-color:#326F79}
+:is(#v-tool .stage,.cvbg) svg [fill="#2f7d5b" i]{fill:#456C51}
+:is(#v-tool .stage,.cvbg) svg [stroke="#2f7d5b" i]{stroke:#456C51}
+:is(#v-tool .stage,.cvbg) svg [stop-color="#2f7d5b" i]{stop-color:#456C51}
+:is(#v-tool .stage,.cvbg) svg [fill="#e8eef6" i]{fill:#E5EDF3}
+:is(#v-tool .stage,.cvbg) svg [stroke="#e8eef6" i]{stroke:#E5EDF3}
+:is(#v-tool .stage,.cvbg) svg [stop-color="#e8eef6" i]{stop-color:#E5EDF3}
+:is(#v-tool .stage,.cvbg) svg [fill="#f6f8fb" i]{fill:#F5F8FA}
+:is(#v-tool .stage,.cvbg) svg [stroke="#f6f8fb" i]{stroke:#F5F8FA}
+:is(#v-tool .stage,.cvbg) svg [stop-color="#f6f8fb" i]{stop-color:#F5F8FA}
+:is(#v-tool .stage,.cvbg) svg [fill="#e0f1f4" i]{fill:#DDEDEF}
+:is(#v-tool .stage,.cvbg) svg [stroke="#e0f1f4" i]{stroke:#DDEDEF}
+:is(#v-tool .stage,.cvbg) svg [stop-color="#e0f1f4" i]{stop-color:#DDEDEF}
+:is(#v-tool .stage,.cvbg) svg [fill="#e3f1ea" i]{fill:#E4EDE3}
+:is(#v-tool .stage,.cvbg) svg [stroke="#e3f1ea" i]{stroke:#E4EDE3}
+:is(#v-tool .stage,.cvbg) svg [stop-color="#e3f1ea" i]{stop-color:#E4EDE3}
+:is(#v-tool .stage,.cvbg) svg [fill="#d7dee6" i]{fill:#CCD8E0}
+:is(#v-tool .stage,.cvbg) svg [stroke="#d7dee6" i]{stroke:#CCD8E0}
+:is(#v-tool .stage,.cvbg) svg [stop-color="#d7dee6" i]{stop-color:#CCD8E0}
+:is(#v-tool .stage,.cvbg) svg [fill="#a9b9ca" i]{fill:#90A7B8}
+:is(#v-tool .stage,.cvbg) svg [stroke="#a9b9ca" i]{stroke:#90A7B8}
+:is(#v-tool .stage,.cvbg) svg [stop-color="#a9b9ca" i]{stop-color:#90A7B8}
+:is(#v-tool .stage,.cvbg) svg [fill="#d3dbe4" i]{fill:#CCD8E0}
+:is(#v-tool .stage,.cvbg) svg [stroke="#d3dbe4" i]{stroke:#CCD8E0}
+:is(#v-tool .stage,.cvbg) svg [stop-color="#d3dbe4" i]{stop-color:#CCD8E0}
+:is(#v-tool .stage,.cvbg) svg [fill="#8fa3b8" i]{fill:#719BB5}
+:is(#v-tool .stage,.cvbg) svg [stroke="#8fa3b8" i]{stroke:#719BB5}
+:is(#v-tool .stage,.cvbg) svg [stop-color="#8fa3b8" i]{stop-color:#719BB5}
+#v-tool .stage .fig.dg{background:#FFFFFF;border:1px solid #CCD8E0;padding:clamp(12px,2.5vw,22px);box-shadow:0 2px 10px rgba(33,75,112,.045)}
+.next-figure-label{display:flex;gap:8px;align-items:center;justify-content:flex-start;color:#214B70;font-family:Lexend,system-ui,sans-serif;font-size:14px;font-weight:500;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid #E5EDF3}
+.next-figure-label>span{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#E5EDF3;flex:none}
+#v-tool .stage .next-figure-label svg{width:18px;height:18px;min-width:0}
+#v-tool .stage .fig.dg .tapnote{color:#526475;font-size:14px;margin:14px 0 0;padding:10px 12px;background:#F5F8FA;border-radius:10px}
+#v-tool .stage svg[role="img"]{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;background:#fff;border-radius:12px}
+#v-tool .stage .dgl li{background:#F5F8FA;border-color:#CCD8E0;border-radius:14px;padding:12px}
+#v-tool .stage .dgb{background:#214B70;color:#fff}
+#v-tool .stage .dgi{color:#326F79}
+#v-tool .stage .dgcard{background:#F5F8FA;border-radius:0 14px 14px 0;color:#334155}
+#v-tool .stage .dgpair .po{background:#F8EDE8;color:#334155}
+#v-tool .stage .dgpair .pc{background:#E5EDF3;color:#334155}
+#v-tool .stage .dgpair .pc b,#v-tool .stage .parr{color:#214B70}
+#v-tool .stage .dgpair .po b{color:#9A3219}
+#v-tool .stage .sbfig,#v-tool .stage .hmap .fig{background:#fff;border-color:#CCD8E0;border-radius:18px;box-shadow:0 2px 10px rgba(33,75,112,.045)}
+#v-tool .stage .wave,#v-tool .stage .pmr,#v-tool .stage .vbox,#v-tool .stage .dcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,2.5vw,22px)}
+#v-tool .stage .dcard>b{color:var(--blue)}
+#v-tool .stage .belly{background:var(--sky);border-color:var(--blue)}
+#v-tool .stage .pbar span,#v-tool .stage .meter div{background:var(--blue)}
+#v-tool .stage .river{background:linear-gradient(#E5EDF3,#BBD4DF)}
+#v-tool .stage .out{border-width:1px;background:var(--sky);border-color:var(--line);border-radius:16px}
+#v-tool .stage .trap{border-width:1px;border-radius:18px;background:var(--card);box-shadow:0 3px 12px rgba(33,75,112,.06)}
+#v-tool .stage .trap.me{border-color:var(--coral)}
+#v-tool .stage .zone{border-width:1px;border-radius:16px}
+#v-tool .stage .zone[aria-pressed=true]{border-width:2px}
+#v-tool .stage .bpr{border-radius:14px}
+#v-tool .stage .lnote{border-radius:14px}
+#v-tool .stage .said{outline:3px solid var(--coral);outline-offset:2px}
+#v-tool .stage svg text.said{fill:#c94a2b!important;outline:none}
+.cv2{background:color-mix(in srgb,var(--c) 12%,#F7F6F0);height:148px;isolation:isolate}
+.cvbg{opacity:.18;inset:-12px -22px -12px auto;width:74%;overflow:hidden;pointer-events:none}
+.cvbg svg{width:100%;height:100%}
+.cvi{margin-inline-end:42%;width:66px;height:66px;border-radius:20px;box-shadow:0 4px 14px rgba(33,75,112,.12);border:1px solid #FFFFFF}
+.cvl{color:#334155;background:#FFFFFFE8;left:12px;bottom:9px;font-size:12px}
+.tool .heart{box-shadow:0 2px 8px rgba(33,75,112,.14)}
+@media(max-width:600px){
+ #v-tool .stage .fig.dg .next-figure-label{position:sticky;left:0;max-width:100%}
+ #v-tool .stage .fig.dg svg.next-figure-icon{min-width:0}
+ #v-tool .stage .fig.dg .next-figure-label svg{min-width:0}
+ #v-tool .stage .dgl li{grid-template-columns:32px 28px minmax(0,1fr);gap:8px}
+ #v-tool .stage .dgl li .dgb{width:32px;height:32px}
+ #v-tool .stage .fig.dg .tapnote{position:sticky;left:0}
+}
+}
 </style>
 
 <section class="view about" id="v-about">
@@ -919,7 +1016,7 @@ const ICONS={"activity": "<svg aria-hidden=\"true\" class=\"lucide lucide-activi
 const H={"stress": {"kicker": "Handout 1", "dek": "Stress shows up in your body, mind, feelings and actions. Knowing your signs tells you where to help.", "points": [["Stress turns on", "Something hard happens and your body gets ready to fight or run. Your heart speeds up and muscles tighten."], ["It spreads", "Stress shows up in your body, your thoughts, your feelings and what you do."], ["You can turn it down", "Skills, support, sleep, movement and meaning help your body shift back to rest."]], "key": "Some stress is normal. Stress that stays on too long wears down your health. Small daily skills help you bounce back.", "two": {"h": "Signs of stress and what helps", "cols": [{"t": "Common signs", "tone": "o", "items": [["heart-pulse", "Body", "Headaches, tight muscles, upset stomach, poor sleep"], ["brain", "Mind", "Worry, racing thoughts, hard to focus"], ["heart", "Feelings", "Irritable, sad, nervous, overwhelmed"], ["footprints", "Actions", "Pulling away, snapping at people, eating or smoking more"]]}, {"t": "What helps", "tone": "c", "items": [["wind", "Calm the body", "Belly breathing, a short walk, stretching"], ["pencil", "Settle the mind", "Write worries down, or talk them through"], ["users", "Care for your feelings", "Call someone you trust; use kind words with yourself"], ["list-checks", "Take one step", "Pick one small thing and do it"]]}]}, "tryT": "Three slow belly breaths", "trySteps": [["Hand on belly", "Sit back and rest one hand on your belly."], ["In for 4", "Breathe in through your nose. Let your belly rise."], ["Out for 6", "Breathe out slowly. Repeat 3 times."]]}, "breath": {"kicker": "Handout 2", "dek": "Your breath is a remote control for stress. Slow, even breathing tells your body it is safe.", "points": [["Stress speeds the breath", "Stress and pain make us breathe fast and high in the chest, or hold our breath."], ["Slow breath sends a safe signal", "Slow belly breathing switches on the body’s “rest and digest” system."], ["The body follows", "Your heart slows, muscles let go, and your mind gets clearer."]], "key": "Practice when you are calm, so the skill is ready when you need it.", "two": {"h": "Stress breathing vs. rest breathing", "cols": [{"t": "Stress breathing", "tone": "o", "items": [["zap", "Fast and shallow", "High in the chest"], ["circle-alert", "Holding your breath", "Common with pain and worry"], ["heart-pulse", "Racing heart", "The body stays on alert"]]}, {"t": "Rest breathing", "tone": "c", "items": [["wind", "Slow and even", "Low in the belly"], ["hourglass", "A longer breath out", "Helps the body settle"], ["heart", "A calmer heart", "The body shifts to rest"]]}]}, "tryT": "Square breathing", "trySteps": [["Breathe in for 4", "Slowly, through your nose."], ["Hold for 4", "Gently, without strain."], ["Out for 4, hold for 4", "Repeat 4 rounds. If 4 is too long, start with 2 or 3."]]}, "think": {"kicker": "Handout 4", "dek": "All brains fall into thinking traps. Spotting them helps you feel better and choose what to do next.", "points": [["Something happens", "A situation sets off an automatic thought."], ["The thought shapes the feeling", "“I always mess up” leads to feeling down, and then giving up."], ["Change the thought, change the loop", "Ask: Is it true? Is it kind? Is it helpful?"]], "key": "Thoughts are not facts. A truer, kinder thought is usually there if you look for it.", "two": {"h": "Common thinking traps and how to talk back", "cols": "TRAPS"}, "tryT": "From “should” to “could”", "trySteps": [["Catch it", "Notice a thought with “should,” “always” or “never.”"], ["Check it", "Is it true? Is it kind? Is it helpful?"], ["Change it", "Swap “should” for “could.” Write a truer, kinder thought."]]}, "cycle": {"kicker": "Handout 5", "dek": "Depression keeps itself going in a loop. Every part of the loop is a place to step in.", "points": [["Feeling down drains energy", "You feel tired, heavy and slow."], ["We stop doing things", "Things pile up and guilt grows. Thoughts like “What’s the point?” show up."], ["One small action reverses it", "Feelings follow actions. Do a small thing first, and energy follows."]], "key": "You don’t have to feel like it first. Start small, then notice what changes.", "two": {"h": "The stuck loop vs. turning it around", "cols": [{"t": "The stuck loop", "tone": "o", "items": [["cloud-rain", "I feel", "Tired, sad, empty"], ["message-circle", "I think", "“What’s the point?”"], ["armchair", "I do", "Stay in bed, skip calls"], ["circle-alert", "Then", "Things pile up; guilt grows"]]}, {"t": "Turning it around", "tone": "c", "items": [["footprints", "I do", "One small action"], ["message-circle", "I think", "“I did something”"], ["sun", "I feel", "A little more energy"], ["sparkles", "Then", "Things feel lighter"]]}]}, "tryT": "One small step today", "trySteps": [["Pick it", "Choose one 5–10 minute action: a walk, a text, a shower."], ["Plan it", "Decide when. Link it to something you already do."], ["Do it, then notice", "Rate your mood before and after. Any change counts."]], "note": "<b>If you are thinking about hurting yourself,</b> call or text <b>988</b> (Suicide &amp; Crisis Lifeline) or call <b>911</b>. Tell your care team how you are feeling."}, "gate": {"kicker": "Handout 3", "dek": "Why stress, sleep and mood change how much pain you feel, and what you can do to turn the volume down.", "points": [["A signal starts in the body", "An injury, tight muscles or an old problem sends a signal toward the brain."], ["It passes through a gate", "A “gate” in the spinal cord decides how much of the signal gets through."], ["The brain sets the volume", "The more that gets through, the louder the pain."]], "key": "Your daily life helps open or close the gate. That means you have some control over how much pain you feel.", "two": {"h": "What opens and closes the gate", "cols": [{"t": "Opens the gate", "sub": "more pain gets through", "tone": "o", "items": [["zap", "Stress", "Tense muscles and a stressed nervous system turn pain signals up."], ["moon", "Poor sleep", "A tired brain is more sensitive to pain."], ["circle-alert", "Worry about pain", "Fear of pain makes the brain watch for it, so it feels bigger."], ["armchair", "Sitting still too long", "Stiff, weak muscles hurt more when you do move."], ["cloud-rain", "Feeling down or alone", "Low mood and isolation lower your pain tolerance."]]}, {"t": "Closes the gate", "sub": "less pain gets through", "tone": "c", "items": [["wind", "Slow breathing and relaxing", "Calms the nervous system and loosens tight muscles."], ["bed", "Regular sleep", "A steady sleep routine lowers pain sensitivity."], ["footprints", "Gentle, paced movement", "Small amounts, often. Keeps the body strong without a flare."], ["smile", "Doing something you enjoy", "Pleasure releases the body’s own pain relievers."], ["users", "Time with people", "Connection and distraction turn the volume down."]]}]}, "tryT": "Close the gate in 2 minutes", "trySteps": [["Get comfortable", "Sit back. Let your shoulders drop. Put one hand on your belly."], ["Breathe low and slow", "In through your nose for 4. Out slowly for 6."], ["Notice", "Do this 6 times. Then rate your pain again. Any change counts."]], "note": "<b>Talk with your care team</b> about any pain that is new, sudden or very strong, or that comes with numbness, weakness, fever, or trouble controlling your bladder or bowels.", "src": "Based on the gate control theory of pain (Melzack &amp; Wall, 1965)."}, "ground": {"kicker": "Handout 6", "dek": "Pain and stress can pull you in like a whirlpool. Grounding uses your senses to bring you back to right now.", "points": [["Attention gets stuck", "Pain, worry or memories can take over all your attention."], ["Senses pull it back", "Noticing what you see, feel and hear brings you into the present."], ["The present is steadier ground", "The pain may still be there, but it is not the only thing there."]], "key": "Grounding works best when you practice it often, not only in hard moments.", "two": {"h": "More ways to ground, and when to use them", "cols": [{"t": "Grounding skills", "tone": "c", "items": [["footprints", "Body", "Press your feet into the floor. Notice the chair holding you."], ["wind", "Breathe", "Slow breath in for 4, out for 6."], ["eye", "Observe", "Describe one object in detail: color, shape, texture."], ["book-open", "Distract", "Count back from 100 by 7s, or name animals from A to Z."]]}, {"t": "Good times to use it", "tone": "o", "items": [["circle-alert", "When pain flares", "Before it takes over your whole day."], ["zap", "When you feel overwhelmed or numb", "To come back into your body."], ["moon", "When you can’t sleep", "Instead of lying there worrying."], ["users", "Before a hard conversation", "To start from a steadier place."]]}]}, "tryT": "5-4-3-2-1", "trySteps": [["See 5, feel 4", "Name 5 things you can see and 4 you can feel."], ["Hear 3, smell 2", "Name 3 things you can hear and 2 you can smell."], ["Taste 1, then breathe", "Name 1 thing you can taste. Take one slow breath."]]}, "goal": {"kicker": "Handout 7", "dek": "Big goals get done in small steps. A SMART goal turns “get healthy” into something you can do this week.", "points": [["Start with what matters", "Pick an area of life that is important to you."], ["Make it SMART", "Specific, Measurable, Attainable, Relevant and Timed."], ["Check your confidence", "If you are less than 7 out of 10 sure, make it smaller."]], "key": "Small wins build big change. A goal you can reach beats a big goal you never start.", "two": {"h": "From vague to SMART", "cols": [{"t": "Too vague", "tone": "o", "items": [["circle-alert", "“Get healthy”", "What exactly? How much? When?"], ["circle-alert", "“Exercise more”", "Hard to start, and hard to know when you’re done."], ["circle-alert", "“Stop stressing”", "Not something you can do directly."]]}, {"t": "SMART", "tone": "c", "items": [["circle-check", "“Walk 10 minutes after lunch, Mon, Wed, Fri”", "Specific, measurable and timed."], ["circle-check", "“In bed by 10:30 on weeknights”", "Clear and small."], ["circle-check", "“Belly breathing 3 times a day, before meals”", "Linked to a daily routine."]]}]}, "tryT": "Write your goal", "trySteps": [["Pick the action", "What exactly will you do?"], ["Set the amount and time", "How long, how often, and when?"], ["Rate your confidence", "0–10. Below 7? Make it smaller."]]}};
 const ic=(n,z=22)=>(ICONS[n]||'').replace('width="24"',`width="${z}"`).replace('height="24"',`height="${z}"`);
 const TI={stress:'activity',breath:'wind',think:'message-circle',cycle:'refresh-ccw',gate:'fence',ground:'anchor',goal:'flag'};
-const TONE={Stress:'#c94a2b',Mood:'#6a4c9c',Thinking:'#1d3f66',Pain:'#a3324f',Sleep:'#2f4c86',Habits:'#8a5a12',Health:'#2f7d5b',Goals:'#1d6e8a'};
+const TONE={Stress:'#376D80',Mood:'#53658A',Thinking:'#214B70',Pain:'#536C83',Sleep:'#4E608B',Habits:'#456C51',Health:'#456C51',Goals:'#326F79'};
 const fo=(x,y,n,z,c)=>`<g transform="translate(${x} ${y})" style="color:${c}">${ic(n,z)}</g>`;
 let UID=0;const uniq=x=>{const u=++UID;return x.replace(/id="([A-Za-z]+)"/g,`id="$1u${u}"`).replace(/url\(#([A-Za-z]+)\)/g,`url(#$1u${u})`)};
 const SVGH=(vb,lab,body)=>uniq(`<svg viewBox="${vb}" role="img" aria-label="${lab}" font-family="Atkinson Hyperlegible,sans-serif">${body}</svg>`);
@@ -937,7 +1034,7 @@ ground:()=>{const R=[[5,'see','eye','A window, a cup, something blue'],[4,'feel'
 goal:()=>{const C=[['S','Specific','target','What exactly?'],['M','Measurable','ruler','How much?'],['A','Attainable','circle-check','Small enough?'],['R','Relevant','heart','Why it matters'],['T','Timed','calendar','When?']],cl=['#1d3f66','#1d6e8a','#c94a2b','#a3324f','#6a4c9c'];
  return SVGH('0 0 520 300','SMART goal: specific, measurable, attainable, relevant, timed',C.map(([L,w,i,q],k)=>{const x=6+k*103;return `<rect x="${x}" y="10" width="94" height="276" rx="14" fill="${cl[k]}" fill-opacity=".08" stroke="${cl[k]}" stroke-opacity=".35"/><text x="${x+47}" y="76" text-anchor="middle" font-family="Lexend,sans-serif" font-size="52" font-weight="600" fill="${cl[k]}">${L}</text><circle cx="${x+47}" cy="122" r="22" fill="#fff"/>${fo(x+35,110,i,24,cl[k])}<text x="${x+47}" y="178" text-anchor="middle" font-size="14" font-weight="700" fill="#1b2430">${w}</text>${wrapT(q,11).map((l,j)=>`<text x="${x+47}" y="${206+j*18}" text-anchor="middle" font-size="14" fill="#556373">${esc(l)}</text>`).join('')}`}).join(''))}
 };
-const cover=id=>{const t=T.find(x=>x.id===id);return `<div class="cv2" style="--c:${TONE[t.topic]}"><div class="cvbg">${DIAG[id]()}</div><span class="cvi">${ic(TI[id],38)}</span><span class="cvl">${ic('file-text',14)} Worksheet + printable handout</span></div>`};
+const cover=id=>{const t=T.find(x=>x.id===id);return `<div class="cv2" style="--c:${TONE[t.topic]}"><div class="cvbg" aria-hidden="true" inert>${DIAG[id]()}</div><span class="cvi">${ic(TI[id],38)}</span><span class="cvl">${ic('file-text',14)} Worksheet + printable handout</span></div>`};
 const mini=id=>`<span class="mi">${ic(TI[id],24)}</span>`;
 function renderHandout(id){
  const t=T.find(x=>x.id===id),h=H[id];if(!t||!h)return;const A=S.ans[id]||{},c=t.mine(A);
@@ -2112,7 +2209,7 @@ function renderTool(){
  $('#steps').innerHTML=STAGES.map((n,i)=>`<span class="${i===st.s?'on':i<st.s?'past':''}"${i===st.s?' aria-current="step"':''}><i aria-hidden="true"></i>${n}</span>`).join('');
  $('#nextPhase').textContent=STAGES[st.s]||'Practice';$('#nextCount').textContent=`Step ${si+1} of ${t.steps.length}`;const pg=$('#nextProgress');pg.setAttribute('aria-valuemax',t.steps.length);pg.setAttribute('aria-valuenow',si+1);pg.setAttribute('aria-valuetext',`Step ${si+1} of ${t.steps.length}: ${STAGES[st.s]||'Practice'}`);$('#nextFill').style.width=`${100*(si+1)/t.steps.length}%`;
  const el=$('#stage');if(el._h){el._h.forEach(([k,f])=>el.removeEventListener(k,f));el._h=[]}
- if(st.t==='learn'){el.innerHTML=`<div class="qh"><h3>${st.h}</h3><span class="row"><button class="btn ghost sm" data-handout="${t.id}">${ic('file-text',18)} Handout</button><button class="say" data-say aria-label="Read aloud">${SPK}</button></span></div><div class="learn learn2"><div class="lt">${st.body}</div><div class="fig dg">${DIAG[t.id]()}<p class="tapnote">Tap any label in the picture to hear it.</p></div><div class="lk">${H[t.id]?`<p class="key"><b>The key idea:</b> ${H[t.id].key}</p>`:''}${H[t.id]&&H[t.id].note?`<div class="lnote">${ic('info',20)}<div>${H[t.id].note}</div></div>`:''}</div></div>`;el.querySelector('[data-say]').onclick=()=>say(st.h+'. '+el.querySelector('.lt').textContent+' '+el.querySelector('.lk').textContent)}
+ if(st.t==='learn'){el.innerHTML=`<div class="qh"><h3>${st.h}</h3><span class="row"><button class="btn ghost sm" data-handout="${t.id}">${ic('file-text',18)} Handout</button><button class="say" data-say aria-label="Read aloud">${SPK}</button></span></div><div class="learn learn2"><div class="lt">${st.body}</div><div class="fig dg"><div class="next-figure-label"><span aria-hidden="true">${ic('book-open',18)}</span> The idea in pictures</div>${DIAG[t.id]()}<p class="tapnote">Tap any label in the picture to hear it.</p></div><div class="lk">${H[t.id]?`<p class="key"><b>The key idea:</b> ${H[t.id].key}</p>`:''}${H[t.id]&&H[t.id].note?`<div class="lnote">${ic('info',20)}<div>${H[t.id].note}</div></div>`:''}</div></div>`;el.querySelector('[data-say]').onclick=()=>say(st.h+'. '+el.querySelector('.lt').textContent+' '+el.querySelector('.lk').textContent)}
  else if(st.t==='sliders'){el.innerHTML=`<h3>${st.h}</h3>${st.items.map(([k,q,lo,hi])=>`<div class="sl"><div class="qh"><b>${q}</b><button class="say" data-q="${esc(q)}" aria-label="Read aloud">${SPK}</button></div><div class="val" id="v-${k}">${A[k]??'<span class="vh">Move the slider</span>'}</div><input type="range" min="0" max="10" value="${A[k]??5}" data-k="${k}" aria-label="${esc(q)}"><div class="ends"><span>0 ${lo}</span><span>10 ${hi}</span></div></div>`).join('')}<p class="delta" id="dl"></p>`;
   const up=()=>{let m='';if(st.cmp&&A[st.cmp[0]]!=null&&A[st.cmp[1]]!=null){const d=A[st.cmp[0]]-A[st.cmp[1]];m=d>0?`Down ${d} point${d>1?'s':''} from before. Your body noticed.`:d===0?'Same as before. That\'s OK, skills get stronger with practice.':'A bit higher than before. That happens. Try again later, or try grounding.'}
    if(st.tip&&A[st.tip]!=null)m=A[st.tip]<7?'Tip: go back and pick something even smaller, until you feel 7 or more.':'Great. A step you believe in is a step you can take.';el.querySelector('#dl').textContent=m};
