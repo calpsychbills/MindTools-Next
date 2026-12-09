@@ -8,14 +8,23 @@ permissions:
 jobs:
   qa:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: Syntax and data checks
         run: node tests/qa.cjs
       - name: Install browser test tools
         run: |
-          npm install --no-save playwright
-          npx playwright install --with-deps chromium
+          npm install --no-save playwright axe-core
+          npx playwright install --with-deps chromium webkit
       - name: Patient journey browser smoke test
         run: node tests/browser.cjs
+      - name: Full toolkit cross-browser smoke test
+        run: node tests/toolkit.cjs
+      - name: Save QA findings
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: toolkit-qa-report
+          path: qa-report.json
+          if-no-files-found: warn
