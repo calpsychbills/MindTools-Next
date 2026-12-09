@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MindTools</title>
-<meta name="claude:search" content="MindTools is a patient-facing skills app for integrated behavioral health in primary care. People explore interactive worksheets on stress, breathing, thinking traps, pain, grounding and goal setting, each moving through learn, notice, reflect, try and make-it-mine steps. They save personal cards, favorite tools and schedule practice on a weekly calendar with in-app reminders. Each tool has a clinical diagram and a printable patient handout that fills in with the person's answers. Navy and coral, styled like professional clinic handouts.">
-<meta name="theme-color" content="#163d68">
+<title>MindTools Next — Design Preview</title>
+<meta name="claude:search" content="MindTools is a patient-facing skills app for integrated behavioral health in primary care. People explore interactive worksheets on stress, breathing, thinking traps, pain, grounding and goal setting, each moving through learn, notice, reflect, try and make-it-mine steps. They save personal cards, favorite tools and schedule practice on a weekly calendar with in-app reminders. Each tool has a clinical diagram and a printable patient handout that fills in with the person's answers. Ocean blue, muted sage and teal, with warm ivory and slate.">
+<meta name="theme-color" content="#214b70">
 <meta name="description" content="MindTools: interactive health psychology skills and worksheets. Healthy Minds, Healthy Bodies, Healthy Communities.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="MindTools">
+<meta name="apple-mobile-web-app-title" content="MindTools Next">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 @font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
@@ -72,7 +72,7 @@ nav a.help{margin-inline-start:auto;background:var(--coral);border-radius:12px;m
  <div class="wrap">
   <div class="brand">
    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#fff" opacity=".14"/><circle cx="22" cy="22" r="13" stroke="#fff" stroke-width="3.2" fill="none"/><path d="M6 23h9l3-7 5 13 3-6h12" stroke="#ff9a7c" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-   <div><b>MindTools</b><span class="tagl">Healthy Minds, Healthy Bodies, Healthy Communities</span></div>
+   <div><b>MindTools</b><span class="tagl">Healthy Minds, Healthy Bodies, Healthy Communities</span><span class="next-preview">Design preview · separate copy</span></div>
    <button class="tsz" id="tsz" aria-label="Change text size">A<span>+</span></button>
   </div>
   <nav id="nav">
@@ -124,8 +124,8 @@ main,main.wrap{padding-block:28px 60px}
 </style>
 <main class="wrap">
 <section class="view" id="v-explore">
- <div class="hero2 slim"><div><h2>Skills for your body and mind</h2><p>Short, practical tools from the IHPTP clinical toolkit, sorted into 8 groups. Pick a group to see its tools. Each tool has a worksheet you do here and a handout you can print.</p></div></div>
- <h2 class="sech">Choose a group</h2>
+ <div class="hero2 slim next-hero"><div><p class="next-kicker">HEALTH PSYCHOLOGY FOR EVERYDAY LIFE</p><h2>Skills for your body and mind</h2><p>Short, practical tools from the IHPTP clinical toolkit, sorted into 8 groups. Pick a group to see its tools. Each tool has a worksheet you do here and a handout you can print.</p><a class="next-hero-link" href="#help-now">Find a skill for a difficult moment <span aria-hidden="true">→</span></a></div><svg class="next-hero-art" aria-hidden="true" focusable="false" viewBox="0 0 300 210" fill="none"><circle cx="216" cy="77" r="40" fill="#C7DEDF" opacity=".82"/><path d="M-20 134 Q62 70 147 130 T320 103 V230 H-20Z" fill="#719BB5"/><path d="M-20 158 Q76 100 158 157 T320 136 V230 H-20Z" fill="#85B4B7"/><path d="M-20 184 Q80 139 167 183 T320 161 V230 H-20Z" fill="#A7BDAE"/><path d="M-20 205 Q70 179 148 203 T320 191 V230 H-20Z" fill="#E5EDF3"/><path d="M-20 119 Q62 55 147 115 T320 88" stroke="#E5EDF3" stroke-width="1.5" opacity=".5"/></svg></div>
+ <h2 class="sech">What matters to you today?</h2><p class="next-intro muted">Choose a group of tools and explore at your own pace.</p>
  <div class="groups" id="groups"></div>
  <h3 class="sech">How every tool works</h3>
  <div class="story"><div><b>Learn</b>Why it happens</div><div><b>Notice</b>How it shows up in you</div><div><b>Try</b>A skill, right now</div><div><b>Make it mine</b>Save it and plan it</div></div>
@@ -500,6 +500,95 @@ svg text.said{outline:none;fill:#c94a2b!important}
 @media(max-width:700px){.how{grid-template-columns:1fr}.try ol{grid-template-columns:1fr}}
 @media print{.top,.remind,.ws-top,#v-handout>p,.foot,.toast{display:none!important}main{padding:0}body{background:#fff}.paper{box-shadow:none;margin:0;max-width:none;padding:0}.try,.badge,.hs>h2 .n,.col h3,.ib,.paper .bl{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
+<style id="mindtools-next-design">
+/* MindTools Next — Ocean Blue. Screen-only overrides; print handouts retain the existing layout. */
+@media screen {
+:root{
+ --bg:light-dark(#F7F6F0,#101B27);
+ --ink:light-dark(#334155,#E6EDF5);
+ --mute:light-dark(#526475,#B4C3D1);
+ --blue:light-dark(#214B70,#A1C8E9);
+ --blueD:light-dark(#214B70,#142F49);
+ --sky:light-dark(#E5EDF3,#20374A);
+ --card:light-dark(#FFFFFF,#192A39);
+ --line:light-dark(#CCD8E0,#43596A);
+ --ok:light-dark(#386B5D,#A7D2BE);
+ --coastal:#719BB5;--teal:#85B4B7;--sage:#A7BDAE;
+ --soft-sage:light-dark(#E4EDE3,#243D35);
+ --surface-blue:light-dark(#E3EBF2,#23394E);
+ --shadow:0 6px 20px rgba(22,45,66,.07);
+}
+body{line-height:1.6}
+.wrap{max-width:1080px;padding-inline:clamp(16px,4vw,36px)}
+.top{background:var(--blueD)}
+.top .wrap{padding-block:22px 0}
+.brand{gap:14px}
+.brand b{font-size:clamp(24px,4vw,30px);letter-spacing:-.025em}
+.brand span.next-preview{font-size:12px;letter-spacing:.04em;margin-top:2px;color:#DFEAF3}
+nav{margin-top:18px;gap:5px}
+nav a{padding:12px 18px;border-radius:12px 12px 0 0}
+nav a.help{background:#A63F29;color:#fff}
+nav a[aria-current=page]{color:var(--ink);background:var(--bg)}
+nav a:not([aria-current=page]):not(.help):hover{background:#ffffff18}
+main,main.wrap{padding-block:clamp(24px,4vw,40px) 70px}
+h2{letter-spacing:-.025em}
+h3{letter-spacing:-.015em}
+.btn,.chip,.gcard,.tool,.panel,.stage{transition:background-color .15s,border-color .15s,box-shadow .15s,transform .15s}
+.btn{border-radius:12px;min-height:48px}
+.btn.coral{background:light-dark(#A63F29,#FF8F6F);border-color:light-dark(#A63F29,#FF8F6F);color:light-dark(#fff,#231611)}
+.chip{background:var(--card)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.top :focus-visible,.next-hero :focus-visible{outline-color:#E5EDF3}
+.hero2.slim.next-hero{position:relative;isolation:isolate;overflow:hidden;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:16px;padding:clamp(24px,4.5vw,44px);min-height:230px;border-radius:24px;box-shadow:var(--shadow)}
+.next-hero h2{font-size:clamp(29px,4.5vw,43px);max-width:16ch;margin:.3em 0 .45em}
+.next-hero p{opacity:1;color:#E5EDF3}
+.next-hero .next-kicker{font-size:12px;letter-spacing:.09em;font-weight:700;color:#C7DCEB}
+.next-hero-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px;margin-top:14px}
+.next-hero-art{align-self:end;width:100%;max-width:310px;margin:0 auto -44px;pointer-events:none}
+.sech{margin:32px 0 5px;color:var(--blue)}
+.next-intro{margin:0 0 18px}
+.groups{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin:18px 0}
+.gcard{grid-template-columns:56px 1fr;gap:16px;align-items:start;padding:20px;min-height:150px;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.gcard:nth-child(1),.gcard:nth-child(8){background:light-dark(#E0EEF0,#1E3740)}
+.gcard:nth-child(2),.gcard:nth-child(6){background:light-dark(#E5EAF4,#26364B)}
+.gcard:nth-child(3),.gcard:nth-child(5){background:var(--surface-blue)}
+.gcard:nth-child(4),.gcard:nth-child(7){background:var(--soft-sage)}
+.gcard h3{font-size:19px;line-height:1.3}
+.gcard p{font-size:16px;line-height:1.45}
+.gcard .gn{color:var(--blue)}
+.gcard .gi{background:#fff;border-radius:16px;box-shadow:0 2px 8px #214B7010}
+.gcard:hover,.gcard:focus-visible{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 8px 22px rgba(22,45,66,.12)}
+.story{gap:12px;margin-top:16px}
+.story div{border:1px solid var(--line);border-top:4px solid var(--blue);padding:16px;border-radius:14px}
+.story div:nth-child(2){border-top-color:var(--coastal)}
+.story div:nth-child(3){border-top-color:var(--teal)}
+.story div:nth-child(4){border-top-color:var(--sage)}
+.alltools,.panel,.tool,.stage{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.panel,.stage{border-radius:22px;padding:clamp(18px,3vw,30px)}
+.tool{border-radius:20px}
+.stage{min-height:320px}
+.key,.rules{background:var(--sky)}
+.steps span.on i{background:var(--blue);border-color:var(--blue);box-shadow:0 0 0 5px var(--sky)}
+.steps span.past i{background:var(--ok);border-color:var(--ok)}
+.pcard h4{background:var(--blueD);color:#fff}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea{border-color:var(--line)}
+@media(max-width:650px){
+ .hero2.slim.next-hero{grid-template-columns:1fr;min-height:0;padding:24px}
+ .next-hero-art{max-width:220px;margin:0 -24px -24px auto;height:100px}
+ .groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .gcard{grid-template-columns:1fr;gap:10px;padding:15px;min-height:0}
+ .gcard .gi{width:48px;height:48px}
+ .gcard h3{font-size:17px;overflow-wrap:anywhere}
+ .gcard p{font-size:15px}
+ nav a{padding:12px 10px}
+ nav a.help{padding:10px 12px}
+ .story div{padding:12px}
+}
+@media(max-width:360px){.groups{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.gcard,.tool,.btn,.chip{transition:none!important}.gcard:hover,.gcard:focus-visible,.tool:hover{transform:none}}
+}
+</style>
+
 <section class="view about" id="v-about">
  <h2>About MindTools</h2>
  <p>MindTools is a free set of self-help skills for adults, adapted in plain language from the IHPTP Brief Health Psychology Treatment Tools (Integrated Health Psychology Training Program). It teaches skills used in integrated behavioral health care in primary care.</p>
@@ -533,7 +622,7 @@ svg text.said{outline:none;fill:#c94a2b!important}
 
 <script>
 {
-const KEY='mindtools.v1';
+const KEY='mindtools-next.v1';
 let S={fav:[],cards:{},sched:[],done:{},ans:{},focus:[],why:''};
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -1827,14 +1916,14 @@ addAfter('bp',byRun('bpCheck2'),{s:3,t:'custom',run:rescueTry({key:'bpN',c:'#1d3
 wrapMine('bp',(A,it)=>[...it,['How I measure','Rest 5 minutes, sit right, 2 readings 1 minute apart'],['Measuring practiced',timesTxt(A.bpN)]]);
 
 const GROUPS=[
- {id:'stress',name:'Stress and Relaxation',icon:'wind',color:'#c94a2b',desc:'Calm your body and handle stress.',src:'Skills for Improving Health and Reducing Stress',tools:['stress','breath','relax','window','fff','resilience'],soon:[]},
- {id:'mood',name:'Mood and Anxiety',icon:'sun',color:'#6a4c9c',desc:'Lift low mood and face worry, one step at a time.',src:'Depression and Anxiety Skills',tools:['cycle','anxiety','panic'],soon:[]},
- {id:'thoughts',name:'Thoughts and Feelings',icon:'message-circle',color:'#1d3f66',desc:'Spot thinking traps and work with strong emotions.',src:'CBT Skills; Emotions, Emotion Skills and Grief; DBT Skills',tools:['think','beliefs','wisemind','emotion','grief','accepts','chain'],soon:['Turn the Mind: Willingness']},
- {id:'mindful',name:'Mindfulness and Self-Compassion',icon:'heart-handshake',color:'#8a3f6a',desc:'Be present, be kind to yourself, and live your values.',src:'ACT and Mindfulness',tools:['ground','compassion','values','defuse','attitudes','persist'],soon:[]},
- {id:'pain',name:'Pain and Headaches',icon:'fence',color:'#a3324f',desc:'Turn down the pain and do more of what matters.',src:'Chronic Pain, Migraines and Headaches',tools:['gate','pacing','headache','painthoughts'],soon:[]},
- {id:'sleep',name:'Sleep',icon:'moon',color:'#2f4c86',desc:'Break the insomnia cycle and rest better.',src:'Sleep and Insomnia',tools:['sleep','sleepworks'],soon:[]},
- {id:'health',name:'Health and Habits',icon:'heart-pulse',color:'#2f7d5b',desc:'Blood pressure, cravings, smoking and healthy eating.',src:'Addressing Hypertension; Smoking Cessation, Cravings and Diet; Diabetes Management',tools:['bp','diabetes','plate','meds','craving','quit'],soon:[]},
- {id:'goals',name:'Goals and Relationships',icon:'flag',color:'#1d6e8a',desc:'Set goals, solve problems and connect with others.',src:'Goal Setting and Problem Solving; Improved Communication and Relationships',tools:['goal','problem','assert','givefast','horsemen','lovemap'],soon:[]}];
+ {id:'stress',name:'Stress and Relaxation',icon:'wind',color:'#376D80',desc:'Calm your body and handle stress.',src:'Skills for Improving Health and Reducing Stress',tools:['stress','breath','relax','window','fff','resilience'],soon:[]},
+ {id:'mood',name:'Mood and Anxiety',icon:'sun',color:'#53658A',desc:'Lift low mood and face worry, one step at a time.',src:'Depression and Anxiety Skills',tools:['cycle','anxiety','panic'],soon:[]},
+ {id:'thoughts',name:'Thoughts and Feelings',icon:'message-circle',color:'#214B70',desc:'Spot thinking traps and work with strong emotions.',src:'CBT Skills; Emotions, Emotion Skills and Grief; DBT Skills',tools:['think','beliefs','wisemind','emotion','grief','accepts','chain'],soon:['Turn the Mind: Willingness']},
+ {id:'mindful',name:'Mindfulness and Self-Compassion',icon:'heart-handshake',color:'#4C756B',desc:'Be present, be kind to yourself, and live your values.',src:'ACT and Mindfulness',tools:['ground','compassion','values','defuse','attitudes','persist'],soon:[]},
+ {id:'pain',name:'Pain and Headaches',icon:'fence',color:'#536C83',desc:'Turn down the pain and do more of what matters.',src:'Chronic Pain, Migraines and Headaches',tools:['gate','pacing','headache','painthoughts'],soon:[]},
+ {id:'sleep',name:'Sleep',icon:'moon',color:'#4E608B',desc:'Break the insomnia cycle and rest better.',src:'Sleep and Insomnia',tools:['sleep','sleepworks'],soon:[]},
+ {id:'health',name:'Health and Habits',icon:'heart-pulse',color:'#456C51',desc:'Blood pressure, cravings, smoking and healthy eating.',src:'Addressing Hypertension; Smoking Cessation, Cravings and Diet; Diabetes Management',tools:['bp','diabetes','plate','meds','craving','quit'],soon:[]},
+ {id:'goals',name:'Goals and Relationships',icon:'flag',color:'#326F79',desc:'Set goals, solve problems and connect with others.',src:'Goal Setting and Problem Solving; Improved Communication and Relationships',tools:['goal','problem','assert','givefast','horsemen','lovemap'],soon:[]}];
 const groupOf=id=>(GROUPS.find(g=>g.tools.includes(id))||{}).id;
 function renderGroup(gid){const g=GROUPS.find(x=>x.id===gid);if(!g)return;
  $('#ghead').innerHTML=`<div class="ghead" style="--c:${g.color}"><span class="gi">${ic(g.icon,34)}</span><div><h2 style="margin:0 0 4px">${g.name}</h2><p style="margin:0">${g.desc}</p><p class="small muted" style="margin:6px 0 0">From the IHPTP toolkit: ${g.src}</p></div></div>`;
