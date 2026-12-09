@@ -74,7 +74,7 @@ nav a.help{margin-inline-start:auto;background:var(--coral);border-radius:12px;m
  <div class="wrap">
   <div class="brand">
    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#fff" opacity=".14"/><circle cx="22" cy="22" r="13" stroke="#fff" stroke-width="3.2" fill="none"/><path d="M6 23h9l3-7 5 13 3-6h12" stroke="#ff9a7c" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-   <div><b>MindTools</b><span class="tagl">Healthy Minds, Healthy Bodies, Healthy Communities</span><span class="next-preview">Design preview · build 10</span></div>
+   <div><b>MindTools</b><span class="tagl">Healthy Minds, Healthy Bodies, Healthy Communities</span><span class="next-preview">Design preview · build 11</span></div>
    <button class="tsz" id="tsz" aria-label="Change text size">A<span>+</span></button>
   </div>
   <nav id="nav">
@@ -972,9 +972,9 @@ const mapFig=()=>`<svg viewBox="0 0 300 250" role="img" aria-label="Something ha
 function bellyTry(el){
  el.innerHTML=`<h3>Try it: 3 slow belly breaths</h3><p>Put a hand on your belly. Breathe in as the circle grows. Breathe out slowly as it shrinks.</p><div class="belly" id="belly"></div><p class="big" style="text-align:center" id="bLab">Ready</p><div class="row" style="justify-content:center"><button class="btn" id="bGo">Start</button></div>`;
  let n=0,tm;const b=el.querySelector('#belly'),lab=el.querySelector('#bLab');
- const step=()=>{if(n>=3){lab.textContent='Nice work. Notice how you feel.';return}
+ const step=()=>{if(!el.isConnected)return;if(n>=3){lab.textContent='Nice work. Notice how you feel.';return}
   b.style.transition='transform 4s ease-in-out';b.style.transform='scale(1.45)';lab.textContent='Breathe in…';
-  tm=setTimeout(()=>{b.style.transition='transform 6s ease-in-out';b.style.transform='scale(1)';lab.textContent='Breathe out slowly…';tm=setTimeout(()=>{n++;step()},6000)},4000)};
+  tm=setTimeout(()=>{if(!el.isConnected)return;b.style.transition='transform 6s ease-in-out';b.style.transform='scale(1)';lab.textContent='Breathe out slowly…';tm=setTimeout(()=>{n++;step()},6000)},4000)};
  el.querySelector('#bGo').onclick=()=>{clearTimeout(tm);n=0;step()};
 }
 
@@ -1398,7 +1398,7 @@ function pacer(el,A){
  let n=0,tm;const c=el.querySelector('#pc'),l=el.querySelector('#pcl');
  const step=()=>{if(!el.isConnected)return;if(n>=12){l.textContent='Done. Notice how your body feels.';return}
   c.style.transition='transform 4s ease-in-out';c.style.transform='scale(1.45)';l.textContent=`Breathe in… (${n+1} of 12)`;
-  tm=setTimeout(()=>{c.style.transition='transform 6s ease-in-out';c.style.transform='scale(1)';l.textContent=`Breathe out slowly… (${n+1} of 12)`;tm=setTimeout(()=>{n++;step()},6000)},4000)};
+  tm=setTimeout(()=>{if(!el.isConnected)return;c.style.transition='transform 6s ease-in-out';c.style.transform='scale(1)';l.textContent=`Breathe out slowly… (${n+1} of 12)`;tm=setTimeout(()=>{n++;step()},6000)},4000)};
  el.querySelector('#pcg').onclick=()=>{clearTimeout(tm);n=0;step()};
 }
 const NEWT2=[
@@ -2312,12 +2312,18 @@ function renderHelp(){const ids=Object.keys(S.cards);$('#helpCards').innerHTML=i
 /* ---------- worksheet engine ---------- */
 let cur=null,si=0;
 function openTool(id,jump){cur=T.find(t=>t.id===id);if(!cur)return;si=jump?Math.max(0,cur.steps.findIndex(x=>x.s===3)):0;S.ans[id]=S.ans[id]||{};if(location.hash==='#tool-'+id)route();else location.hash='tool-'+id}
+function resetWorksheetStage(){
+ const old=$('#stage');clearInterval(old._tm);if(old._h)old._h.forEach(([k,fn])=>old.removeEventListener(k,fn));
+ const fresh=old.cloneNode(false);old.replaceWith(fresh);
+ try{speechSynthesis.cancel()}catch(e){}
+ return fresh;
+}
 function renderTool(){
  const t=cur,st=t.steps[si],A=S.ans[t.id];
  $('#wsTitle').textContent=t.title;{const g=GROUPS.find(x=>x.id===groupOf(t.id));$('#backAll').textContent='← '+(g?g.name:'All tools')}$('#wsMeta').textContent=`Step ${si+1} of ${t.steps.length} · about ${t.mins} min`;
  $('#steps').innerHTML=STAGES.map((n,i)=>`<span class="${i===st.s?'on':i<st.s?'past':''}"${i===st.s?' aria-current="step"':''}><i aria-hidden="true"></i>${n}</span>`).join('');
  $('#nextPhase').textContent=STAGES[st.s]||'Practice';$('#nextCount').textContent=`Step ${si+1} of ${t.steps.length}`;const pg=$('#nextProgress');pg.setAttribute('aria-valuemax',t.steps.length);pg.setAttribute('aria-valuenow',si+1);pg.setAttribute('aria-valuetext',`Step ${si+1} of ${t.steps.length}: ${STAGES[st.s]||'Practice'}`);$('#nextFill').style.width=`${100*(si+1)/t.steps.length}%`;
- const el=$('#stage');clearInterval(el._tm);if(el._h){el._h.forEach(([k,f])=>el.removeEventListener(k,f));el._h=[]}
+ const el=resetWorksheetStage();
  if(st.t==='learn'){el.innerHTML=`<div class="qh"><h3>${st.h}</h3><span class="row"><button class="btn ghost sm" data-handout="${t.id}">${ic('file-text',18)} Handout</button><button class="say" data-say aria-label="Read aloud">${SPK}</button></span></div><div class="learn learn2"><div class="lt">${st.body}</div><div class="fig dg"><div class="next-figure-label"><span aria-hidden="true">${ic('book-open',18)}</span> The idea in pictures</div>${DIAG[t.id]()}<p class="tapnote">Tap any label in the picture to hear it.</p></div><div class="lk">${H[t.id]?`<p class="key"><b>The key idea:</b> ${H[t.id].key}</p>`:''}${H[t.id]&&H[t.id].note?`<div class="lnote">${ic('info',20)}<div>${H[t.id].note}</div></div>`:''}</div></div>`;el.querySelector('[data-say]').onclick=()=>say(st.h+'. '+el.querySelector('.lt').textContent+' '+el.querySelector('.lk').textContent)}
  else if(st.t==='sliders'){el.innerHTML=`<h3>${st.h}</h3>${st.items.map(([k,q,lo,hi])=>`<div class="sl"><div class="qh"><b>${q}</b><button class="say" data-q="${esc(q)}" aria-label="Read aloud">${SPK}</button></div><div class="val" id="v-${k}">${A[k]??'<span class="vh">Move the slider</span>'}</div><input type="range" min="0" max="10" value="${A[k]??5}" data-k="${k}" aria-label="${esc(q)}"><div class="ends"><span>0 ${lo}</span><span>10 ${hi}</span></div></div>`).join('')}<p class="delta" id="dl" role="status"></p>`;
   if(st.cmp){el.insertAdjacentHTML('beforeend',`<div class="next-clinical-reflection"><h4>Progress takes many forms</h4><p>Even if the feeling stays, you may notice more understanding, kindness toward yourself, or choice in how you respond.</p><label for="nextReflect"><b>What did you notice, learn, or find helpful (if anything)?</b> <span class="small muted">Optional</span></label><textarea id="nextReflect">${esc(A.practiceReflection||'')}</textarea></div>`);el.querySelector('#nextReflect').oninput=e=>{A.practiceReflection=e.target.value;save()}}
@@ -2357,7 +2363,7 @@ function route(){
  let hid=null;if(h.startsWith('handout-')){hid=h.slice(8);if(!H[hid])h='explore'}
  let gid=null;if(h.startsWith('group-')){gid=h.slice(6);if(!GROUPS.find(g=>g.id===gid))h='explore'}
  const v=h.startsWith('tool-')?'tool':h.startsWith('handout-')?'handout':h.startsWith('group-')?'group':h;
- if(v!=='tool')clearInterval($('#stage')._tm);
+ if(v!=='tool'&&$('#v-tool').classList.contains('on'))resetWorksheetStage();
  try{speechSynthesis.cancel()}catch(e){}
  $('#sheet').hidden=true;$('#calForm').hidden=true;
  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
