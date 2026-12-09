@@ -96,7 +96,7 @@ async function scan(page,label){
      await page.keyboard.press('Enter');
      assert.equal(await page.evaluate(()=>document.activeElement.id),'main-content');
     });
-    for(const route of ['welcome','explore','plan','calendar','tool-breath','help-now']){
+    for(const route of ['welcome','explore','journeys','journey-pain','plan','calendar','tool-breath','help-now']){
      await record(engine+' accessibility scan '+route,async()=>{
       await page.goto(url+'#'+route);
       await scan(page,engine+' '+route);
@@ -136,7 +136,7 @@ async function scan(page,label){
     await record(engine+' narrow-phone responsive layout',async()=>{
      await page.setViewportSize({width:320,height:700});
      await page.emulateMedia({colorScheme:'light'});
-     for(const route of ['welcome','explore','plan','calendar','help-now',...tools.map(t=>'tool-'+t.id),...tools.map(t=>'handout-'+t.id)]){
+     for(const route of ['welcome','explore','journeys','journey-pain','journey-steadiness','journey-mood','journey-rest','journey-kindness','journey-habits','plan','calendar','help-now',...tools.map(t=>'tool-'+t.id),...tools.map(t=>'handout-'+t.id)]){
       await page.goto(url+'#'+route);
       await page.waitForFunction(()=>!!document.querySelector('.view.on'));
       const result=await page.evaluate(()=>{
@@ -160,6 +160,36 @@ async function scan(page,label){
       await toggle.click();assert.equal(await toggle.getAttribute('aria-expanded'),'false');
      }
      await page.setViewportSize({width:390,height:844});
+    });
+    await record(engine+' guided journey navigation and progress',async()=>{
+     await page.goto(url+'#journeys');
+     await page.locator('#journeyList .next-path-card').first().waitFor({state:'visible'});
+     assert.equal(await page.locator('#journeyList .next-path-card').count(),6);
+     await page.locator('#journeyList a[href="#journey-pain"]').click();
+     await waitView(page,'#journeyTitle');
+     assert.equal(await page.locator('.next-path-steps li').count(),7);
+     await page.locator('#journeySave').click();
+     await page.locator('[data-journey-mark="gate"]').check();
+     assert.equal(await page.locator('.next-path-progress progress').getAttribute('value'),'1');
+     await page.locator('[data-journey-open="gate"]').click();
+     await waitView(page,'#wsTitle');
+     await page.locator('#journeyReturnLink').click();
+     await waitView(page,'#journeyTitle');
+     assert(await page.locator('[data-journey-mark="gate"]').isChecked());
+     await page.locator('[data-journey-schedule="pacing"]').click();
+     await waitView(page,'#cfT');
+     assert.equal(await page.locator('#cfT').inputValue(),'pacing');
+     await page.locator('#cfCancel').click();
+     await page.goto(url+'#plan');
+     await page.locator('#myJourneys a[href="#journey-pain"]').waitFor({state:'visible'});
+     await page.reload();
+     await page.locator('#myJourneys a[href="#journey-pain"]').click();
+     await waitView(page,'#journeyTitle');
+     assert(await page.locator('[data-journey-mark="gate"]').isChecked());
+     await page.locator('[data-journey-mark="gate"]').uncheck();
+     page.once('dialog',d=>d.accept());
+     await page.locator('#journeySave').click();
+     assert.equal(await page.locator('#journeySave').getAttribute('aria-pressed'),'false');
     });
     await ctx.close();
     await record(engine+' backup restore and deletion',async()=>{
