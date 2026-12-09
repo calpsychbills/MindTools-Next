@@ -73,7 +73,7 @@ nav a.help{margin-inline-start:auto;background:var(--coral);border-radius:12px;m
  <div class="wrap">
   <div class="brand">
    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#fff" opacity=".14"/><circle cx="22" cy="22" r="13" stroke="#fff" stroke-width="3.2" fill="none"/><path d="M6 23h9l3-7 5 13 3-6h12" stroke="#ff9a7c" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-   <div><b>MindTools</b><span class="tagl">Healthy Minds, Healthy Bodies, Healthy Communities</span><span class="next-preview">Design preview · build 7</span></div>
+   <div><b>MindTools</b><span class="tagl">Healthy Minds, Healthy Bodies, Healthy Communities</span><span class="next-preview">Design preview · build 8</span></div>
    <button class="tsz" id="tsz" aria-label="Change text size">A<span>+</span></button>
   </div>
   <nav id="nav">
@@ -879,6 +879,9 @@ main,main.wrap{padding-block:clamp(18px,2.5vw,28px) 64px}
 }
 @media(max-width:360px){.gcard h3{min-height:0}}
 }
+
+/* Round 8: patient journey empty states. */
+@media screen{.next-empty-link{display:inline-flex;align-items:center;text-decoration:none;min-height:44px}.onb>div{max-height:85dvh}.onb .chip{min-height:44px}}
 </style>
 
 <section class="view about" id="v-about">
@@ -902,7 +905,7 @@ main,main.wrap{padding-block:clamp(18px,2.5vw,28px) 64px}
  <h2 id="onbT">Welcome to MindTools</h2>
  <p>Short, practical skills for stress, mood, pain, sleep and health, from your clinic's health psychology team.</p>
  <ul>
-  <li><span><svg aria-hidden="true" class="lucide lucide-shield-check" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /> </svg></span><div><b>Private.</b> Your answers stay on this device. Nothing is sent anywhere.</div></li>
+  <li><span><svg aria-hidden="true" class="lucide lucide-shield-check" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /> </svg></span><div><b>Design preview.</b> Use fictional information only. Answers are stored in this browser; they are not sent to your care team by this app. Other device users may be able to see them.</div></li>
   <li><span><svg aria-hidden="true" class="lucide lucide-heart" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /> </svg></span><div><b>At your own pace.</b> Pick any tool. Stop any time.</div></li>
   <li class="w"><span><svg aria-hidden="true" class="lucide lucide-circle-alert" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <line x1="12" x2="12" y1="8" y2="12" /> <line x1="12" x2="12.01" y1="16" y2="16" /> </svg></span><div><b>Not a crisis service.</b> No one is watching your answers. If you are in danger or thinking about hurting yourself, call or text <b>988</b>, or call <b>911</b>. The red <b>Help now</b> button is always at the top.</div></li>
   <li><span><svg aria-hidden="true" class="lucide lucide-info" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg></span><div><b>Made for adults (18+).</b> MindTools teaches skills. It does not replace care from your doctor or care team.</div></li>
@@ -2276,7 +2279,7 @@ const FOCUS=[['Handle stress','stress'],['Worry less','mood'],['Feel less down',
 /* ---------- views ---------- */
 let filter='All';
 function toolCard(t){const fav=S.fav.includes(t.id),sug=FOCUS.some(f=>S.focus.includes(f[0])&&f[1]===groupOf(t.id));
- return `<article class="tool"><div class="cv">${cover(t.id)}</div><button class="heart" data-fav="${t.id}" aria-pressed="${fav}" aria-label="Save ${t.title} to favorites">${HEART}</button>${sug?'<span class="sug">Fits your plan</span>':''}<span class="tag ${t.topic}">About ${t.mins} min</span><h3>${t.title}</h3><p style="margin:0">${t.blurb}</p>${trendHTML(t.id)}<div class="row go"><button class="btn" data-open="${t.id}">${S.cards[t.id]?'Start again':'Start'}</button>${S.cards[t.id]?`<button class="btn coral" data-practice="${t.id}">Practice now</button>`:''}<button class="btn ghost" data-handout="${t.id}">${ic('file-text',18)} Handout</button></div></article>`}
+ return `<article class="tool"><div class="cv">${cover(t.id)}</div><button class="heart" data-fav="${t.id}" aria-pressed="${fav}" aria-label="${fav?'Remove '+esc(t.title)+' from favorites':'Save '+esc(t.title)+' to favorites'}">${HEART}</button>${sug?'<span class="sug">Fits your plan</span>':''}<span class="tag ${t.topic}">About ${t.mins} min</span><h3>${t.title}</h3><p style="margin:0">${t.blurb}</p>${trendHTML(t.id)}<div class="row go"><button class="btn" data-open="${t.id}">${S.cards[t.id]?'Start again':'Start'}</button>${S.cards[t.id]?`<button class="btn coral" data-practice="${t.id}">Practice now</button>`:''}<button class="btn ghost" data-handout="${t.id}">${ic('file-text',18)} Handout</button></div></article>`}
 function renderExplore(){
  const fits=new Set(FOCUS.filter(f=>S.focus.includes(f[0])).map(f=>f[1]));
  $('#groups').innerHTML=GROUPS.map(g=>{const n=g.tools.filter(id=>T.some(t=>t.id===id)).length;return `<a class="gcard" href="#group-${g.id}" style="--c:${g.color}"><span class="gi">${ic(g.icon,28)}</span><div>${fits.has(g.id)?'<span class="sug">Fits your plan</span>':''}<h3>${g.name}</h3><p>${g.desc}</p><span class="gn">${n} tool${n>1?'s':''}${g.soon.length?` · ${g.soon.length} coming`:''} →</span></div></a>`}).join('');
@@ -2288,10 +2291,10 @@ function renderPlan(){renderProg();
  $('#focus').innerHTML=FOCUS.map(f=>`<button class="chip" data-focus="${f[0]}" aria-pressed="${S.focus.includes(f[0])}">${f[0]}</button>`).join('');
  $('#why').value=S.why||'';
  const k=dk(new Date()),it=todayItems();
- $('#today').innerHTML=it.length?`<ul>${it.map(s=>{const t=T.find(x=>x.id===s.ws),d=!!S.done[k+'|'+s.id];return `<li><span><b>${SLOTS[s.slot]}</b> · ${t.title}${s.routine?` <span class="muted small">(${esc(s.routine)})</span>`:''}</span><span class="row"><button class="btn ghost" data-open="${t.id}">Start</button><button class="done-b" data-done="${s.id}" aria-pressed="${d}" aria-label="Mark done">✓</button></span></li>`}).join('')}</ul>`:'<p class="muted">Nothing planned for today. Add a tool to your week at the end of any worksheet.</p>';
+ $('#today').innerHTML=it.length?`<ul>${it.map(s=>{const t=T.find(x=>x.id===s.ws),d=!!S.done[k+'|'+s.id];return `<li><span><b>${SLOTS[s.slot]}</b> · ${t.title}${s.routine?` <span class="muted small">(${esc(s.routine)})</span>`:''}</span><span class="row"><button class="btn ghost" data-open="${t.id}">Start</button><button class="done-b" data-done="${s.id}" aria-pressed="${d}" aria-label="Mark done">✓</button></span></li>`}).join('')}</ul>`:'<p class="muted">Nothing planned for today. You can choose a time for a skill whenever you like.</p><a class="btn ghost next-empty-link" href="#calendar">Plan a practice →</a>';
  const f=T.filter(t=>S.fav.includes(t.id));
- $('#favs').innerHTML=f.length?`<div class="row">${f.map(t=>`<button class="btn ghost" data-open="${t.id}">${t.title} · ${t.mins} min</button>`).join('')}</div>`:'<p class="muted">Tap the heart on any tool to save it here.</p>';
- const ids=Object.keys(S.cards);$('#mycards').innerHTML=ids.length?ids.map(i=>cardHTML(i,1)).join(''):'<p class="muted">Finish a worksheet to make your first card.</p>';
+ $('#favs').innerHTML=f.length?`<div class="row">${f.map(t=>`<button class="btn ghost" data-open="${t.id}">${t.title} · ${t.mins} min</button>`).join('')}</div>`:'<p class="muted">Tap the heart on any tool to save it here.</p><a class="btn ghost next-empty-link" href="#explore">Find a skill →</a>';
+ const ids=Object.keys(S.cards);$('#mycards').innerHTML=ids.length?ids.map(i=>cardHTML(i,1)).join(''):'<p class="muted">Complete a worksheet with a few personal answers to make your first card.</p><a class="btn ghost next-empty-link" href="#explore">Explore tools →</a>';
 }
 function renderHelp(){const ids=Object.keys(S.cards);$('#helpCards').innerHTML=ids.length?ids.map(i=>cardHTML(i,0)).join(''):'<p class="muted">Your breathing, grounding and stress plans will show here once you make them.</p>'}
 
@@ -2303,7 +2306,7 @@ function renderTool(){
  $('#wsTitle').textContent=t.title;{const g=GROUPS.find(x=>x.id===groupOf(t.id));$('#backAll').textContent='← '+(g?g.name:'All tools')}$('#wsMeta').textContent=`Step ${si+1} of ${t.steps.length} · about ${t.mins} min`;
  $('#steps').innerHTML=STAGES.map((n,i)=>`<span class="${i===st.s?'on':i<st.s?'past':''}"${i===st.s?' aria-current="step"':''}><i aria-hidden="true"></i>${n}</span>`).join('');
  $('#nextPhase').textContent=STAGES[st.s]||'Practice';$('#nextCount').textContent=`Step ${si+1} of ${t.steps.length}`;const pg=$('#nextProgress');pg.setAttribute('aria-valuemax',t.steps.length);pg.setAttribute('aria-valuenow',si+1);pg.setAttribute('aria-valuetext',`Step ${si+1} of ${t.steps.length}: ${STAGES[st.s]||'Practice'}`);$('#nextFill').style.width=`${100*(si+1)/t.steps.length}%`;
- const el=$('#stage');if(el._h){el._h.forEach(([k,f])=>el.removeEventListener(k,f));el._h=[]}
+ const el=$('#stage');clearInterval(el._tm);if(el._h){el._h.forEach(([k,f])=>el.removeEventListener(k,f));el._h=[]}
  if(st.t==='learn'){el.innerHTML=`<div class="qh"><h3>${st.h}</h3><span class="row"><button class="btn ghost sm" data-handout="${t.id}">${ic('file-text',18)} Handout</button><button class="say" data-say aria-label="Read aloud">${SPK}</button></span></div><div class="learn learn2"><div class="lt">${st.body}</div><div class="fig dg"><div class="next-figure-label"><span aria-hidden="true">${ic('book-open',18)}</span> The idea in pictures</div>${DIAG[t.id]()}<p class="tapnote">Tap any label in the picture to hear it.</p></div><div class="lk">${H[t.id]?`<p class="key"><b>The key idea:</b> ${H[t.id].key}</p>`:''}${H[t.id]&&H[t.id].note?`<div class="lnote">${ic('info',20)}<div>${H[t.id].note}</div></div>`:''}</div></div>`;el.querySelector('[data-say]').onclick=()=>say(st.h+'. '+el.querySelector('.lt').textContent+' '+el.querySelector('.lk').textContent)}
  else if(st.t==='sliders'){el.innerHTML=`<h3>${st.h}</h3>${st.items.map(([k,q,lo,hi])=>`<div class="sl"><div class="qh"><b>${q}</b><button class="say" data-q="${esc(q)}" aria-label="Read aloud">${SPK}</button></div><div class="val" id="v-${k}">${A[k]??'<span class="vh">Move the slider</span>'}</div><input type="range" min="0" max="10" value="${A[k]??5}" data-k="${k}" aria-label="${esc(q)}"><div class="ends"><span>0 ${lo}</span><span>10 ${hi}</span></div></div>`).join('')}<p class="delta" id="dl"></p>`;
   const up=()=>{let m='';if(st.cmp&&A[st.cmp[0]]!=null&&A[st.cmp[1]]!=null){const d=A[st.cmp[0]]-A[st.cmp[1]];m=d>0?`Down ${d} point${d>1?'s':''} from before. Your body noticed.`:d===0?'Same as before. That\'s OK, skills get stronger with practice.':'A bit higher than before. That happens. Try again later, or try grounding.'}
@@ -2323,11 +2326,11 @@ function renderTool(){
   <div class="grp"><label for="rt"><b>Link it to something you already do (optional)</b></label><select class="txt" id="rt"><option value="">Choose…</option>${['After breakfast','When I take my pills','After brushing my teeth','Before bed','On my lunch break'].map(o=>`<option ${sc&&sc.routine===o?'selected':''}>${o}</option>`).join('')}</select></div>
   <button class="btn coral" id="schedC">Add to my week</button> <a class="small" href="#calendar">See my week</a><p style="margin-top:18px"><button class="btn ghost" data-handout="${t.id}">${ic('printer',18)} View my printable handout</button></p></div></div>`;
   let dd=[...days],ss=slot;
-  el.querySelector('#saveC').onclick=()=>{S.cards[t.id]=c;save();toast('Saved to My plan')};
+  el.querySelector('#saveC').onclick=()=>{if(!c.items.length){toast('Add a few answers before saving your card.');return}S.cards[t.id]=c;save();toast('Saved to My plan')};
   el.querySelector('#favC').onclick=e=>{toggleFav(t.id);e.currentTarget.setAttribute('aria-pressed',S.fav.includes(t.id))};
   el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const i=+b.dataset.d;dd=dd.includes(i)?dd.filter(x=>x!==i):[...dd,i].sort();b.setAttribute('aria-pressed',dd.includes(i))});
   el.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>{ss=+b.dataset.sl;el.querySelectorAll('[data-sl]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-  el.querySelector('#schedC').onclick=()=>{if(!dd.length){toast('Pick at least one day');return}S.sched=S.sched.filter(s=>s.ws!==t.id);S.sched.push({id:t.id+'-'+Date.now(),ws:t.id,days:dd,slot:ss,routine:el.querySelector('#rt').value});if(!S.cards[t.id])S.cards[t.id]=c;save();toast('Added to your week');checkRemind()}}
+  el.querySelector('#schedC').onclick=()=>{if(!dd.length){toast('Pick at least one day');return}S.sched=S.sched.filter(s=>s.ws!==t.id);S.sched.push({id:t.id+'-'+Date.now(),ws:t.id,days:dd,slot:ss,routine:el.querySelector('#rt').value});if(c.items.length)S.cards[t.id]=c;save();toast('Added to your week');checkRemind()}}
  el.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>say(b.dataset.q));addLoopCtl(el);
  $('#prev').style.visibility=si?'visible':'hidden';
  $('#next').textContent=si===t.steps.length-1?'Finish practice':'Continue →';
@@ -2341,6 +2344,7 @@ function route(){
  let hid=null;if(h.startsWith('handout-')){hid=h.slice(8);if(!H[hid])h='explore'}
  let gid=null;if(h.startsWith('group-')){gid=h.slice(6);if(!GROUPS.find(g=>g.id===gid))h='explore'}
  const v=h.startsWith('tool-')?'tool':h.startsWith('handout-')?'handout':h.startsWith('group-')?'group':h;
+ if(v!=='tool')clearInterval($('#stage')._tm);
  $('#sheet').hidden=true;$('#calForm').hidden=true;
  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
  if(!document.querySelector('.view.on')){$('#v-explore').classList.add('on')}
@@ -2361,7 +2365,7 @@ function checkRemind(){
 $('#remindGo').onclick=()=>{snoozed=true;checkRemind();openTool(remindTool)};
 $('#remindLater').onclick=()=>{snoozed=true;checkRemind();setTimeout(()=>{snoozed=false;checkRemind()},30*60000)};
 $('#prev').onclick=()=>{if(si>0){si--;renderTool();window.scrollTo(0,0)}};
-$('#next').onclick=()=>{if(si<cur.steps.length-1){si++;renderTool();window.scrollTo(0,0)}else{if(!S.cards[cur.id]){const c=cur.mine(S.ans[cur.id]);c.items=c.items.filter(i=>i[1]);S.cards[cur.id]=c;save()}toast('Nice work. Your card is in My plan.');cur=null;location.hash='plan'}};
+$('#next').onclick=()=>{if(si<cur.steps.length-1){si++;renderTool();window.scrollTo(0,0)}else{const c=cur.mine(S.ans[cur.id]);c.items=c.items.filter(i=>i[1]);if(c.items.length){S.cards[cur.id]=c;save();toast('Practice complete. Your card is in My plan.')}else{toast('Practice complete. You can return to this tool any time.')}cur=null;location.hash='plan'}};
 $('#backAll').onclick=()=>{const g=cur&&groupOf(cur.id);location.hash=g?'group-'+g:'explore'};
 $('#calAdd').onclick=()=>{$('#sheet').hidden=true;calForm({days:[dIdx(new Date())],slot:slotNow()})};
 let lastHash='#explore';$('#hBack').onclick=()=>{location.hash=lastHash&&!lastHash.startsWith('#handout')?lastHash.slice(1):'explore'};
@@ -2372,7 +2376,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.open){openTool(b.dataset.open);return}
  if(b.dataset.practice){openTool(b.dataset.practice,1);return}
  if(b.dataset.handout){lastHash=location.hash;location.hash='handout-'+b.dataset.handout;return}
- if(b.dataset.fav){toggleFav(b.dataset.fav);renderExplore();return}
+ if(b.dataset.fav){toggleFav(b.dataset.fav);const active=S.fav.includes(b.dataset.fav);b.setAttribute('aria-pressed',active);b.setAttribute('aria-label',(active?'Remove ':'Save ')+(T.find(t=>t.id===b.dataset.fav)?.title||'tool')+(active?' from favorites':' to favorites'));return}
  if(b.dataset.f){filter=b.dataset.f;renderExplore();return}
  if(b.dataset.focus){const f=b.dataset.focus;S.focus=S.focus.includes(f)?S.focus.filter(x=>x!==f):[...S.focus,f].slice(-2);save();renderPlan();return}
  if(b.dataset.done){const key=dk(new Date())+'|'+b.dataset.done;S.done[key]=!S.done[key];save();renderPlan();renderWeek();checkRemind();if(S.done[key])toast('Done. Well done for showing up.');return}
@@ -2393,7 +2397,7 @@ function showOnb(){const o=$('#onb');$('#onbF').innerHTML=FOCUS.map(f=>`<button 
  const done=()=>{S.onboarded=1;save();o.hidden=true};$('#onbGo').onclick=()=>{done();location.hash='explore';route()};$('#onbAbout').onclick=done;setTimeout(()=>$('#onbGo').focus(),50)}
 if(!S.onboarded)showOnb();
 const backupText=()=>JSON.stringify({app:'MindTools',version:1,saved:new Date().toISOString(),data:S});
-$('#bkCopy').onclick=()=>{try{navigator.clipboard.writeText(backupText()).then(()=>toast('Backup copied. Paste it somewhere safe, like an email to yourself.'),()=>toast('Copy is not available here. Try "Save backup file."'))}catch(e){toast('Copy is not available here. Try "Save backup file."')}};
+$('#bkCopy').onclick=()=>{try{navigator.clipboard.writeText(backupText()).then(()=>toast('Backup copied. It may contain sensitive information. Store it securely.'),()=>toast('Copy is not available here. Try "Save backup file."'))}catch(e){toast('Copy is not available here. Try "Save backup file."')}};
 $('#bkFile').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backupText()],{type:'application/json'}));a.download='mindtools-backup-'+dk(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();toast('Your backup file should be downloading. If nothing happens, use "Copy backup" instead.')}catch(e){toast('Saving files is not available here. Try "Copy backup."')}};
 const restore=txt=>{try{const o=JSON.parse(txt),d=o&&o.data?o.data:o;if(!d||typeof d!=='object'||!('ans' in d||'cards' in d))throw 0;S=Object.assign({fav:[],cards:{},sched:[],done:{},ans:{},focus:[],why:''},d);save();toast('Your data is restored');renderPlan();applyZoom()}catch(e){toast('That does not look like a MindTools backup')}};
 $('#bkRestore').onclick=()=>restore($('#bkIn').value);
