@@ -21,7 +21,7 @@ async function enter(page,url){
   await page.goto(url);
   const welcome=page.locator('#onbGo');
   if(await welcome.isVisible()) await welcome.click();
-  await waitView(page,'#groups .gcard');
+  await waitView(page,'#groups .gcard:first-child');
 }
 async function scan(page,label){
   const dimensions=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth}));
@@ -50,6 +50,7 @@ async function scan(page,label){
       errors=[];
       await page.goto(url+'#tool-'+tool.id);
       await waitView(page,'#wsTitle');
+      await page.waitForFunction(title=>document.querySelector('#wsTitle').textContent===title,tool.title);
       assert.equal(await page.locator('#wsTitle').textContent(),tool.title);
       let count=Number(await page.locator('#nextProgress').getAttribute('aria-valuemax'));
       assert(count>0&&count<60,'valid step count');
@@ -71,6 +72,7 @@ async function scan(page,label){
       errors=[];
       await page.goto(url+'#handout-'+tool.id);
       await waitView(page,'#paper .ht');
+      await page.waitForFunction(title=>document.querySelector('#paper .ht')?.textContent===title,tool.title);
       assert.equal(await page.locator('#paper .ht').textContent(),tool.title);
       assert.equal(await page.locator('#paper .hs').count(),4);
       assert.deepEqual(errors,[]);
