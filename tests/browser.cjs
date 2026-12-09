@@ -31,7 +31,11 @@ const server=http.createServer((req,res)=>{
   await page.locator('#next').click();
   await page.locator('#stage input[type=range]').first().fill('6');
   await page.locator('#next').click();
+  await page.locator('#sqGo').waitFor({state:'visible'});
+  const previousStage=await page.locator('#stage').elementHandle();
+  await page.locator('#sqGo').click();
   await page.locator('#next').click();
+  assert.equal(await previousStage.evaluate(el=>el.isConnected),false,'leaving the timed exercise must disconnect the old stage');
   await page.locator('#stage input[type=range]').first().fill('5');
   await page.locator('#nextReflect').fill('Fictional test reflection');
   await page.goto(url+'#plan');await page.locator('#why').fill('Fictional goal');
