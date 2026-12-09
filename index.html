@@ -74,7 +74,7 @@ nav a.help{margin-inline-start:auto;background:var(--coral);border-radius:12px;m
  <div class="wrap">
   <div class="brand">
    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#fff" opacity=".14"/><circle cx="22" cy="22" r="13" stroke="#fff" stroke-width="3.2" fill="none"/><path d="M6 23h9l3-7 5 13 3-6h12" stroke="#ff9a7c" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-   <div><b>MindTools</b><span class="tagl">Healthy Minds, Healthy Bodies, Healthy Communities</span><span class="next-preview">Design preview · build 11</span></div>
+   <div><b>MindTools</b><span class="tagl">Healthy Minds, Healthy Bodies, Healthy Communities</span><span class="next-preview">Design preview · build 12</span></div>
    <button class="tsz" id="tsz" aria-label="Change text size">A<span>+</span></button>
   </div>
   <nav id="nav">
@@ -338,7 +338,7 @@ textarea{width:100%;min-height:80px;padding:12px;border:2px solid var(--line);bo
 .wave svg{width:100%;height:auto;display:block;margin:8px 0}
 .about h3{margin-top:22px}.about p,.about li{max-width:68ch}
 .about pre{white-space:pre-wrap;font-size:13px;background:var(--card);padding:12px;border-radius:10px;max-height:220px;overflow:auto}
-@media(max-width:600px){.fig.dg,.hfig{overflow-x:auto}.fig.dg svg,.hfig svg{min-width:540px}.fig.dg::after,.hfig::after{content:'Swipe sideways to see the whole picture';display:block;position:sticky;left:0;font-size:13px;color:var(--mute);margin-top:6px}}
+@media(max-width:600px){.fig.dg,.hfig{overflow-x:auto}.fig.dg svg,.hfig svg{min-width:540px}.fig.dg::after,.hfig::after{content:'Swipe sideways or use arrow keys to see the whole picture';display:block;position:sticky;left:0;font-size:13px;color:var(--mute);margin-top:6px}}
 </style>
 <style>
 .pmr{text-align:center;padding:18px;background:var(--bg);border-radius:16px;border:1px solid var(--line);margin:14px 0}
@@ -891,6 +891,9 @@ main,main.wrap{padding-block:clamp(18px,2.5vw,28px) 64px}
 /* Build 10: technical reliability, accessible navigation and storage failure notice. */
 @media screen{.next-skip{position:absolute;z-index:100;top:8px;left:8px;padding:12px;background:#fff;color:#214B70;border:2px solid #214B70;border-radius:8px;transform:translateY(-150%)}.next-skip:focus{transform:none}.next-storage{background:var(--coralBg);border:2px solid var(--coral);border-radius:12px;padding:14px;margin-bottom:14px;font-weight:700}.next-storage[hidden]{display:none}.toast{z-index:80;width:max-content;max-width:calc(100% - 24px);overflow-wrap:anywhere}.onb{overscroll-behavior:contain}.onb>div{overscroll-behavior:contain}.next-empty-link{white-space:normal}}
 @media print{.next-skip,.next-storage{display:none!important}}
+
+/* Build 12: keyboard-accessible clinical illustrations. */
+@media screen{.fig.dg:focus-visible,.hfig:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.paper .hfig:focus-visible{outline-color:#214B70}}
 </style>
 
 <section class="view about" id="v-about">
@@ -1155,6 +1158,7 @@ function renderHandout(id){
  <section class="hs"><h2><span class="n">3</span>Try it now</h2><div class="try"><h3>${ic(TI[id],20)} ${h.tryT}</h3><ol>${h.trySteps.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ol></div></section>
  <section class="hs"><h2><span class="n">4</span>${esc(c.title)}</h2><div class="plan">${t.mine({}).items.map(([k])=>{const v=(c.items.find(i=>i[0]===k)||[])[1];return `<div class="pl"><span>${esc(k)}</span><div class="ln">${v?esc(v):'&nbsp;'}</div></div>`}).join('')}</div>${h.note?`<div class="note">${ic('info',20)}<div>${h.note}</div></div>`:''}</section>
  <footer class="hf"><span>Adapted from the IHPTP Brief Health Psychology Treatment Tools.${h.src?' '+h.src:''}</span><span>MindTools · Healthy Minds, Healthy Bodies, Healthy Communities</span></footer>`;
+ prepareDiagramAccess($('#paper'));
 }
 
 /* ---------- worksheet content ---------- */
@@ -2312,6 +2316,13 @@ function renderHelp(){const ids=Object.keys(S.cards);$('#helpCards').innerHTML=i
 /* ---------- worksheet engine ---------- */
 let cur=null,si=0;
 function openTool(id,jump){cur=T.find(t=>t.id===id);if(!cur)return;si=jump?Math.max(0,cur.steps.findIndex(x=>x.s===3)):0;S.ans[id]=S.ans[id]||{};if(location.hash==='#tool-'+id)route();else location.hash='tool-'+id}
+function prepareDiagramAccess(root){
+ root.querySelectorAll('.fig.dg,.hfig').forEach(region=>{
+  region.tabIndex=0;region.setAttribute('role','region');region.setAttribute('aria-label','Clinical illustration. Use arrow keys to scroll when needed.');
+  region.querySelectorAll('svg').forEach(svg=>{if(svg.getAttribute('aria-label')||svg.querySelector('title'))return;svg.setAttribute('aria-hidden','true')});
+  region.onkeydown=e=>{if(e.target!==region||!['ArrowLeft','ArrowRight'].includes(e.key)||region.scrollWidth<=region.clientWidth+1)return;e.preventDefault();region.scrollBy({left:e.key==='ArrowLeft'?-60:60,behavior:'instant'})};
+ });
+}
 function resetWorksheetStage(){
  const old=$('#stage');clearInterval(old._tm);if(old._h)old._h.forEach(([k,fn])=>old.removeEventListener(k,fn));
  const fresh=old.cloneNode(false);old.replaceWith(fresh);
@@ -2349,7 +2360,7 @@ function renderTool(){
   el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const i=+b.dataset.d;dd=dd.includes(i)?dd.filter(x=>x!==i):[...dd,i].sort();b.setAttribute('aria-pressed',dd.includes(i))});
   el.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>{ss=+b.dataset.sl;el.querySelectorAll('[data-sl]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
   el.querySelector('#schedC').onclick=()=>{if(!dd.length){toast('Pick at least one day');return}S.sched=S.sched.filter(s=>s.ws!==t.id);S.sched.push({id:t.id+'-'+Date.now(),ws:t.id,days:dd,slot:ss,routine:el.querySelector('#rt').value});if(c.items.length)S.cards[t.id]=c;save();toast('Added to your week');checkRemind()}}
- el.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>say(b.dataset.q));addLoopCtl(el);
+ el.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>say(b.dataset.q));addLoopCtl(el);prepareDiagramAccess(el);
  $('#prev').style.visibility=si?'visible':'hidden';
  $('#next').textContent=si===t.steps.length-1?'Finish practice':'Continue →';
 }
