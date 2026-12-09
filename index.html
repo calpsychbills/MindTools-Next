@@ -74,7 +74,7 @@ nav a.help{margin-inline-start:auto;background:var(--coral);border-radius:12px;m
  <div class="wrap">
   <div class="brand">
    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#fff" opacity=".14"/><circle cx="22" cy="22" r="13" stroke="#fff" stroke-width="3.2" fill="none"/><path d="M6 23h9l3-7 5 13 3-6h12" stroke="#ff9a7c" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-   <div><b>MindTools</b><span class="tagl">Healthy Minds, Healthy Bodies, Healthy Communities</span><span class="next-preview">Design preview · build 12</span></div>
+   <div><b>MindTools</b><span class="tagl">Healthy Minds, Healthy Bodies, Healthy Communities</span><span class="next-preview">Design preview · build 13</span></div>
    <button class="tsz" id="tsz" aria-label="Change text size">A<span>+</span></button>
   </div>
   <nav id="nav">
@@ -894,6 +894,188 @@ main,main.wrap{padding-block:clamp(18px,2.5vw,28px) 64px}
 
 /* Build 12: keyboard-accessible clinical illustrations. */
 @media screen{.fig.dg:focus-visible,.hfig:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.paper .hfig:focus-visible{outline-color:#214B70}}
+
+/* Build 13 — mobile-first density and reflow. Screen only; print geometry is unchanged. */
+@media screen{
+.next-diagram-size{display:none}
+}
+@media screen and (max-width:760px){
+ body{font-size:16px;line-height:1.48;overflow-x:visible}
+ .wrap{padding-inline:12px;max-width:100%}
+ main,main.wrap{padding-block:14px calc(32px + env(safe-area-inset-bottom,0px))}
+ .view,.view>*,.stage>*,.panel>*,.learn>*,.paper>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ h2{font-size:clamp(21px,5.6vw,27px);line-height:1.23}
+ h3{font-size:19px;line-height:1.3}
+ p{margin-block:.55em .8em}
+ .top .wrap{padding-block:10px 0}
+ .top .brand{gap:9px}
+ .top .brand>svg{width:38px;height:38px}
+ .top .brand b{font-size:clamp(22px,5.6vw,27px)}
+ .top .brand .tagl{display:block;font-size:12px;line-height:1.3}
+ .top .brand span.next-preview{font-size:10px;margin-top:2px}
+ .top .tsz{min-width:44px;min-height:44px;font-size:16px;flex:none}
+ .top nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-top:8px}
+ .top nav a,.top nav a.help{padding:6px 3px;font-size:14px;line-height:1.15;min-height:44px;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal}
+ .top nav a.help{border-radius:9px 9px 0 0}
+ .hero2.slim.next-hero{padding:13px 14px;border-radius:15px;margin:0 0 12px;min-height:0}
+ .next-hero h2{font-size:clamp(22px,5.6vw,28px);line-height:1.18;margin:.15em 0 .3em}
+ .next-hero .next-kicker{font-size:10px;margin:0}
+ .next-hero p:not(.next-kicker){font-size:16px;line-height:1.4}
+ .next-hero-link{margin-top:3px;font-size:15px;gap:5px}
+ #v-explore .sech{font-size:21px;margin:17px 0 6px}
+ .next-intro{font-size:15px;line-height:1.4;margin:0 0 9px}
+ .groups{gap:9px;margin-top:10px}
+ .gcard{padding:11px;gap:9px;border-radius:14px;min-height:0}
+ .gcard h3{font-size:16px;min-height:0;line-height:1.28;margin:0 0 3px}
+ .gcard p{font-size:15px;line-height:1.35}
+ .gcard .gn{font-size:13px;margin-top:4px;padding-top:0}
+ .gcard .gi{width:40px;height:40px;border-radius:12px}
+ .gcard .gi svg{width:24px;height:24px}
+ .ghead{grid-template-columns:44px minmax(0,1fr);gap:10px;padding:12px;margin:10px 0 4px;border-radius:15px}
+ .ghead .gi{width:44px;height:44px;border-radius:12px}
+ .ghead .gi svg{width:26px;height:26px}
+ .ghead p{font-size:15px;line-height:1.4}
+ .grid,.cards,.next-cards .cards,.gft{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px}
+ .tool{padding:12px;border-radius:14px;gap:7px}
+ .tool .cv{margin:-12px -12px 2px;border-radius:13px 13px 0 0}
+ .cv2{height:78px}
+ .cvi{width:46px;height:46px;border-radius:12px;margin-inline-end:44%}
+ .cvi svg{width:27px;height:27px}
+ .cvl{font-size:11px;bottom:5px;left:8px;padding:2px 6px}
+ .tool .heart{top:8px;right:8px;width:44px;height:44px}
+ .tool .tag,.sug{max-width:100%;white-space:normal}
+ .tool .go{gap:6px}
+ .tool .go .btn{padding:7px 9px;font-size:15px;min-height:44px}
+ .btn,.chip{min-height:44px;max-width:100%;white-space:normal;padding:7px 10px;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+ .btn.sm{min-height:44px;font-size:15px;padding:6px 9px}
+ .row{gap:7px}
+ .row>*,.qh>*{min-width:0;max-width:100%}
+ input,textarea,select{max-width:100%;font-size:16px}
+ img,video,canvas{max-width:100%;height:auto}
+ .alltools,.panel,.next-calendar-frame,.next-space-head{padding:12px;border-radius:15px;margin-top:12px;margin-bottom:12px}
+ .next-space-head h2{font-size:25px}
+ .next-space-head p.muted{margin:6px 0 10px}
+ .next-space-head .row{display:flex;flex-wrap:wrap}
+ .next-space-head .btn{flex:1 1 auto}
+ :is(#v-plan,#v-calendar) .panel h3,.next-calendar-frame h3{font-size:19px}
+ .next-space-grid{grid-template-columns:minmax(0,1fr);gap:0}
+ .pcard h4{font-size:17px;min-height:48px;padding:10px 10px 10px 53px}
+ .pcard h4 .mi{width:34px;height:34px;left:9px;top:7px}
+ .pcard .pb{padding:5px 11px 12px}
+ .next-progress-panel .progrow{padding-block:10px}
+ .next-calendar-frame .agenda{gap:7px;margin-top:8px}
+ .next-calendar-frame .aday{padding:9px;border-radius:12px}
+ .arow{grid-template-columns:minmax(54px,23%) minmax(0,1fr);gap:6px}
+ .sheet{padding:12px 12px calc(16px + env(safe-area-inset-bottom,0px));max-height:80dvh;overflow:auto}
+ .ws-top{gap:6px;margin-bottom:4px}
+ .ws-top #backAll{font-size:14px;padding:6px 9px;flex:0 1 auto}
+ .ws-top #wsMeta{font-size:12px}
+ .next-ws-heading{padding:11px 13px;margin:6px 0 8px;border-radius:15px}
+ .next-ws-heading h2{font-size:clamp(21px,5.6vw,27px);margin:0}
+ .next-ws-eyebrow{font-size:10px;margin:0 0 4px}
+ .next-ws-sub{font-size:14px;line-height:1.35;margin:5px 0 0}
+ .next-journey{padding:9px 11px;margin:0 0 10px;border-radius:12px}
+ .next-journey-top{gap:4px;margin-bottom:6px;font-size:13px}
+ #v-tool .steps{margin:8px 0 0;gap:3px}
+ #v-tool .steps span{font-size:11px;gap:3px}
+ #v-tool .steps i{height:4px}
+ #v-tool .stage{padding:12px;border-radius:15px;line-height:1.48}
+ #v-tool .stage h3{font-size:19px;line-height:1.3;margin-bottom:7px}
+ #v-tool .stage .qh{gap:6px}
+ #v-tool .stage .qh h3{flex:1 1 150px}
+ #v-tool .stage .qh .row{gap:5px}
+ #v-tool .stage .say{width:44px;height:44px}
+ .learn,.learn2,.learn2 .lk{grid-template-columns:minmax(0,1fr);gap:10px}
+ #v-tool .stage .fig.dg{padding:8px;border-radius:12px;max-width:100%}
+ .fig.dg,.hfig{max-width:100%;overflow-x:auto}
+ .fig.dg svg,.hfig svg{min-width:0;max-width:100%;height:auto}
+ .fig.dg::after,.hfig::after{display:none;content:none}
+ .fig.dg.next-diagram-expanded>svg,.hfig.next-diagram-expanded>svg{width:540px;min-width:540px;max-width:none}
+ .fig.dg.next-diagram-expanded::after,.hfig.next-diagram-expanded::after{display:block;content:'Swipe or use arrow keys to see the full illustration';font-size:13px;position:sticky;left:0}
+ .next-diagram-size{display:inline-flex;align-items:center;justify-content:center;justify-self:start;min-height:44px;font-size:14px;margin:0 0 4px}
+ .next-figure-label{font-size:13px;margin:0 0 8px;padding-bottom:6px;gap:6px}
+ .next-figure-label>span{width:26px;height:26px}
+ .tapnote{font-size:12px;line-height:1.35}
+ #v-tool .stage .dgl li,.hfig .dgl li{grid-template-columns:26px 22px minmax(0,1fr);gap:6px;padding:8px}
+ #v-tool .stage .dgl li .dgb,.hfig .dgl .dgb{width:26px;height:26px;font-size:13px}
+ .dgi svg{width:20px;height:20px}
+ .dgc,.dgl{gap:7px}
+ .dgcard,.dgpair .po,.dgpair .pc{padding:9px}
+ .dgcard>b{font-size:16px}
+ #v-tool .stage .key,.lnote,.next-clinical-reflection{padding:10px;margin:9px 0;border-radius:10px}
+ .lnote,.safety{grid-template-columns:22px minmax(0,1fr);gap:7px}
+ #v-tool .stage .sl{padding:10px;margin:10px 0;border-radius:12px}
+ .sl .val,.pcount{font-size:32px;min-height:0}
+ .sl .ends,.vbox .ends,.wends{font-size:13px;gap:8px}
+ #v-tool .stage textarea{min-height:82px;padding:9px}
+ #v-tool .stage .grp{margin-block:12px}
+ .ex{margin:6px 0 10px}
+ .next-ws-nav{padding:8px;gap:8px;margin-top:9px;border-radius:12px}
+ .next-ws-nav #prev,.next-ws-nav #next{min-height:44px}
+ .next-pace-note{display:none}
+ #v-tool .stage .wave,#v-tool .stage .pmr,#v-tool .stage .vbox,#v-tool .stage .dcard,.rescue,.rules{padding:10px;border-radius:12px;margin-block:10px}
+ .big,.out{font-size:19px}
+ .rcard{grid-template-columns:40px minmax(0,1fr);gap:8px}
+ .ricon{width:40px;height:40px;border-radius:10px}
+ .ricon svg{width:25px;height:25px}
+ .rcard b{font-size:18px}
+ .rcard p{font-size:16px}
+ .bcirc{width:min(160px,100%);height:auto;aspect-ratio:1;margin:12px auto}
+ .hmap{grid-template-columns:repeat(2,minmax(0,1fr));max-width:100%;gap:8px}
+ #v-tool .stage .hmap .fig{padding:5px;border-radius:12px}
+ .sbody{grid-template-columns:minmax(0,1fr);gap:10px}
+ .sbfig{width:100%;max-width:200px;padding:8px}
+ .zbody{grid-template-columns:minmax(64px,28%) minmax(0,1fr);gap:8px}
+ .zone{min-height:54px;padding:7px;gap:6px}
+ .mphb .zone{flex:1 1 110px;min-height:54px}
+ .tline li{grid-template-columns:minmax(55px,25%) minmax(0,1fr);gap:6px;padding-left:12px}
+ .bpr,.bph{gap:5px;padding-inline:6px;font-size:13px;grid-template-columns:6px minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr)}
+ .bpr i{width:6px}
+ .bpr span,.bpr b{overflow-wrap:anywhere}
+ .memc{padding:12px}
+ .memc img{width:100px;height:100px}
+ .xb{min-width:44px;min-height:44px}
+ .crisis,.safety{padding:12px;border-radius:12px}
+ .onb{padding:8px}
+ .onb>div{padding:14px;border-radius:16px;max-height:calc(92dvh - env(safe-area-inset-bottom,0px))}
+ .onb li{grid-template-columns:30px minmax(0,1fr);gap:8px}
+ .onb li span{width:30px;height:30px}
+ .onb ul{gap:9px;margin:10px 0}
+ .paper{margin:8px 0 0;padding:12px;border-radius:12px}
+ .paper .ht{font-size:clamp(23px,6.2vw,30px);margin:13px 0 0}
+ .paper .dek{font-size:16px;line-height:1.45}
+ .paper .mast{gap:6px;padding-bottom:6px;font-size:12px}
+ .hs{margin-top:19px}
+ .hs>h2{font-size:18px;margin-bottom:10px;padding-bottom:6px;gap:6px}
+ .how,.oc,.try ol{grid-template-columns:minmax(0,1fr);gap:10px}
+ .hsteps{gap:10px}
+ .hsteps li{grid-template-columns:25px minmax(0,1fr);gap:7px}
+ .hsteps b{font-size:16px}
+ .paper .badge{width:25px;height:25px;font-size:13px}
+ .col h3{font-size:16px;flex-wrap:wrap;padding:9px}
+ .col h3 small{margin-inline-start:0}
+ .col ul{padding:4px 9px}
+ .col li{grid-template-columns:30px minmax(0,1fr);gap:8px;padding:8px 0}
+ .ib{width:30px;height:30px}
+ .try{padding:12px}
+ .try h3{font-size:17px}
+ .try li{padding:9px}
+ .paper .note{padding:10px;gap:7px;margin-top:15px}
+ .paper .hf{flex-wrap:wrap;overflow-wrap:anywhere}
+ .plan{gap:8px}
+}
+@media screen and (max-width:480px){
+ .groups{grid-template-columns:minmax(0,1fr)}
+ .gcard{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:start}
+ .gcard>div{height:auto}
+ .gcard .sug{margin-bottom:4px}
+}
+@media screen and (max-width:350px){
+ .wrap{padding-inline:9px}
+ .top nav a,.top nav a.help{font-size:13px}
+ .top .brand .tagl{font-size:11px}
+ #v-tool .stage,.panel,.paper{padding:10px}
+}
 </style>
 
 <section class="view about" id="v-about">
@@ -2318,7 +2500,14 @@ let cur=null,si=0;
 function openTool(id,jump){cur=T.find(t=>t.id===id);if(!cur)return;si=jump?Math.max(0,cur.steps.findIndex(x=>x.s===3)):0;S.ans[id]=S.ans[id]||{};if(location.hash==='#tool-'+id)route();else location.hash='tool-'+id}
 function prepareDiagramAccess(root){
  root.querySelectorAll('.fig.dg,.hfig').forEach(region=>{
-  region.tabIndex=0;region.setAttribute('role','region');region.setAttribute('aria-label','Clinical illustration. Use arrow keys to scroll when needed.');
+  region.tabIndex=0;region.setAttribute('role','region');region.setAttribute('aria-label','Clinical illustration. Use arrow keys to scroll when enlarged.');
+  // Text-card alternatives already reflow. For full diagrams, offer explicit enlargement.
+  if(region.querySelector(':scope > svg')&&!region.querySelector('.dgw')){
+   region.classList.add('next-fit-diagram');
+   const button=document.createElement('button');button.type='button';button.className='btn ghost next-diagram-size';button.textContent='Enlarge illustration';button.setAttribute('aria-expanded','false');
+   button.onclick=()=>{const big=region.classList.toggle('next-diagram-expanded');button.textContent=big?'Fit illustration to screen':'Enlarge illustration';button.setAttribute('aria-expanded',String(big));if(!big)region.scrollLeft=0};
+   region.insertAdjacentElement('afterend',button);
+  }
   region.onkeydown=e=>{if(e.target!==region||!['ArrowLeft','ArrowRight'].includes(e.key)||region.scrollWidth<=region.clientWidth+1)return;e.preventDefault();region.scrollBy({left:e.key==='ArrowLeft'?-60:60,behavior:'instant'})};
  });
 }
