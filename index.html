@@ -1249,6 +1249,35 @@ main,main.wrap{padding-block:clamp(18px,2.5vw,28px) 64px}
  .next-chain-marker{grid-column:2;color:var(--blue);font-size:14px;font-weight:700}
  .next-chain-marker[hidden]{display:none}
 }
+
+/* Selectable handouts: retain complete content and safety notes in every relevant format. */
+.next-print-controls{display:grid;gap:6px;margin:12px 0;max-width:520px}
+.next-print-controls p{margin:0}
+.paper [hidden]{display:none!important}
+.paper[data-format="practice"] .hs .n,.paper[data-format="learn"] .hs .n{display:none}
+.paper .next-h-card{max-width:540px;margin:20px auto}
+.paper .next-h-card h2{color:#214B70;font-size:22px}
+.paper .next-card-key{border-left:4px solid #456C51;background:#E4EDE3;color:#243B31;padding:14px;border-radius:0 10px 10px 0;font-size:19px;font-weight:700}
+.paper .next-h-card li{margin-block:8px}
+.paper .ln.next-blank{min-height:54px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,#D2DCE3 25px,#D2DCE3 26px)}
+@media print{
+ .next-print-controls,.next-diagram-size{display:none!important}
+ .paper{font-size:12pt;line-height:1.4;color:#1b2430}
+ .paper .ht{font-size:23pt;margin-top:12pt}
+ .paper .dek{font-size:12pt}
+ .paper .hs{break-inside:auto;margin-top:16pt}
+ .paper .hs>h2{font-size:15pt;break-after:avoid}
+ .paper .hsteps li,.paper .col li,.paper .try li,.paper .pl,.paper .hfig,.paper .note{break-inside:avoid}
+ .paper .how{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14pt}
+ .paper .hfig svg{min-width:0!important;width:100%!important;max-width:100%!important}
+ .paper .hfig::after{display:none!important;content:none!important}
+ .paper .try{color:#1b2430;background:#fff;border:1px solid #8b9ba8;padding:12pt}
+ .paper .try ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:8pt}
+ .paper .try li{color:#1b2430;background:#fff;border:1px solid #c4d0da}
+ .paper .next-card-key{background:#fff;border:1px solid #456C51;border-left:4px solid #456C51}
+ .paper .ln.next-blank{min-height:48pt;background:none;border-bottom:1px solid #9fb0c2}
+ .paper[data-format="card"]{max-width:5.5in;margin:0 auto}
+}
 </style>
 
 <section class="view about" id="v-about">
@@ -1264,7 +1293,7 @@ main,main.wrap{padding-block:clamp(18px,2.5vw,28px) 64px}
  <ul><li>Icons: Lucide (lucide.dev), ISC License. Portions from Feather (Cole Bemis), MIT License.</li><li>Fonts: Atkinson Hyperlegible (Braille Institute of America) and Lexend (The Lexend Project Authors), both under the SIL Open Font License 1.1.</li><li>Full license texts are in the <code>licenses</code> folder of the MindTools repository.</li></ul>
  <pre id="lucLic"></pre>
 </section>
-<section class="view" id="v-handout"><div class="ws-top"><button class="btn ghost" id="hBack">Back</button><button class="btn" id="hPrint">Print or save as PDF</button></div><p class="small muted">Your answers from the worksheet are filled in. Blank lines can be filled in by hand.</p><article class="paper" id="paper"></article></section>
+<section class="view" id="v-handout"><div class="ws-top"><button class="btn ghost" id="hBack">Back</button><button class="btn" id="hPrint">Print or save as PDF</button></div><div class="next-print-controls"><label for="handoutFormat"><b>Choose a handout format</b></label><select class="txt" id="handoutFormat"><option value="full">Complete handout</option><option value="learn">Learning sheet</option><option value="practice">Practice worksheet</option><option value="card">Takeaway card</option></select><p class="small muted" id="handoutHint">Your answers are filled in when available. Review them before sharing or printing.</p></div><article class="paper" id="paper"></article></section>
 <p class="small muted foot" style="margin-top:40px"><span id="install"></span><a href="#about">About and privacy</a> · Design preview. Worksheets adapted in plain language from the IHPTP Brief Health Psychology Treatment Tools. Use fictional information only. This is not a substitute for care from your team.</p>
 </main>
 <div class="toast" id="toast" role="status"></div>
@@ -1505,12 +1534,17 @@ function renderHandout(id){
  const cols=h.two.cols==='TRAPS'?[{t:'Watch for',tone:'o',items:TRAPS.slice(0,4).map(x=>['message-circle',x[0],x[2]])},{t:'And these',tone:'o',items:TRAPS.slice(4).map(x=>['message-circle',x[0],x[2]])}]:h.two.cols;
  $('#paper').innerHTML=`<header class="mast"><span class="brand"><span class="bl">${ic('activity',16)}</span>MindTools</span><span>${t.topic} skills · ${h.kicker}</span></header>
  <h1 class="ht">${t.title}</h1><p class="dek">${h.dek}</p>
- <section class="hs"><h2><span class="n">1</span>How it works</h2><div class="how"><div class="hfig">${DIAG[id]()}</div><div><ol class="hsteps">${h.points.map((p,i)=>`<li><span class="badge">${i+1}</span><div><b>${p[0]}</b>${p[1]}</div></li>`).join('')}</ol><p class="key"><b>The key idea:</b> ${h.key}</p></div></div></section>
- <section class="hs"><h2><span class="n">2</span>${h.two.h}</h2><div class="oc">${cols.map(col=>`<div class="col ${col.tone}"><h3>${col.t}${col.sub?`<small>${col.sub}</small>`:''}</h3><ul>${col.items.map(([n,a,b])=>`<li><span class="ib">${ic(n)}</span><div><b>${a}</b>${b?`<span>${b}</span>`:''}</div></li>`).join('')}</ul></div>`).join('')}</div></section>
- <section class="hs"><h2><span class="n">3</span>Try it now</h2><div class="try"><h3>${ic(TI[id],20)} ${h.tryT}</h3><ol>${h.trySteps.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ol></div></section>
- <section class="hs"><h2><span class="n">4</span>${esc(c.title)}</h2><div class="plan">${t.mine({}).items.map(([k])=>{const v=(c.items.find(i=>i[0]===k)||[])[1];return `<div class="pl"><span>${esc(k)}</span><div class="ln">${v?esc(v):'&nbsp;'}</div></div>`}).join('')}</div>${h.note?`<div class="note">${ic('info',20)}<div>${h.note}</div></div>`:''}</section>
- <footer class="hf"><span>Adapted from the IHPTP Brief Health Psychology Treatment Tools.${h.src?' '+h.src:''}</span><span>MindTools · Healthy Minds, Healthy Bodies, Healthy Communities</span></footer>`;
+ <section class="hs next-h-learn"><h2><span class="n">1</span>How it works</h2><div class="how"><div class="hfig">${DIAG[id]()}</div><div><ol class="hsteps">${h.points.map((p,i)=>`<li><span class="badge">${i+1}</span><div><b>${p[0]}</b>${p[1]}</div></li>`).join('')}</ol><p class="key"><b>The key idea:</b> ${h.key}</p></div></div></section>
+ <section class="hs next-h-learn"><h2><span class="n">2</span>${h.two.h}</h2><div class="oc">${cols.map(col=>`<div class="col ${col.tone}"><h3>${col.t}${col.sub?`<small>${col.sub}</small>`:''}</h3><ul>${col.items.map(([n,a,b])=>`<li><span class="ib">${ic(n)}</span><div><b>${a}</b>${b?`<span>${b}</span>`:''}</div></li>`).join('')}</ul></div>`).join('')}</div></section>
+ <section class="hs next-h-practice"><h2><span class="n">3</span>Try it now</h2><div class="try"><h3>${ic(TI[id],20)} ${h.tryT}</h3><ol>${h.trySteps.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ol></div></section>
+ <section class="hs next-h-practice"><h2><span class="n">4</span>${esc(c.title)}</h2><div class="plan">${t.mine({}).items.map(([k])=>{const v=(c.items.find(i=>i[0]===k)||[])[1];return `<div class="pl"><span>${esc(k)}</span><div class="ln${v?'':' next-blank'}">${v?esc(v):'&nbsp;'}</div></div>`}).join('')}</div></section>
+ <section class="next-h-card" hidden><h2>Keep this idea with you</h2><div class="next-card-key">${h.key}</div><h3>${h.tryT}</h3><ol>${h.trySteps.map(([a,b])=>`<li><b>${a}</b> — ${b}</li>`).join('')}</ol><div class="pl"><span>One thing I want to remember or try</span><div class="ln next-blank">&nbsp;</div></div></section>
+ ${h.note?`<div class="note">${ic('info',20)}<div>${h.note}</div></div>`:''}
+ <footer class="hf"><span>Adapted from the IHPTP Brief Health Psychology Treatment Tools.${h.src?' '+h.src:''}</span><span>MindTools · Design preview 17 · Use fictional information only</span></footer>`;
  prepareDiagramAccess($('#paper'));
+ const format=$('#handoutFormat'),paper=$('#paper'),hint=$('#handoutHint');
+ const update=()=>{const mode=format.value;paper.dataset.format=mode;paper.querySelectorAll('.next-h-learn').forEach(n=>n.hidden=mode!=='full'&&mode!=='learn');paper.querySelectorAll('.next-h-practice').forEach(n=>n.hidden=mode!=='full'&&mode!=='practice');paper.querySelector('.next-h-card').hidden=mode!=='card';hint.textContent=mode==='learn'?'Concepts and illustrations; no personal worksheet answers.':mode==='card'?'A compact reminder with space for your own note.': 'Your answers are filled in when available. Review them before sharing or printing.'};
+ format.value='full';format.onchange=update;update();
 }
 
 /* ---------- worksheet content ---------- */
@@ -2320,8 +2354,8 @@ function addTimer(el,secs,h,p,prompts){
  el.querySelector('[data-wt]').onclick=()=>{cancelAnimationFrame(raf);t0=0;raf=requestAnimationFrame(run)};
 }
 const panicTry2=(el,A)=>{panicTry(el,A);addTimer(el,180,'Ride out a panic wave','When panic starts, start this timer and follow the prompts. Panic rises, peaks and passes.',['Accept it: this is panic. It will pass.','Soothe: breathe out slowly. Feet on the floor.','Calm: these are panic thoughts, not facts.','It is easing. Keep breathing slowly.','The wave passed. Notice how you feel now.'])};
-const accTry2=(el,A)=>{accTry(el,A);el.insertAdjacentHTML('beforeend','<div class="row" style="margin-top:14px"><button class="btn coral" id="ap1">Pick one for me now</button></div><p class="big" id="apo" aria-live="polite"></p>');
- el.querySelector('#ap1').onclick=()=>{const ch=['aA','aC','aC2','aE','aP','aT','aS'].map(k=>A[k]).filter(Boolean),pool=ch.length?ch:['Take a walk.','Play upbeat music.','Wrap up in a warm blanket.'],p=pool[Math.floor(Math.random()*pool.length)];el.querySelector('#apo').textContent=p;say(p)}};
+const accTry2=(el,A)=>{accTry(el,A);el.insertAdjacentHTML('afterbegin','<div class="next-thought-block"><h3>Need one idea right now?</h3><p>Choose a manageable activity; you do not have to fill out the whole plan.</p><button class="btn" id="ap1">Suggest one idea</button><p class="big" id="apo" aria-live="polite"></p></div>');
+ el.querySelector('#ap1').onclick=()=>{const ch=['aA','aC','aC2','aE','aP','aT','aS'].map(k=>A[k]).filter(Boolean),pool=ch.length?ch:['Notice the texture of something comfortable.','Listen to music you like.','Look at a familiar picture.'],p=pool[Math.floor(Math.random()*pool.length)];el.querySelector('#apo').textContent=p}};
 const painThoughtTry2=(el,A)=>{painThoughtTry(el,A);el.insertAdjacentHTML('beforeend','<div class="row" style="margin-top:14px"><button class="btn coral" id="pflip"></button></div><div class="cyc" id="pcy"></div>');
  const draw=()=>{if(!el.querySelector('#pcy'))return;const p=PT[A.pti];const stuck={feel:'Pain flares',think:p?p[0]:'This will never end',do:'Fear, frustration',then:'Stop moving, tense up'},cope={feel:'Pain flares',think:A.pown||(p?p[1]:'This is a flare. It will pass'),do:'Feelings may remain',then:'Choose rest, activity or support'};
   el.querySelector('#pcy').innerHTML=cycleSVG(A.pflip?cope:stuck,!!A.pflip,'p',['Pain','I think','I feel','I do'],A.pflip?'Coping with pain':'The pain cycle');el.querySelector('#pflip').textContent=A.pflip?'Show the pain cycle':'Turn it around'};
