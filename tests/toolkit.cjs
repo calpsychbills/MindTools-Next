@@ -102,6 +102,23 @@ async function scan(page,label){
       await scan(page,engine+' '+route);
      });
     }
+    await record(engine+' keyboard diagram access',async()=>{
+     await page.goto(url+'#tool-breath');
+     const diagram=page.locator('#stage .fig.dg').first();
+     await diagram.waitFor({state:'visible'});
+     await diagram.focus();
+     assert.equal(await diagram.evaluate(el=>document.activeElement===el),true);
+     if(await diagram.evaluate(el=>el.scrollWidth>el.clientWidth+1)){
+      await diagram.evaluate(el=>el.scrollLeft=0);
+      await page.keyboard.press('ArrowRight');
+      assert(await diagram.evaluate(el=>el.scrollLeft>0),'keyboard scrolls the diagram');
+     }
+     const result=await page.evaluate(()=>axe.run(document,{runOnly:{type:'rule',values:['scrollable-region-focusable']}}));
+     assert.equal(result.violations.length,0,'scrollable regions must be keyboard accessible');
+     await page.goto(url+'#handout-breath');
+     await page.locator('#paper .hfig').focus();
+     assert.equal(await page.locator('#paper .hfig').evaluate(el=>document.activeElement===el),true);
+    });
     await record(engine+' offline recovery',async()=>{
      await page.goto(url+'#plan');
      await page.locator('#why').fill('Fictional offline test');
