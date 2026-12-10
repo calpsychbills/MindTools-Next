@@ -152,21 +152,21 @@ main,main.wrap{padding-block:28px 60px}
 .ghead{display:grid;grid-template-columns:72px 1fr;gap:18px;align-items:center;border-radius:20px;padding:22px;background:color-mix(in srgb,var(--c) 9%,var(--bg));border:2px solid color-mix(in srgb,var(--c) 30%,transparent);margin:16px 0 4px}
 .ghead .gi{width:72px;height:72px;border-radius:20px;background:#fff}
 
-/* Build 18: calm, compact tool library. Category hue + collection variations. */
+/* Build 18.1: one continuous editorial card surface, compact title row and full-width description. */
 #gtools.tool-sections{display:grid;gap:clamp(20px,4vw,32px);margin-top:22px}
-.tool-collection{min-width:0;--tc:light-dark(var(--tc-light),var(--tc-dark));--tc-fill:color-mix(in srgb,var(--tc) 7%,var(--bg));--tc-icon:color-mix(in srgb,var(--tc) 17%,var(--bg));--tc-line:color-mix(in srgb,var(--tc) 24%,var(--bg));--tc-contrast:light-dark(#fff,#0e1620)}
+.tool-collection{min-width:0;--tc:light-dark(var(--tc-light),var(--tc-dark));--tc-fill:color-mix(in srgb,var(--tc) 3%,var(--bg));--tc-icon:color-mix(in srgb,var(--tc) 14%,var(--bg));--tc-line:color-mix(in srgb,var(--tc) 20%,var(--bg));--tc-contrast:light-dark(#fff,#0e1620)}
 .collection-heading{display:flex;align-items:center;gap:10px;margin:0 0 12px}
 .collection-heading::before{content:"";height:20px;width:4px;flex:none;border-radius:4px;background:var(--tc)}
 .collection-heading h3{margin:0;color:var(--ink);font-size:clamp(17px,2.5vw,20px);text-wrap:pretty;flex:1}
 .collection-heading .collection-count{color:var(--mute);font-size:14px;white-space:nowrap}
 .collection-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;align-items:stretch}
-#gtools .tool{display:flex;flex-direction:column;gap:12px;background:var(--tc-fill);border:1px solid var(--tc-line);border-radius:16px;padding:14px;box-shadow:0 2px 5px rgba(20,32,46,.04);overflow:visible}
+#gtools .tool{display:flex;flex-direction:column;gap:12px;background:var(--tc-fill);border:1px solid var(--tc-line);border-radius:16px;padding:16px;box-shadow:0 1px 3px rgba(20,32,46,.035);overflow:visible}
 #gtools .tool:hover{transform:none;box-shadow:0 3px 10px rgba(20,32,46,.07)}
-.tool-top{display:grid;grid-template-columns:48px minmax(0,1fr) 44px;align-items:start;gap:10px}
-.tool-symbol{display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:var(--tc-icon);color:var(--tc)}
-.tool-copy{display:grid;gap:5px;min-width:0}
+.tool-top{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:10px;background:none;border:0;box-shadow:none;padding:0}
+.tool-symbol{display:grid;place-items:center;width:44px;height:44px;border-radius:11px;background:var(--tc-icon);color:var(--tc)}
+.tool-copy{display:grid;gap:4px;min-width:0;background:none;border:0;box-shadow:none;padding:0}
 .tool-title{font-family:Lexend,system-ui,sans-serif;font-weight:600;font-size:clamp(16px,2.2vw,19px);line-height:1.3;margin:0;color:var(--ink);overflow-wrap:anywhere;text-wrap:pretty}
-.tool-copy p{font-size:15px;line-height:1.42;color:var(--mute);margin:0;overflow-wrap:anywhere}
+.tool-description{font-size:16px;line-height:1.45;color:var(--ink);margin:0;overflow-wrap:anywhere}
 .tool-meta{display:flex;align-items:center;gap:5px 9px;flex-wrap:wrap;color:var(--mute);font-size:14px;line-height:1.35}
 .tool-time{display:inline-flex;gap:5px;align-items:center;white-space:nowrap}
 .tool-time svg{flex:none}
@@ -174,7 +174,7 @@ main,main.wrap{padding-block:28px 60px}
 #gtools .heart{position:static;width:44px;height:44px;border-radius:12px;box-shadow:none;background:transparent;border:1px solid transparent;color:var(--mute)}
 #gtools .heart[aria-pressed=true]{color:var(--coral);background:var(--coralBg);border-color:var(--coral)}
 #gtools .heart[aria-pressed=true] svg{fill:currentColor;fill-opacity:.22}
-#gtools .tool .go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:10px;border-top:1px solid var(--tc-line);margin-top:auto}
+#gtools .tool .go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:2px;border-top:0;margin-top:auto}
 #gtools .tool .go .btn{font-size:15px;min-height:44px;padding:8px 9px;border-radius:10px;line-height:1.25;white-space:normal;overflow-wrap:anywhere;text-align:center;border-width:1px}
 #gtools .tool .go .tool-primary{background:var(--tc);border-color:var(--tc);color:var(--tc-contrast)}
 #gtools .tool .go .tool-secondary{background:transparent;color:var(--tc);border-color:transparent}
@@ -183,10 +183,10 @@ main,main.wrap{padding-block:28px 60px}
 #gtools .tool .go.saved .tool-primary{grid-column:1/-1}
 #gtools .tool .trend{margin:0;max-width:100%;overflow-wrap:anywhere}
 #gtools .tool .trend svg{max-width:100%;height:auto}
-.gcard,.ghead{border-width:1px}
+.gcard{border-width:1px;background:color-mix(in srgb,var(--c) 3%,var(--bg))}.ghead{background:none;border:0;border-radius:0;padding:12px 0 8px;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start}.ghead .gi{width:56px;height:56px;border-radius:14px}
 .gcard .gi,.ghead .gi{background:color-mix(in srgb,var(--c) 13%,var(--bg));color:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,#fff))}
 .gn{color:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,#fff))}
-@media(max-width:520px){.ghead{grid-template-columns:48px minmax(0,1fr);gap:12px;padding:15px}.ghead .gi{width:48px;height:48px;border-radius:13px}.ghead h2{font-size:clamp(21px,5vw,27px)}.ghead .gi svg{width:27px;height:27px}.collection-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.ghead{grid-template-columns:48px minmax(0,1fr);gap:12px;padding:10px 0 6px}.ghead .gi{width:48px;height:48px;border-radius:13px}.ghead h2{font-size:clamp(21px,5vw,27px)}.ghead .gi svg{width:27px;height:27px}.collection-grid{grid-template-columns:1fr}}
 @media(max-width:340px){#gtools .tool{padding:11px}.tool-top{grid-template-columns:38px minmax(0,1fr) 44px;gap:7px}.tool-symbol{width:38px;height:38px}.tool-symbol svg{width:23px;height:23px}#gtools .tool .go{grid-template-columns:1fr}}
 
 .alltools{margin-top:26px;background:var(--card);border-radius:16px;padding:6px 18px}
@@ -2121,7 +2121,7 @@ const FOCUS=[['Handle stress','stress'],['Worry less','mood'],['Feel less down',
 /* ---------- views ---------- */
 let filter='All';
 function toolCard(t){const fav=S.fav.includes(t.id),sug=FOCUS.some(f=>S.focus.includes(f[0])&&f[1]===groupOf(t.id)),saved=!!S.cards[t.id];
- return `<article class="tool" aria-labelledby="title-${t.id}"><div class="tool-top"><span class="tool-symbol" aria-hidden="true">${ic(TI[t.id]||'circle-dot',28)}</span><div class="tool-copy"><h4 class="tool-title" id="title-${t.id}">${esc(t.title)}</h4><p>${esc(t.blurb)}</p><div class="tool-meta"><span class="tool-time">${ic('timer',15)} About ${t.mins} min</span>${sug?'<span class="tool-fit">Fits your plan</span>':''}</div></div><button class="heart" data-fav="${t.id}" aria-pressed="${fav}" aria-label="Favorite ${esc(t.title)}">${HEART}</button></div>${trendHTML(t.id)}<div class="row go${saved?' saved':''}">${saved?`<button class="btn tool-primary" data-practice="${t.id}">Practice now</button><button class="btn ghost tool-secondary" data-open="${t.id}">Start again</button>`:`<button class="btn tool-primary" data-open="${t.id}">Start tool</button>`}<button class="btn ghost tool-secondary" data-handout="${t.id}">${ic('file-text',18)} Handout</button></div></article>`}
+ return `<article class="tool" aria-labelledby="title-${t.id}"><div class="tool-top"><span class="tool-symbol" aria-hidden="true">${ic(TI[t.id]||'circle-dot',28)}</span><div class="tool-copy"><h4 class="tool-title" id="title-${t.id}">${esc(t.title)}</h4><div class="tool-meta"><span class="tool-time">${ic('timer',15)} About ${t.mins} min</span>${sug?'<span class="tool-fit">Fits your plan</span>':''}</div></div><button class="heart" data-fav="${t.id}" aria-pressed="${fav}" aria-label="Favorite ${esc(t.title)}">${HEART}</button></div><p class="tool-description">${esc(t.blurb)}</p>${trendHTML(t.id)}<div class="row go${saved?' saved':''}">${saved?`<button class="btn tool-primary" data-practice="${t.id}">Practice now</button><button class="btn ghost tool-secondary" data-open="${t.id}">Start again</button>`:`<button class="btn tool-primary" data-open="${t.id}">Start tool</button>`}<button class="btn ghost tool-secondary" data-handout="${t.id}">${ic('file-text',18)} Handout</button></div></article>`}
 function renderExplore(){
  const fits=new Set(FOCUS.filter(f=>S.focus.includes(f[0])).map(f=>f[1]));
  $('#groups').innerHTML=GROUPS.map(g=>{const n=g.tools.filter(id=>T.some(t=>t.id===id)).length;return `<a class="gcard" href="#group-${g.id}" style="--c:${g.color}"><span class="gi">${ic(g.icon,28)}</span><div>${fits.has(g.id)?'<span class="sug">Fits your plan</span>':''}<h3>${g.name}</h3><p>${g.desc}</p><span class="gn">${n} tool${n>1?'s':''}${g.soon.length?` · ${g.soon.length} coming`:''} →</span></div></a>`}).join('');
