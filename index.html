@@ -74,7 +74,7 @@ nav a.help{margin-inline-start:auto;background:var(--coral);border-radius:12px;m
  <div class="wrap">
   <div class="brand">
    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#fff" opacity=".14"/><circle cx="22" cy="22" r="13" stroke="#fff" stroke-width="3.2" fill="none"/><path d="M6 23h9l3-7 5 13 3-6h12" stroke="#ff9a7c" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-   <div><a class="next-home-link" href="#welcome" aria-label="MindTools welcome page"><b>MindTools</b></a><span class="tagl">Healthy Minds, Healthy Bodies, Healthy Communities</span><span class="next-preview">Design preview · build 17</span></div>
+   <div><a class="next-home-link" href="#welcome" aria-label="MindTools welcome page"><b>MindTools</b></a><span class="tagl">Healthy Minds, Healthy Bodies, Healthy Communities</span><span class="next-preview">Design preview · build 18.1</span></div>
    <button class="tsz" id="tsz" aria-label="Change text size">A<span>+</span></button>
   </div>
   <nav id="nav">
@@ -135,7 +135,7 @@ main,main.wrap{padding-block:28px 60px}
    <p class="next-landing-tag">Healthy Minds, Healthy Bodies,<br> Healthy Communities</p>
    <div class="next-landing-actions"><a class="btn" href="#explore">Explore tools</a><a class="btn ghost" href="#plan">My plan</a></div>
    <a class="next-landing-help" href="#help-now">Need help now?</a>
-   <p class="next-landing-preview">Design preview · build 17 · Use fictional information only</p>
+   <p class="next-landing-preview">Design preview · build 18.1 · Use fictional information only</p>
   </div>
  </div>
 </section>
@@ -161,7 +161,7 @@ main,main.wrap{padding-block:28px 60px}
 <section class="view" id="v-group">
  <a class="btn ghost back" href="#explore">← All groups</a>
  <div id="ghead"></div>
- <div class="grid" id="gtools"></div>
+ <div class="tool-sections" id="gtools"></div>
  <div class="soon" id="gsoon"></div>
 </section>
 
@@ -1286,6 +1286,46 @@ main,main.wrap{padding-block:clamp(18px,2.5vw,28px) 64px}
  .next-example-model p{margin:3px 0}
  .next-example-model b{color:var(--blue);font-size:14px}
 }
+/* Build 18.1: one continuous editorial card surface, compact title row and full-width description. */
+#gtools.tool-sections{display:grid;gap:clamp(20px,4vw,32px);margin-top:22px}
+.tool-collection{min-width:0;--tc:light-dark(var(--tc-light),var(--tc-dark));--tc-fill:color-mix(in srgb,var(--tc) 3%,var(--card));--tc-icon:color-mix(in srgb,var(--tc) 14%,var(--bg));--tc-line:color-mix(in srgb,var(--tc) 20%,var(--bg));--tc-contrast:light-dark(#fff,#0e1620)}
+.collection-heading{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.collection-heading::before{content:"";height:20px;width:4px;flex:none;border-radius:4px;background:var(--tc)}
+.collection-heading h3{margin:0;color:var(--ink);font-size:clamp(17px,2.5vw,20px);text-wrap:pretty;flex:1}
+.collection-heading .collection-count{color:var(--mute);font-size:14px;white-space:nowrap}
+.collection-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;align-items:stretch}
+#gtools .tool{display:flex;flex-direction:column;gap:12px;background:var(--tc-fill);border:1px solid var(--tc-line);border-radius:16px;padding:16px;box-shadow:0 1px 3px rgba(20,32,46,.035);overflow:visible}
+#gtools .tool:hover{transform:none;box-shadow:0 3px 10px rgba(20,32,46,.07)}
+.tool-top{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:10px;background:none;border:0;box-shadow:none;padding:0}
+.tool-symbol{display:grid;place-items:center;width:44px;height:44px;border-radius:11px;background:var(--tc-icon);color:var(--tc)}
+.tool-copy{display:grid;gap:4px;min-width:0;background:none;border:0;box-shadow:none;padding:0}
+.tool-title{font-family:Lexend,system-ui,sans-serif;font-weight:600;font-size:clamp(16px,2.2vw,19px);line-height:1.3;margin:0;color:var(--ink);overflow-wrap:anywhere;text-wrap:pretty}
+.tool-description{font-size:16px;line-height:1.45;color:var(--ink);margin:0;overflow-wrap:anywhere}
+.tool-meta{display:flex;align-items:center;gap:5px 9px;flex-wrap:wrap;color:var(--mute);font-size:14px;line-height:1.35}
+.tool-time{display:inline-flex;gap:5px;align-items:center;white-space:nowrap}
+.tool-time svg{flex:none}
+.tool-fit{color:var(--tc);font-weight:700}
+#gtools .heart{position:static;width:44px;height:44px;border-radius:12px;box-shadow:none;background:transparent;border:1px solid transparent;color:var(--mute)}
+#gtools .heart[aria-pressed=true]{color:var(--coral);background:var(--coralBg);border-color:var(--coral)}
+#gtools .heart[aria-pressed=true] svg{fill:currentColor;fill-opacity:.22}
+#gtools .tool .go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:2px;border-top:0;margin-top:auto}
+#gtools .tool .go .btn{font-size:15px;min-height:44px;padding:8px 9px;border-radius:10px;line-height:1.25;white-space:normal;overflow-wrap:anywhere;text-align:center;border-width:1px}
+#gtools .tool .go .tool-primary{background:var(--tc);border-color:var(--tc);color:var(--tc-contrast)}
+#gtools .tool .go .tool-secondary{background:transparent;color:var(--tc);border-color:transparent}
+#gtools .tool .go .tool-secondary:hover{background:var(--tc-icon)}
+#gtools .tool .go .tool-secondary svg{flex:none}
+#gtools .tool .go.saved .tool-primary{grid-column:1/-1}
+#gtools .tool .trend{margin:0;max-width:100%;overflow-wrap:anywhere}
+#gtools .tool .trend svg{max-width:100%;height:auto}
+#groups .gcard{border-width:1px;background:color-mix(in srgb,var(--c) 3%,var(--card))}.ghead{background:none;border:0;border-radius:0;padding:12px 0 8px;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start}.ghead .gi{width:56px;height:56px;border-radius:14px}
+.gcard .gi,.ghead .gi{background:color-mix(in srgb,var(--c) 13%,var(--bg));color:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,#fff))}
+.gn{color:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,#fff))}
+@media(max-width:520px){.ghead{grid-template-columns:48px minmax(0,1fr);gap:12px;padding:10px 0 6px}.ghead .gi{width:48px;height:48px;border-radius:13px}.ghead h2{font-size:clamp(21px,5vw,27px)}.ghead .gi svg{width:27px;height:27px}.collection-grid{grid-template-columns:1fr}}
+@media(max-width:340px){#gtools .tool{padding:11px}.tool-top{grid-template-columns:38px minmax(0,1fr) 44px;gap:7px}.tool-symbol{width:38px;height:38px}.tool-symbol svg{width:23px;height:23px}#gtools .tool .go{grid-template-columns:1fr}}
+
+
+/* Override older preview cover and mobile rules only in the tool library. */
+#gtools .tool-top,#gtools .tool-copy{background:none;border:0;box-shadow:none}#gtools .tool .heart{position:static;inset:auto;width:44px;height:44px}#gtools .tool-title{font-weight:600}#gtools .tool .go .btn{min-height:44px}#gtools .tool-description{max-width:none}#groups .gcard .gi,#ghead .ghead .gi{box-shadow:none;background:color-mix(in srgb,var(--c) 14%,var(--card))}#ghead .ghead{background:none;border:0;box-shadow:none}#groups .gcard{min-height:0}#groups .gcard h3{min-height:0}#gtools .tool .go .tool-primary{background:var(--tc);color:var(--tc-contrast)}#gtools .tool .go .tool-secondary{color:var(--tc);background:none;border-color:transparent}#gtools .tool .go .tool-secondary:hover{background:var(--tc-icon)}
 </style>
 
 <section class="view about" id="v-about">
@@ -2621,18 +2661,207 @@ addAfter('bp',byRun('bpCheck2'),{s:3,t:'custom',run:rescueTry({key:'bpN',c:'#1d3
 wrapMine('bp',(A,it)=>[...it,['How I measure','Rest 5 minutes, sit right, 2 readings 1 minute apart'],['Measuring practiced',timesTxt(A.bpN)]]);
 
 const GROUPS=[
- {id:'stress',name:'Stress and Relaxation',icon:'wind',color:'#376D80',desc:'Calm your body and handle stress.',src:'Skills for Improving Health and Reducing Stress',tools:['stress','breath','relax','window','fff','resilience'],soon:[]},
- {id:'mood',name:'Mood and Anxiety',icon:'sun',color:'#53658A',desc:'Lift low mood and face worry, one step at a time.',src:'Depression and Anxiety Skills',tools:['cycle','anxiety','panic'],soon:[]},
- {id:'thoughts',name:'Thoughts and Feelings',icon:'message-circle',color:'#214B70',desc:'Spot thinking traps and work with strong emotions.',src:'CBT Skills; Emotions, Emotion Skills and Grief; DBT Skills',tools:['think','beliefs','wisemind','emotion','grief','accepts','chain'],soon:['Turn the Mind: Willingness']},
- {id:'mindful',name:'Mindfulness and Self-Compassion',icon:'heart-handshake',color:'#4C756B',desc:'Be present, be kind to yourself, and live your values.',src:'ACT and Mindfulness',tools:['ground','compassion','values','defuse','attitudes','persist'],soon:[]},
- {id:'pain',name:'Pain and Headaches',icon:'fence',color:'#536C83',desc:'Find ways to live with pain and support what matters to you.',src:'Chronic Pain, Migraines and Headaches',tools:['gate','pacing','headache','painthoughts'],soon:[]},
- {id:'sleep',name:'Sleep',icon:'moon',color:'#4E608B',desc:'Break the insomnia cycle and rest better.',src:'Sleep and Insomnia',tools:['sleep','sleepworks'],soon:[]},
- {id:'health',name:'Health and Habits',icon:'heart-pulse',color:'#456C51',desc:'Blood pressure, cravings, smoking and healthy eating.',src:'Addressing Hypertension; Smoking Cessation, Cravings and Diet; Diabetes Management',tools:['bp','diabetes','plate','meds','craving','quit'],soon:[]},
- {id:'goals',name:'Goals and Relationships',icon:'flag',color:'#326F79',desc:'Set goals, solve problems and connect with others.',src:'Goal Setting and Problem Solving; Improved Communication and Relationships',tools:['goal','problem','assert','givefast','horsemen','lovemap'],soon:[]}];
+ {id:'stress',name:'Stress and Relaxation',icon:'wind',color:'#985C3D',desc:'Calm your body and handle stress.',src:'Skills for Improving Health and Reducing Stress',tools:['stress','breath','relax','window','fff','resilience'],soon:[]},
+ {id:'mood',name:'Mood and Anxiety',icon:'sun',color:'#705589',desc:'Lift low mood and face worry, one step at a time.',src:'Depression and Anxiety Skills',tools:['cycle','anxiety','panic'],soon:[]},
+ {id:'thoughts',name:'Thoughts and Feelings',icon:'message-circle',color:'#315B80',desc:'Spot thinking traps and work with strong emotions.',src:'CBT Skills; Emotions, Emotion Skills and Grief; DBT Skills',tools:['think','beliefs','wisemind','emotion','grief','accepts','chain'],soon:['Turn the Mind: Willingness']},
+ {id:'mindful',name:'Mindfulness and Self-Compassion',icon:'heart-handshake',color:'#4C7053',desc:'Be present, be kind to yourself, and live your values.',src:'ACT and Mindfulness',tools:['ground','compassion','values','defuse','attitudes','persist'],soon:[]},
+ {id:'pain',name:'Pain and Headaches',icon:'fence',color:'#955770',desc:'Find ways to live with pain and support what matters to you.',src:'Chronic Pain, Migraines and Headaches',tools:['gate','pacing','headache','painthoughts'],soon:[]},
+ {id:'sleep',name:'Sleep',icon:'moon',color:'#4C5F91',desc:'Break the insomnia cycle and rest better.',src:'Sleep and Insomnia',tools:['sleep','sleepworks'],soon:[]},
+ {id:'health',name:'Health and Habits',icon:'heart-pulse',color:'#356F65',desc:'Blood pressure, cravings, smoking and healthy eating.',src:'Addressing Hypertension; Smoking Cessation, Cravings and Diet; Diabetes Management',tools:['bp','diabetes','plate','meds','craving','quit'],soon:[]},
+ {id:'goals',name:'Goals and Relationships',icon:'flag',color:'#326D82',desc:'Set goals, solve problems and connect with others.',src:'Goal Setting and Problem Solving; Improved Communication and Relationships',tools:['goal','problem','assert','givefast','horsemen','lovemap'],soon:[]}];
+const TOOL_COLLECTIONS={
+ "stress": [
+  [
+   "Understand your stress",
+   "#985C3D",
+   "#F1B58E",
+   [
+    "stress",
+    "window",
+    "fff"
+   ]
+  ],
+  [
+   "Calm your body",
+   "#356F65",
+   "#93D4C3",
+   [
+    "breath",
+    "relax"
+   ]
+  ],
+  [
+   "Build resilience",
+   "#85602F",
+   "#E5C58B",
+   [
+    "resilience"
+   ]
+  ]
+ ],
+ "mood": [
+  [
+   "Lift your mood",
+   "#705589",
+   "#C9B1E9",
+   [
+    "cycle"
+   ]
+  ],
+  [
+   "Work with worry and panic",
+   "#4C5F91",
+   "#A8BFF2",
+   [
+    "anxiety",
+    "panic"
+   ]
+  ]
+ ],
+ "thoughts": [
+  [
+   "Understand your thoughts",
+   "#315B80",
+   "#A4C9EF",
+   [
+    "think",
+    "beliefs"
+   ]
+  ],
+  [
+   "Work with emotions",
+   "#356F65",
+   "#93D4C3",
+   [
+    "wisemind",
+    "emotion",
+    "grief"
+   ]
+  ],
+  [
+   "Navigate difficult moments",
+   "#705589",
+   "#C9B1E9",
+   [
+    "accepts",
+    "chain"
+   ]
+  ]
+ ],
+ "mindful": [
+  [
+   "Be present",
+   "#4C7053",
+   "#A9D1A7",
+   [
+    "ground",
+    "attitudes"
+   ]
+  ],
+  [
+   "Be kind to yourself",
+   "#955770",
+   "#F0B0C8",
+   [
+    "compassion",
+    "defuse"
+   ]
+  ],
+  [
+   "Live what matters",
+   "#356F65",
+   "#93D4C3",
+   [
+    "values",
+    "persist"
+   ]
+  ]
+ ],
+ "pain": [
+  [
+   "Understand pain",
+   "#955770",
+   "#F0B0C8",
+   [
+    "gate",
+    "painthoughts"
+   ]
+  ],
+  [
+   "Manage pain and headaches",
+   "#985C3D",
+   "#F1B58E",
+   [
+    "pacing",
+    "headache"
+   ]
+  ]
+ ],
+ "sleep": [
+  [
+   "Understand and improve sleep",
+   "#4C5F91",
+   "#A8BFF2",
+   [
+    "sleepworks",
+    "sleep"
+   ]
+  ]
+ ],
+ "health": [
+  [
+   "Care for your physical health",
+   "#356F65",
+   "#93D4C3",
+   [
+    "bp",
+    "diabetes",
+    "plate"
+   ]
+  ],
+  [
+   "Make changes in treatment and habits",
+   "#85602F",
+   "#E5C58B",
+   [
+    "meds",
+    "craving",
+    "quit"
+   ]
+  ]
+ ],
+ "goals": [
+  [
+   "Take the next step",
+   "#326D82",
+   "#9AD2E3",
+   [
+    "goal",
+    "problem"
+   ]
+  ],
+  [
+   "Communicate and connect",
+   "#705589",
+   "#C9B1E9",
+   [
+    "assert",
+    "givefast",
+    "horsemen",
+    "lovemap"
+   ]
+  ]
+ ]
+};
 const groupOf=id=>(GROUPS.find(g=>g.tools.includes(id))||{}).id;
 function renderGroup(gid){const g=GROUPS.find(x=>x.id===gid);if(!g)return;
  $('#ghead').innerHTML=`<div class="ghead" style="--c:${g.color}"><span class="gi">${ic(g.icon,34)}</span><div><h2 style="margin:0 0 4px">${g.name}</h2><p style="margin:0">${g.desc}</p><p class="small muted" style="margin:6px 0 0">From the IHPTP toolkit: ${g.src}</p></div></div>`;
- $('#gtools').innerHTML=g.tools.map(id=>T.find(t=>t.id===id)).filter(Boolean).map(toolCard).join('');
+ const configured=TOOL_COLLECTIONS[g.id]||[];
+ const used=new Set(configured.flatMap(s=>s[3]));
+ const missing=g.tools.filter(id=>!used.has(id));
+ const sections=missing.length?[...configured,['More tools',g.color,'#A4C9EF',missing]]:configured;
+ $('#gtools').innerHTML=sections.map(([name,light,dark,ids],i)=>{const tools=ids.filter(id=>g.tools.includes(id)).map(id=>T.find(t=>t.id===id)).filter(Boolean);if(!tools.length)return '';const heading='collection-'+g.id+'-'+i;
+ return `<section class="tool-collection" aria-labelledby="${heading}" style="--tc-light:${light};--tc-dark:${dark}"><div class="collection-heading"><h3 id="${heading}">${esc(name)}</h3><span class="collection-count">${tools.length} tool${tools.length===1?'':'s'}</span></div><div class="collection-grid">${tools.map(toolCard).join('')}</div></section>`}).join('');
  const gs=$('#gsoon');gs.innerHTML=g.soon.length?`<h3>Coming next in this group</h3><div class="row">${g.soon.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:'';gs.hidden=!g.soon.length;
 }
 
@@ -2688,8 +2917,8 @@ const FOCUS=[['Handle stress','stress'],['Worry less','mood'],['Feel less down',
 
 /* ---------- views ---------- */
 let filter='All';
-function toolCard(t){const fav=S.fav.includes(t.id),sug=FOCUS.some(f=>S.focus.includes(f[0])&&f[1]===groupOf(t.id));
- return `<article class="tool"><div class="cv">${cover(t.id)}</div><button class="heart" data-fav="${t.id}" aria-pressed="${fav}" aria-label="${fav?'Remove '+esc(t.title)+' from favorites':'Save '+esc(t.title)+' to favorites'}">${HEART}</button>${sug?'<span class="sug">Fits your plan</span>':''}<span class="tag ${t.topic}">About ${t.mins} min</span><h3>${t.title}</h3><p style="margin:0">${t.blurb}</p>${trendHTML(t.id)}<div class="row go"><button class="btn" data-open="${t.id}">${S.cards[t.id]?'Start again':'Start'}</button>${S.cards[t.id]?`<button class="btn coral" data-practice="${t.id}">Practice now</button>`:''}<button class="btn ghost" data-handout="${t.id}">${ic('file-text',18)} Handout</button></div></article>`}
+function toolCard(t){const fav=S.fav.includes(t.id),sug=FOCUS.some(f=>S.focus.includes(f[0])&&f[1]===groupOf(t.id)),saved=!!S.cards[t.id];
+ return `<article class="tool" aria-labelledby="title-${t.id}"><div class="tool-top"><span class="tool-symbol" aria-hidden="true">${ic(TI[t.id]||'circle-dot',28)}</span><div class="tool-copy"><h4 class="tool-title" id="title-${t.id}">${esc(t.title)}</h4><div class="tool-meta"><span class="tool-time">${ic('timer',15)} About ${t.mins} min</span>${sug?'<span class="tool-fit">Fits your plan</span>':''}</div></div><button class="heart" data-fav="${t.id}" aria-pressed="${fav}" aria-label="${fav?'Remove '+esc(t.title)+' from favorites':'Save '+esc(t.title)+' to favorites'}">${HEART}</button></div><p class="tool-description">${esc(t.blurb)}</p>${trendHTML(t.id)}<div class="row go${saved?' saved':''}">${saved?`<button class="btn tool-primary" data-practice="${t.id}">Practice now</button><button class="btn ghost tool-secondary" data-open="${t.id}">Start again</button>`:`<button class="btn tool-primary" data-open="${t.id}">Start tool</button>`}<button class="btn ghost tool-secondary" data-handout="${t.id}">${ic('file-text',18)} Handout</button></div></article>`}
 const PATHWAYS=[{"id":"pain","title":"Living well with chronic pain","desc":"Understand pain, find a sustainable rhythm and reconnect with meaningful activity.","icon":"heart-pulse","steps":[["gate","Understanding pain"],["painthoughts","Recognizing my patterns"],["pacing","Finding a sustainable rhythm"],["defuse","Working with difficult thoughts"],["compassion","Practicing kindness"],["values","Reconnecting with what matters"],["goal","Taking a manageable step"]]},{"id":"steadiness","title":"Finding steadiness","desc":"Explore stress, anxiety and ways to respond with greater choice.","icon":"wind","steps":[["stress","Noticing my stress patterns"],["fff","Understanding the alarm response"],["window","Recognizing my comfort zone"],["ground","Connecting with the present"],["breath","Exploring comfortable breathing"],["anxiety","Understanding avoidance"],["compassion","Responding with kindness"]]},{"id":"mood","title":"Reconnecting with life","desc":"Make room for feelings and take small, meaningful actions.","icon":"sun","steps":[["cycle","Understanding low mood"],["values","Remembering what matters"],["goal","Choosing a manageable action"],["think","Noticing thinking patterns"],["compassion","Responding with kindness"],["problem","Working with obstacles"]]},{"id":"rest","title":"Rest and renewal","desc":"Learn about sleep and develop a sustainable approach to rest.","icon":"moon","steps":[["sleepworks","Understanding sleep"],["stress","Noticing stress patterns"],["sleep","Making a sleep plan"],["relax","Exploring gentle relaxation"],["compassion","Responding kindly to difficult nights"]]},{"id":"kindness","title":"Being kinder to yourself","desc":"Build mindfulness, compassion and flexibility without forcing feelings to change.","icon":"heart-handshake","steps":[["ground","Coming into the present"],["attitudes","Exploring mindful attitudes"],["compassion","Practicing self-compassion"],["defuse","Making room for thoughts"],["persist","Balancing acceptance and action"],["values","Choosing what matters"]]},{"id":"habits","title":"Building healthier habits","desc":"Explore motivation, workable goals and responding to setbacks.","icon":"flag","steps":[["values","Clarifying my reasons"],["goal","Choosing a small step"],["chain","Understanding patterns"],["craving","Responding to urges"],["problem","Working with barriers"],["compassion","Responding kindly to setbacks"],["persist","Adapting my plan"]]}];
 let journeyContext=null,pendingJourneySchedule=null;
 const findJourney=id=>PATHWAYS.find(p=>p.id===id);
